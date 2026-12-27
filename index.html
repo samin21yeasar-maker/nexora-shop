@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexora Shop</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      color: #222;
+    }
+    header {
+      background: #111827;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { color: #38bdf8; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+    }
+    .hero {
+      padding: 75px 20px;
+      text-align: center;
+      background: #dbeafe;
+    }
+    .hero h2 { font-size: 38px; margin-bottom: 15px; }
+    .hero p { margin-bottom: 24px; }
+    .hero a {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 13px 25px;
+      border-radius: 7px;
+      text-decoration: none;
+    }
+    .products { padding: 45px 7%; }
+    .products h2 { text-align: center; margin-bottom: 30px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 3px 12px #0001;
+    }
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+    .card h3 { margin-bottom: 10px; }
+    .card p { margin-bottom: 14px; color: #2563eb; font-weight: bold; }
+    .card button {
+      background: #111827;
+      color: white;
+      border: 0;
+      padding: 11px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #111827;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NEXORA</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome to Nexora Shop</h2>
+    <p>Discover amazing products at great prices.</p>
+    <a href="#products">Shop Now</a>
+  </section>
+
+  <section class="products" id="products">
+    <h2>Featured Products</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://placehold.co/400x300?text=Headphones" alt="Headphones">
+        <h3>Wireless Headphones</h3>
+        <p>৳ 1,200</p>
+        <button onclick="alert('Shopping cart coming soon!')">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://placehold.co/400x300?text=Watch" alt="Watch">
+        <h3>Smart Watch</h3>
+        <p>৳ 2,500</p>
+        <button onclick="alert('Shopping cart coming soon!')">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://placehold.co/400x300?text=Shoes" alt="Shoes">
+        <h3>Casual Shoes</h3>
+        <p>৳ 1,800</p>
+        <button onclick="alert('Shopping cart coming soon!')">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>© 2026 Nexora Shop. All rights reserved.</p>
+  </footer>
+</body>
+</html>
