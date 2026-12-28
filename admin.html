@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b1120;color:#f8fafc;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 17px;background:#67e8f9;color:#101827;font-weight:bold}
+input,select{width:100%;padding:13px;margin:9px 0 16px;background:#172337;border:1px solid #334155;border-radius:9px;color:white}
+.container{max-width:1150px;margin:auto;padding:25px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;gap:15px}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#67e8f9}
+.muted{color:#94a3b8;font-size:13px}
+.panel{background:#111c2e;border:1px solid #27364b;border-radius:15px;padding:25px}
+#login{max-width:420px;margin:90px auto}
+h2{margin-bottom:20px}
+label{font-size:13px;color:#cbd5e1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.stat{background:#111c2e;border:1px solid #27364b;padding:22px;border-radius:13px}
+.stat p{color:#94a3b8;font-size:13px;margin-bottom:12px}
+.stat h2{font-size:28px;color:#67e8f9;margin:0}
+.table-wrap{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{text-align:left;padding:15px;border-bottom:1px solid #27364b;font-size:13px}
+th{color:#67e8f9}
+td select{min-width:130px;margin:0}
+#dashboard{display:none}
+#message{color:#fca5a5;font-size:13px;margin-top:12px}
+#orders{margin-top:20px}
+.empty{text-align:center;padding:35px;color:#94a3b8}
+@media(max-width:650px){
+.container{padding:15px}
+.stats{grid-template-columns:1fr}
+header{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <div>
+    <div class="logo">NEXORA.</div>
+    <p class="muted">ADMIN CONTROL CENTER</p>
+  </div>
+  <button id="logout" style="display:none">Logout</button>
+</header>
+
+<section id="login" class="panel">
+  <h2>Admin Login 🔐</h2>
+  <p class="muted">Sign in to manage your NEXORA store.</p>
+
+  <form id="loginForm">
+    <label>Email Address</label>
+    <input id="email" type="email" required placeholder="Admin email">
+
+    <label>Password</label>
+    <input id="password" type="password" required placeholder="Admin password">
+
+    <button type="submit" style="width:100%">Login to Dashboard</button>
+  </form>
+  <p id="message"></p>
+</section>
+
+<section id="dashboard">
+  <h2>Welcome, Admin 👋</h2>
+  <p class="muted">Manage your store orders here.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <p>Total Orders</p>
+      <h2 id="totalOrders">0</h2>
+    </div>
+    <div class="stat">
+      <p>Pending Orders</p>
+      <h2 id="pendingOrders">0</h2>
+    </div>
+    <div class="stat">
+      <p>Non-cancelled Order Value</p>
+      <h2 id="totalSales">৳0</h2>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Customer Orders</h2>
+    <button id="refresh">↻ Refresh Orders</button>
+    <div id="orders" class="table-wrap">
+      <p class="empty">Loading orders...</p>
+    </div>
+    <p id="dashboardMessage" class="muted"></p>
+  </div>
+</section>
+
+</div>
+
+<script>
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const loginSection = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const logoutButton = document.getElementById("logout");
+
+let currentOrders = [];
+
+function showLogin(text = "") {
+  loginSection.style.display = "block";
+  dashboard.style.display = "none";
+  logoutButton.style.display = "none";
+  message.textContent = text;
+}
+
+async function checkAdmin() {
+  const { data: { user }, error } = await client.auth.getUser();
+
+  if (error || !user) {
+    showLogin();
+    return;
+  }
+
+  const { data, error: adminError } = await client
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (adminError || !data) {
+    await client.auth.signOut();
+    showLogin("You are not authorized as an admin.");
+    return;
+  }
+
+  loginSection.style.display = "none";
+  dashboard.style.display = "block";
+  logoutButton.style.display = "block";
+
+  await loadOrders();
+}
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showLogin(error.message);
+    return;
+  }
+
+  await checkAdmin();
+});
+
+logoutButton.addEventListener("click", async () => {
+  await client.auth.signOut();
+  showLogin("You have logged out.");
+});
+
+function addCell(row, value) {
+  const td = document.createElement("td");
+  td.textContent = String(value ?? "");
+  row.appendChild(td);
+  return td;
+}
+
+async function loadOrders() {
+  const box = document.getElementById("orders");
+  const statusMessage = document.getElementById("dashboardMessage");
+
+  box.textContent = "Loading orders...";
+  statusMessage.textContent = "";
+
+  const { data, error } = await client
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    box.textContent = "Could not load orders: " + error.message;
+    return;
+  }
+
+  currentOrders = data || [];
+
+  document.getElementById("totalOrders").textContent =
+    currentOrders.length;
+
+  document.getElementById("pendingOrders").textContent =
+    currentOrders.filter(o => o.status === "Pending").length;
+
+  const sales = currentOrders
+    .filter(o => o.status !== "Cancelled")
+    .reduce((sum, o) => sum + Number(o.total_price || 0), 0);
+
+  document.getElementById("totalSales").textContent =
+    "৳" + sales.toLocaleString("en-BD");
+
+  box.replaceChildren();
+
+  if (!currentOrders.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No orders yet.";
+    box.appendChild(empty);
+    return;
+  }
+
+  const table = document.createElement("table");
+  const head = document.createElement("tr");
+
+  ["Order ID", "Customer", "Phone", "Address", "Items", "Total", "Status"]
+    .forEach(name => {
+      const th = document.createElement("th");
+      th.textContent = name;
+      head.appendChild(th);
+    });
+
+  const thead = document.createElement("thead");
+  thead.appendChild(head);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+
+  currentOrders.forEach(order => {
+    const row = document.createElement("tr");
+
+    addCell(row, order.order_id);
+    addCell(row, order.customer_name);
+    addCell(row, order.phone);
+    addCell(row, order.address);
+
+    const itemCell = addCell(row, "");
+    itemCell.textContent = Array.isArray(order.items)
+      ? order.items.map(i => `${i.name || i.title || "Product"} x${i.quantity || 1}`).join(", ")
+      : JSON.stringify(order.items);
+
+    addCell(row, "৳" + Number(order.total_price).toLocaleString("en-BD"));
+
+    const statusCell = document.createElement("td");
+    const select = document.createElement("select");
+
+    ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"]
+      .forEach(status => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        select.appendChild(option);
+      });
+
+    select.value = order.status;
+    select.addEventListener("change", () => {
+      updateStatus(order.id, select.value, select);
+    });
+
+    statusCell.appendChild(select);
+    row.appendChild(statusCell);
+    tbody.appendChild(row);
+  });
+
+  table.appendChild(tbody);
+  box.appendChild(table);
+}
+
+async function updateStatus(id, status, select) {
+  select.disabled = true;
+
+  const { error } = await client
+    .from("orders")
+    .update({ status })
+    .eq("id", id);
+
+  if (error) {
+    document.getElementById("dashboardMessage").textContent =
+      "Update failed: " + error.message;
+    select.disabled = false;
+    await loadOrders();
+    return;
+  }
+
+  document.getElementById("dashboardMessage").textContent =
+    "Order status updated successfully.";
+
+  await loadOrders();
+}
+
+document.getElementById("refresh").addEventListener("click", loadOrders);
+
+checkAdmin();
+</script>
+
+</body>
+</html>
