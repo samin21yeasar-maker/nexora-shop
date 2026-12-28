@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +24,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--white);font-family:Inter,sans-serif}
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .container{width:min(1180px,90%);margin:auto}
@@ -132,7 +133,9 @@ footer{border-top:1px solid var(--border);background:#080e19;padding:45px 0 20px
 .checkout-close{position:absolute;right:18px;top:14px;background:none;border:0;color:white;font-size:27px}
 .checkout-form{display:grid;gap:13px}
 .checkout-form label{font-size:12px;color:#cbd5e1;display:grid;gap:7px}
-.checkout-form input,.checkout-form textarea{width:100%;padding:13px 14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:white;outline:none}
+.checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;padding:13px 14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:white;outline:none}
+.checkout-form select{cursor:pointer}
+.checkout-form select option{background:#111c30;color:white}
 .checkout-form textarea{min-height:85px;resize:vertical}
 .checkout-summary{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--border);margin-top:4px;font-weight:800}
 .place-order-btn{width:100%;padding:14px;border:0;border-radius:9px;background:var(--cyan);color:#07111e;font-weight:800}
@@ -295,19 +298,32 @@ Cart <span class="cart-count" id="cartCount">0</span>
 <button class="checkout-close" onclick="closeCheckout()">×</button>
 <div class="eyebrow">NEXORA CHECKOUT</div>
 <h2>Complete Your Order</h2>
-<p class="checkout-note">Enter your delivery details. Payment method: Cash on Delivery (COD).</p>
+<p class="checkout-note">Enter your delivery details and choose your payment method.</p>
 
 <form class="checkout-form" id="checkoutForm" onsubmit="placeOrder(event)">
 <label>Full Name
 <input id="customerName" type="text" maxlength="100" placeholder="Your full name" required>
 </label>
+
 <label>Phone Number
 <input id="customerPhone" type="tel" maxlength="20" placeholder="01XXXXXXXXX" required>
 </label>
+
 <label>Delivery Address
 <textarea id="customerAddress" maxlength="500" placeholder="House, road, area, city" required></textarea>
 </label>
-<div class="checkout-summary"><span>Order Total</span><span id="checkoutTotal">৳0</span></div>
+
+<label>Payment Method
+<select id="paymentMethod" required>
+<option value="Cash on Delivery" selected>Cash on Delivery (COD)</option>
+</select>
+</label>
+
+<div class="checkout-summary">
+<span>Order Total</span>
+<span id="checkoutTotal">৳0</span>
+</div>
+
 <button class="place-order-btn" id="placeOrderBtn" type="submit">PLACE ORDER</button>
 </form>
 </div>
@@ -323,6 +339,7 @@ Cart <span class="cart-count" id="cartCount">0</span>
 // ===================================
 
 const SUPABASE_URL = "https://fomjxyfyeybcmubbgwbr.supabase.co";
+
 
 const SUPABASE_ANON_KEY = "sb_publishable_Fvzv3Mc8wiS6R0v-0SGDJg_Z5mkDH-D";
 
@@ -520,17 +537,23 @@ return;
 }
 
 if(!supabaseClient){
-showToast("Supabase connection is not configured.");
+showToast("Supabase connection is not configured. Check your Publishable Key.");
 return;
 }
 
 const name = document.getElementById("customerName").value.trim();
 const phone = document.getElementById("customerPhone").value.trim();
 const address = document.getElementById("customerAddress").value.trim();
+const paymentMethod = document.getElementById("paymentMethod").value;
 const btn = document.getElementById("placeOrderBtn");
 
 if(!name || !phone || !address){
 showToast("Please complete all delivery details.");
+return;
+}
+
+if(paymentMethod !== "Cash on Delivery"){
+showToast("Please select Cash on Delivery.");
 return;
 }
 
@@ -570,6 +593,7 @@ phone:phone,
 address:address,
 items:items,
 total_price:total,
+payment_method:paymentMethod,
 status:"Pending"
 }]);
 
@@ -629,3 +653,4 @@ renderCart();
 </script>
 </body>
 </html>
+
