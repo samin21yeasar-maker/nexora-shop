@@ -330,6 +330,25 @@ footer {
 }
 #toast.show {opacity:1}
 
+
+/* Checkout */
+.checkout-modal{display:none;position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.78);padding:20px;align-items:center;justify-content:center;overflow:auto}
+.checkout-modal.show{display:flex}
+.checkout-box{width:min(520px,100%);background:#101a2b;border:1px solid var(--border);border-radius:18px;padding:26px;position:relative;margin:auto}
+.checkout-box h2{font-family:'Outfit',sans-serif;margin-bottom:8px}
+.checkout-note{color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:20px}
+.checkout-close{position:absolute;right:18px;top:14px;background:none;border:0;color:white;font-size:27px;cursor:pointer}
+.checkout-form{display:grid;gap:13px}
+.checkout-form label{font-size:12px;color:#cbd5e1;display:grid;gap:7px}
+.checkout-form input,.checkout-form textarea{width:100%;padding:13px 14px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:white;outline:none}
+.checkout-form input:focus,.checkout-form textarea:focus{border-color:var(--cyan)}
+.checkout-form textarea{min-height:85px;resize:vertical}
+.checkout-summary{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--border);margin-top:4px;font-weight:800}
+.place-order-btn{width:100%;padding:14px;border:0;border-radius:9px;background:var(--cyan);color:#07111e;font-weight:800}
+.place-order-btn:disabled{opacity:.6;cursor:wait}
+.buy-now-btn{width:100%;padding:11px;margin-top:8px;border-radius:8px;border:1px solid var(--cyan);background:rgba(103,232,249,.10);color:white;font-weight:700;font-size:12px}
+.buy-now-btn:hover{background:var(--violet);border-color:var(--violet)}
+
 /* Responsive */
 @media(max-width:850px) {
   .hero-grid {grid-template-columns:1fr;gap:30px}
@@ -528,9 +547,35 @@ footer {
   </div>
 </div>
 
+
+<!-- Checkout Form -->
+<div class="checkout-modal" id="checkoutModal" onclick="closeCheckoutOutside(event)">
+  <div class="checkout-box">
+    <button class="checkout-close" onclick="closeCheckout()" aria-label="Close checkout">×</button>
+    <div class="eyebrow">NEXORA CHECKOUT</div>
+    <h2>Complete Your Order</h2>
+    <p class="checkout-note">Enter your delivery details. Payment method: Cash on Delivery (COD).</p>
+    <form class="checkout-form" id="checkoutForm" onsubmit="placeOrder(event)">
+      <label>Full Name<input id="customerName" type="text" maxlength="100" autocomplete="name" placeholder="Your full name" required></label>
+      <label>Phone Number<input id="customerPhone" type="tel" maxlength="20" autocomplete="tel" placeholder="01XXXXXXXXX" required></label>
+      <label>Delivery Address<textarea id="customerAddress" maxlength="500" autocomplete="street-address" placeholder="House, road, area, city" required></textarea></label>
+      <div class="checkout-summary"><span>Order Total</span><span id="checkoutTotal">৳0</span></div>
+      <button class="place-order-btn" id="placeOrderBtn" type="submit">PLACE ORDER</button>
+    </form>
+  </div>
+</div>
+
 <div id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// Copy the same Project URL and Publishable/anon key from admin.html.
+// NEVER use a service_role or secret key in this public website.
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const supabaseClient = (window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("ey"))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
 const products = [
   {
     id:1,name:"Premium Headphones",category:"Electronics",
@@ -608,6 +653,7 @@ function renderProducts() {
         <button class="add-btn" onclick="addToCart(${p.id})">
           + ADD TO CART
         </button>
+        <button class="buy-now-btn" onclick="buyNow(${p.id})">BUY NOW →</button>
       </div>
     </article>
   `).join("");
@@ -680,11 +726,79 @@ function outsideCart(e) {
   if(e.target.id==="overlay") closeCart();
 }
 function checkout() {
-  if(!cart.length) {
-    showToast("Your cart is empty!");
-    return;
+  if(!cart.length) { showToast("Your cart is empty!"); return; }
+  openCheckout();
+}
+
+function buyNow(id) {
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  cart = [{id:p.id, qty:1}];
+  saveCart();
+  openCheckout();
+}
+
+function getCartTotal() {
+  return cart.reduce((sum,x) => {
+    const p = products.find(y => y.id === x.id);
+    return sum + (p ? p.price*x.qty : 0);
+  },0);
+}
+
+function openCheckout() {
+  if(!cart.length) { showToast("Your cart is empty!"); return; }
+  document.getElementById("checkoutTotal").textContent = money(getCartTotal());
+  closeCart();
+  document.getElementById("checkoutModal").classList.add("show");
+}
+function closeCheckout() {
+  document.getElementById("checkoutModal").classList.remove("show");
+}
+function closeCheckoutOutside(e) {
+  if(e.target.id === "checkoutModal") closeCheckout();
+}
+
+async function placeOrder(e) {
+  e.preventDefault();
+  if(!cart.length) { showToast("Your cart is empty!"); closeCheckout(); return; }
+  if(!supabaseClient) { showToast("Add your Supabase URL and Publishable Key first."); return; }
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  const btn = document.getElementById("placeOrderBtn");
+  if(!name || !phone || !address) { showToast("Please complete all delivery details."); return; }
+
+  const items = cart.map(x => {
+    const p = products.find(y => y.id === x.id);
+    return p ? {product_id:p.id,name:p.name,category:p.category,price:p.price,quantity:x.qty,image:p.image} : null;
+  }).filter(Boolean);
+  if(!items.length) { showToast("Your cart has no valid products."); return; }
+
+  const total = items.reduce((sum,x) => sum + x.price*x.quantity, 0);
+  const orderId = "NXR-" + Date.now().toString(36).toUpperCase();
+  btn.disabled = true;
+  btn.textContent = "PLACING ORDER...";
+
+  try {
+    const {error} = await supabaseClient.from("orders").insert([{
+      order_id:orderId, customer_name:name, phone:phone, address:address,
+      items:items, total_price:total, status:"Pending"
+    }]);
+    if(error) throw error;
+
+    cart = [];
+    saveCart();
+    document.getElementById("checkoutForm").reset();
+    closeCheckout();
+    showToast("Order placed! Order ID: " + orderId);
+  } catch(err) {
+    console.error("NEXORA order error:", err);
+    showToast("Order failed. Please check Supabase settings.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "PLACE ORDER";
   }
-  showToast("Checkout system will be added next!");
 }
 function toggleMenu() {
   document.getElementById("navlinks").classList.toggle("open");
