@@ -43,17 +43,17 @@ nav{border-top:1px solid var(--border)}
 .nav-inner a:hover{color:var(--cyan)}
 .banner-section{padding:22px 0 10px}
 .banner{height:clamp(270px,37vw,490px);position:relative;overflow:hidden;border-radius:17px;border:1px solid var(--border);background:var(--surface)}
-.banner-track{display:flex;width:100%;height:100%;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.banner-track{display:flex;width:100%;height:100%;transition:transform .8s}
 .banner-slide{flex:0 0 100%;height:100%;position:relative}
 .banner-slide img{width:100%;height:100%;object-fit:cover;display:block}
 .banner-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,22,.91),rgba(5,10,22,.58) 48%,rgba(5,10,22,.08))}
 .banner-content{position:absolute;z-index:2;left:6%;top:50%;transform:translateY(-50%);max-width:540px}
-.banner-tag{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:2px;margin-bottom:13px;display:inline-block}
-.banner-content h1{font-size:clamp(28px,4vw,53px);line-height:1.15;margin-bottom:13px}
+.banner-tag{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:2px}
+.banner-content h1{font-size:clamp(28px,4vw,53px);line-height:1.15;margin:13px 0}
 .banner-content p{color:#d4deed;font-size:14px;margin-bottom:24px}
 .banner-btn{display:inline-block;padding:12px 24px;border-radius:8px;background:linear-gradient(110deg,var(--cyan),var(--violet));color:#07111e;font-size:13px;font-weight:800}
 .banner-dots{position:absolute;z-index:5;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
-.banner-dot{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.5);padding:0}
+.banner-dot{width:10px;height:10px;border-radius:50%;border:0;background:#ffffff80;padding:0}
 .banner-dot.active{background:var(--cyan);width:27px;border-radius:10px}
 .section{padding:27px 0}
 .section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
@@ -66,23 +66,18 @@ nav{border-top:1px solid var(--border)}
 @keyframes brandMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .brand-track-wrapper:hover .brand-track{animation-play-state:paused}
 .brand-card{width:135px;height:76px;flex:0 0 135px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:12px}
-.brand-card span{font-size:17px;font-weight:800}
-.brand-card:nth-child(4n+1) span{color:var(--cyan)}
-.brand-card:nth-child(4n+2) span{color:var(--violet)}
-.brand-card:nth-child(4n+3) span{color:white}
-.brand-card:nth-child(4n) span{color:var(--gold)}
-.product-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.brand-card span{font-size:17px;font-weight:800;color:var(--cyan)}
+.product-tools,.advanced-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
 .filter-btn{border:1px solid var(--border);background:var(--surface);color:#cbd5e1;padding:9px 15px;border-radius:25px;font-size:12px;font-weight:600}
-.filter-btn.active,.filter-btn:hover{background:var(--cyan);color:#07111e;border-color:var(--cyan)}
-.advanced-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filter-btn.active,.filter-btn:hover{background:var(--cyan);color:#07111e}
 .advanced-tools input,.advanced-tools select{background:var(--surface2);border:1px solid var(--border);color:white;padding:10px 12px;border-radius:8px;outline:none;min-width:130px}
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
 .product-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px;min-width:0;transition:.25s;position:relative}
-.product-card:hover{transform:translateY(-5px);border-color:rgba(103,232,249,.5);box-shadow:0 12px 30px #0004}
-.product-image{width:100%;height:220px;border-radius:10px;background:#f0f2f5;overflow:hidden;cursor:pointer;position:relative}
+.product-card:hover{transform:translateY(-5px);border-color:#67e8f980;box-shadow:0 12px 30px #0004}
+.product-image{width:100%;height:220px;border-radius:10px;background:#f0f2f5;overflow:hidden;cursor:pointer}
 .product-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .wish-btn{position:absolute;right:10px;top:10px;border:0;background:#0b1120dd;color:white;border-radius:50%;width:36px;height:36px;font-size:19px}
-.wish-btn.active{color:#fb7185}
+.wish-btn.active{color:var(--danger)}
 .product-info{padding:13px 3px 4px}
 .product-category{color:var(--cyan);font-size:10px;text-transform:uppercase;letter-spacing:.7px}
 .product-name{font-size:14px;font-weight:600;margin:6px 0;min-height:42px;cursor:pointer}
@@ -92,15 +87,14 @@ nav{border-top:1px solid var(--border)}
 .add-btn{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
 .buy-btn{background:var(--cyan);color:#07111e;border:1px solid var(--cyan)}
 .ask-btn{width:100%;margin-top:8px;background:var(--surface2);color:#d6e1f0;border:1px solid var(--border)}
-.empty-products{grid-column:1/-1;text-align:center;padding:55px 15px;color:var(--muted);background:var(--surface);border-radius:12px}
+.empty-products{text-align:center;padding:55px 15px;color:var(--muted);background:var(--surface);border-radius:12px;grid-column:1/-1}
 .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .feature-card{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--border);padding:22px;border-radius:13px}
 .feature-card h3{font-size:15px;margin-bottom:7px}
 .feature-card p{font-size:12px;color:var(--muted);line-height:1.8}
 .panel{background:var(--surface);border:1px solid var(--border);padding:20px;border-radius:13px}
-.panel input,.panel textarea,.panel select,.form-group input,.form-group textarea{width:100%;border:1px solid var(--border);border-radius:7px;padding:12px;background:var(--surface2);color:white;outline:none;font-size:13px}
+.panel input,.panel textarea,.form-group input,.form-group textarea,.form-group select{width:100%;border:1px solid var(--border);border-radius:7px;padding:12px;background:var(--surface2);color:white;outline:none;font-size:13px}
 .panel label,.form-group label{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
-.panel input:focus,.panel textarea:focus,.form-group input:focus,.form-group textarea:focus{border-color:var(--cyan)}
 .panel-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .result-box{margin-top:15px;padding:15px;background:var(--surface2);border-radius:9px;line-height:1.9;font-size:13px;overflow-wrap:anywhere}
 footer{background:#080e1b;border-top:1px solid var(--border);margin-top:45px;padding:42px 0 20px}
@@ -108,7 +102,7 @@ footer{background:#080e1b;border-top:1px solid var(--border);margin-top:45px;pad
 footer h3{margin-bottom:12px}
 footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 .footer-bottom{border-top:1px solid var(--border);margin-top:28px;padding-top:17px;text-align:center;color:var(--muted);font-size:11px}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:200}
 .overlay.show{display:block}
 .cart-drawer{position:fixed;top:0;right:-450px;width:min(420px,92%);height:100%;background:var(--surface);z-index:201;padding:22px;transition:.3s;display:flex;flex-direction:column;border-left:1px solid var(--border)}
 .cart-drawer.open{right:0}
@@ -126,44 +120,91 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 .cart-total{border-top:1px solid var(--border);padding-top:17px}
 .total-line{display:flex;justify-content:space-between;font-weight:700;margin-bottom:15px}
 .checkout-btn,.form-submit{width:100%;border:0;border-radius:8px;padding:13px;background:linear-gradient(110deg,var(--cyan),var(--violet));color:#07111e;font-weight:800}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:300;align-items:center;justify-content:center;padding:15px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:300;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
 .modal-content{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;width:min(550px,100%);max-height:90vh;overflow-y:auto}
-.modal-content.wide{width:min(850px,100%)}
-.modal-header h2{font-size:20px}
 .form-group{margin-bottom:14px}
 .form-group textarea{min-height:85px;resize:vertical}
 .notice{font-size:11px;color:var(--muted);margin-bottom:15px;line-height:1.7}
-.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.detail-image{width:100%;height:330px;object-fit:contain;background:white;border-radius:12px}
-.detail-info h2{font-size:24px;margin:10px 0}
-.detail-price{font-size:25px;color:var(--cyan);font-weight:800;margin:14px 0}
-.detail-info p{font-size:13px;color:var(--muted);line-height:1.8}
-.detail-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.detail-actions button{flex:1}
+
+/* NEW FULL PRODUCT DETAILS PAGE */
+#productDetailsPage{display:none;min-height:75vh;padding:25px 0 55px}
+body.detail-mode #productDetailsPage{display:block}
+body.detail-mode #shopContent,body.detail-mode footer{display:none}
+.back-shop{background:var(--surface2);color:var(--cyan);border:1px solid var(--border);padding:11px 18px;border-radius:8px;font-weight:700;margin-bottom:24px}
+.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:22px}
+.breadcrumb span{color:var(--cyan)}
+.detail-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:35px;align-items:start}
+.detail-gallery{background:#fff;border-radius:16px;padding:20px;min-height:440px;display:flex;align-items:center;justify-content:center;position:relative}
+.detail-gallery img{width:100%;height:400px;object-fit:contain}
+.detail-info{padding:10px 0}
+.detail-info h1{font-size:clamp(24px,3vw,35px);line-height:1.35;margin:12px 0}
+.detail-category{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.detail-price{font-size:32px;color:var(--cyan);font-weight:800;margin:18px 0}
+.detail-description{font-size:14px;color:#c0ccdc;line-height:2;margin:18px 0 22px;white-space:pre-line}
+.stock-label{color:#86efac;font-size:13px;font-weight:600;margin-bottom:18px}
+.detail-quantity{display:flex;align-items:center;gap:15px;margin:20px 0}
+.detail-quantity button{width:38px;height:38px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;color:white;font-size:20px}
+.detail-quantity strong{min-width:25px;text-align:center}
+.detail-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.detail-buttons button{padding:15px 10px;border-radius:9px;border:0;font-weight:800}
+.detail-add{background:transparent;border:1px solid var(--cyan)!important;color:var(--cyan)}
+.detail-buy{background:linear-gradient(110deg,var(--cyan),var(--violet));color:#07111e}
+.detail-secondary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detail-secondary button{background:var(--surface2);border:1px solid var(--border);color:white;border-radius:8px;padding:12px;font-size:12px}
+.detail-divider{border:0;border-top:1px solid var(--border);margin:35px 0}
+.detail-extra h2{font-size:22px;margin-bottom:15px}
+.detail-description-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;color:#c0ccdc;line-height:2;font-size:13px;white-space:pre-line}
 .review-list{margin-top:15px}
-.review-item{padding:12px;background:var(--surface2);border-radius:9px;margin-top:9px}
-.review-item strong{font-size:12px}
-.review-item p{font-size:12px;color:var(--muted);margin-top:5px}
-.stars{color:var(--gold);letter-spacing:2px}
+.review-item{padding:15px;background:var(--surface2);border-radius:9px;margin-top:10px}
+.review-item strong{font-size:13px}
+.review-item p{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.8}
+.stars{color:var(--gold);letter-spacing:2px;margin-top:5px}
+.review-top{display:flex;justify-content:space-between;gap:10px}
+.write-review-btn{background:transparent;color:var(--cyan);border:1px solid var(--cyan);padding:10px 16px;border-radius:8px;font-weight:700}
 .toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--surface2);border:1px solid var(--border);color:white;padding:13px 20px;border-radius:8px;font-size:12px;z-index:500;transition:.3s;max-width:90%;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .floating-support{position:fixed;right:20px;bottom:20px;z-index:90;background:#22c55e;color:white;padding:12px 16px;border-radius:30px;font-size:12px;font-weight:700;box-shadow:0 5px 20px #0005}
-@media(max-width:950px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.banner{height:350px}}
+@media(max-width:950px){
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.banner{height:350px}
+.detail-main{gap:22px}
+.detail-gallery{min-height:350px}
+.detail-gallery img{height:320px}
+}
 @media(max-width:650px){
-.header-inner{flex-wrap:wrap;padding:12px 0;gap:12px}.logo{font-size:25px}
-.search-box{order:3;width:100%;max-width:none}.header-actions{gap:9px}
-.header-btn{font-size:11px}.cart-button{padding:9px 11px;font-size:11px}
-.nav-inner{gap:20px}.banner{height:275px;border-radius:12px}
-.banner-content{left:5%;right:5%}.banner-content h1{font-size:29px}
+.header-inner{flex-wrap:wrap;padding:12px 0;gap:12px}
+.logo{font-size:25px}
+.search-box{order:3;width:100%;max-width:none}
+.header-actions{gap:9px}
+.header-btn{font-size:11px}
+.cart-button{padding:9px 11px;font-size:11px}
+.nav-inner{gap:20px}
+.banner{height:275px;border-radius:12px}
+.banner-content{left:5%;right:5%}
+.banner-content h1{font-size:29px}
 .banner-content p{font-size:11px;max-width:260px}
-.section-heading h2{font-size:21px}.brand-card{width:110px;height:63px;flex-basis:110px}
-.brand-card span{font-size:15px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product-card{padding:8px}.product-image{height:155px}.product-name{font-size:12px;min-height:38px}
-.product-price{font-size:15px}.footer-grid{grid-template-columns:1fr 1fr}
-.footer-grid>div:first-child{grid-column:1/-1}.feature-grid{grid-template-columns:1fr}
-.detail-layout{grid-template-columns:1fr}.detail-image{height:230px}
+.section-heading h2{font-size:21px}
+.brand-card{width:110px;height:63px;flex-basis:110px}
+.brand-card span{font-size:15px}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-card{padding:8px}
+.product-image{height:155px}
+.product-name{font-size:12px;min-height:38px}
+.product-price{font-size:15px}
+.footer-grid{grid-template-columns:1fr 1fr}
+.footer-grid>div:first-child{grid-column:1/-1}
+.feature-grid{grid-template-columns:1fr}
 .panel-row{grid-template-columns:1fr}
+.detail-main{grid-template-columns:1fr;gap:18px}
+.detail-gallery{min-height:270px;padding:12px}
+.detail-gallery img{height:250px}
+.detail-info h1{font-size:25px}
+.detail-price{font-size:28px}
+.detail-buttons{gap:8px}
+.detail-buttons button{font-size:12px}
+.detail-secondary{grid-template-columns:1fr 1fr}
+#productDetailsPage{padding-top:17px}
 }
 </style>
 </head>
@@ -171,24 +212,31 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 <body>
 <header>
 <div class="container header-inner">
-<a href="#" class="logo">NEX<span>ORA</span></a>
+<a href="#" class="logo" onclick="backToShop()">NEX<span>ORA</span></a>
 <div class="search-box">
 <input id="searchInput" type="search" placeholder="Search products and brands...">
 <button onclick="applyFilters()">Search</button>
 </div>
 <div class="header-actions">
-<button class="header-btn" onclick="scrollToProducts()">Shop</button>
+<button class="header-btn" onclick="backToShop();scrollToProducts()">Shop</button>
 <button class="header-btn" onclick="showWishlist()">♡ Wishlist</button>
 <button class="cart-button" onclick="openCart()">Cart <span class="cart-count" id="cartCount">0</span></button>
 </div>
 </div>
 <nav><div class="container nav-inner">
-<a href="#">HOME</a><a href="#categories">CATEGORIES</a><a href="#brands">TOP BRANDS</a>
-<a href="#products">SHOP</a><a href="#tracking">TRACK ORDER</a><a href="#about">ABOUT US</a><a href="admin.html">ADMIN</a>
+<a href="#" onclick="backToShop()">HOME</a>
+<a href="#categories" onclick="backToShop()">CATEGORIES</a>
+<a href="#brands" onclick="backToShop()">TOP BRANDS</a>
+<a href="#products" onclick="backToShop()">SHOP</a>
+<a href="#tracking" onclick="backToShop()">TRACK ORDER</a>
+<a href="#about" onclick="backToShop()">ABOUT US</a>
+<a href="admin.html">ADMIN</a>
 </div></nav>
 </header>
 
 <main>
+<div id="shopContent">
+
 <section class="banner-section" id="categories">
 <div class="container"><div class="banner">
 <div class="banner-track" id="bannerTrack">
@@ -198,7 +246,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 <div class="banner-slide"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1800&q=90" alt="Shoes"><div class="banner-content"><span class="banner-tag">FASHION & FOOTWEAR</span><h1>Step Into<br>Your Style.</h1><p>Discover sneakers and everyday footwear.</p><a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Shoes →</a></div></div>
 <div class="banner-slide"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1800&q=90" alt="Shirts"><div class="banner-content"><span class="banner-tag">EVERYDAY FASHION</span><h1>Wear Your<br>Own Identity.</h1><p>Find your style with fresh everyday fashion.</p><a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Fashion →</a></div></div>
 <div class="banner-slide"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1800&q=90" alt="Football"><div class="banner-content"><span class="banner-tag">FOOTBALL COLLECTION</span><h1>Show Your<br>Football Passion.</h1><p>Discover football jerseys and sportswear.</p><a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Jerseys →</a></div></div>
-<div class="banner-slide"><img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1800&q=90" alt="Toys"><div class="banner-content"><span class="banner-tag">TOYS & LIFESTYLE</span><h1>Discover Fun.<br>Explore More.</h1><p>Explore exciting toys, gifts and lifestyle products.</p><a href="#products" class="banner-btn" onclick="setCategory('Lifestyle')">Explore Toys →</a></div></div>
+<div class="banner-slide"><img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1800&q=90" alt="Lifestyle"><div class="banner-content"><span class="banner-tag">TOYS & LIFESTYLE</span><h1>Discover Fun.<br>Explore More.</h1><p>Explore exciting toys, gifts and lifestyle products.</p><a href="#products" class="banner-btn" onclick="setCategory('Lifestyle')">Explore More →</a></div></div>
 </div>
 <div class="banner-dots" id="bannerDots"></div>
 </div></div>
@@ -243,8 +291,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 <div class="feature-card"><h3>🚚 Cash on Delivery</h3><p>Convenient payment when your order arrives.</p></div>
 <div class="feature-card"><h3>🔎 Order Tracking</h3><p>Check your order status using your Order ID.</p></div>
 <div class="feature-card"><h3>💬 Customer Support</h3><p>Contact us for product questions and support.</p></div>
-</div>
-</div></section>
+</div></div></section>
 
 <section class="section" id="tracking"><div class="container">
 <div class="section-heading"><h2>Track Your Order</h2></div>
@@ -256,8 +303,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 </div>
 <button class="primary" style="margin-top:14px" onclick="trackOrder()">Track Order</button>
 <div id="trackingResult"></div>
-</div>
-</div></section>
+</div></div></section>
 
 <section class="section" id="history"><div class="container">
 <div class="section-heading"><h2>Find My Orders</h2></div>
@@ -266,16 +312,24 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 <div class="panel-row">
 <div><label>Phone Number</label><input id="historyPhone" type="tel" placeholder="01XXXXXXXXX"></div>
 <div style="display:flex;align-items:end"><button class="primary" style="width:100%" onclick="loadOrderHistory()">Find Orders</button></div>
+</div><div id="historyResult"></div>
+</div></div></section>
+
 </div>
-<div id="historyResult"></div>
+
+<!-- FULL PRODUCT PAGE -->
+<section id="productDetailsPage">
+<div class="container">
+<button class="back-shop" onclick="backToShop()">← Back to Shop</button>
+<div id="fullDetailContent"></div>
 </div>
-</div></section>
+</section>
 </main>
 
 <footer id="about"><div class="container">
 <div class="footer-grid">
 <div><h3 class="logo">NEX<span>ORA</span></h3><p>Discover More. Shop Smarter.</p><p>Your destination for quality products and a smarter shopping experience.</p></div>
-<div><h3>Quick Links</h3><p><a href="#">Home</a></p><p><a href="#products">Shop</a></p><p><a href="#brands">Brands</a></p><p><a href="#tracking">Track Order</a></p><p><a href="admin.html">Admin</a></p></div>
+<div><h3>Quick Links</h3><p><a href="#" onclick="backToShop()">Home</a></p><p><a href="#products" onclick="backToShop()">Shop</a></p><p><a href="#brands" onclick="backToShop()">Brands</a></p><p><a href="#tracking" onclick="backToShop()">Track Order</a></p><p><a href="admin.html">Admin</a></p></div>
 <div><h3>Customer Support</h3><p>Product Inquiry</p><p>Cash on Delivery</p><p>Order Tracking</p></div>
 </div>
 <div class="footer-bottom">© 2026 NEXORA. All Rights Reserved.</div>
@@ -293,10 +347,8 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 <div class="total-line"><span>Discount</span><span id="discountTotal">৳0</span></div>
 <div class="total-line"><span>Total</span><span id="finalTotal">৳0</span></div>
 <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
-</div>
-</aside>
+</div></aside>
 
-<!-- CHECKOUT -->
 <div class="modal" id="checkoutModal"><div class="modal-content">
 <div class="modal-header"><h2>Checkout</h2><button class="close-btn" onclick="closeModal('checkoutModal')">×</button></div>
 <p class="notice">Payment method: Cash on Delivery.</p>
@@ -308,7 +360,6 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 <button type="submit" class="form-submit" id="checkoutSubmit">Place Order</button>
 </form></div></div>
 
-<!-- INQUIRY -->
 <div class="modal" id="inquiryModal"><div class="modal-content">
 <div class="modal-header"><h2>Ask About Product</h2><button class="close-btn" onclick="closeModal('inquiryModal')">×</button></div>
 <p class="notice" id="inquiryProduct"></p>
@@ -319,13 +370,6 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 <button type="submit" class="form-submit" id="inquirySubmit">Send Inquiry</button>
 </form></div></div>
 
-<!-- PRODUCT DETAILS -->
-<div class="modal" id="detailModal"><div class="modal-content wide">
-<div class="modal-header"><h2>Product Details</h2><button class="close-btn" onclick="closeModal('detailModal')">×</button></div>
-<div id="detailContent"></div>
-</div></div>
-
-<!-- REVIEW -->
 <div class="modal" id="reviewModal"><div class="modal-content">
 <div class="modal-header"><h2>Write a Review</h2><button class="close-btn" onclick="closeModal('reviewModal')">×</button></div>
 <p class="notice" id="reviewProductName"></p>
@@ -339,23 +383,17 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 <div class="toast" id="toast"></div>
 
 <script>
-/* SUPABASE CONFIGURATION - ORIGINAL KEYS PRESERVED */
-const SUPABASE_URL = "https://fomjxyfyeybcmubbgwbr.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_Fvzv3Mc8wiS6R0v-0SGDJg_Z5mkDH-D";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const SUPABASE_URL="https://fomjxyfyeybcmubbgwbr.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_Fvzv3Mc8wiS6R0v-0SGDJg_Z5mkDH-D";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-/* GLOBAL STATE */
 let products=[];
 let cart=JSON.parse(localStorage.getItem("nexora_cart")||"[]");
 let wishlist=JSON.parse(localStorage.getItem("nexora_wishlist")||"[]");
 let selectedCategory="All";
-let inquiryProduct=null;
-let detailProduct=null;
-let reviewProduct=null;
-let appliedCoupon=null;
-let discountAmount=0;
+let inquiryProduct=null,detailProduct=null,reviewProduct=null;
+let detailQty=1,appliedCoupon=null,discountAmount=0;
 
-/* HELPERS */
 function money(v){return "৳"+Number(v||0).toLocaleString("en-BD")}
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}
@@ -387,26 +425,22 @@ const {data,error}=await supabaseClient.from("products")
 .eq("active",true).order("created_at",{ascending:false});
 if(error){console.error(error);grid.innerHTML='<div class="empty-products">Unable to load products. Please refresh the page.</div>';return}
 products=data||[];
-populateBrands();
-renderProducts();
-renderCart();
+populateBrands();renderProducts();renderCart();
 }
 function populateBrands(){
-const brands=[...new Set(products.map(p=>p.brand).filter(Boolean))];
 const select=document.getElementById("brandFilter");
-select.innerHTML='<option value="">All Brands</option>'+brands.map(b=>`<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join("");
+select.innerHTML='<option value="">All Brands</option>';
 }
 function renderProducts(){
 const grid=document.getElementById("productGrid");
 const search=document.getElementById("searchInput").value.toLowerCase().trim();
-const brand=document.getElementById("brandFilter").value;
 const min=Number(document.getElementById("minPrice").value)||0;
 const max=Number(document.getElementById("maxPrice").value)||Infinity;
 const sort=document.getElementById("sortFilter").value;
 let filtered=products.filter(p=>{
 const categoryMatch=selectedCategory==="All"||String(p.category||"").toLowerCase()===selectedCategory.toLowerCase();
-const searchMatch=[p.name,p.category,p.description,p.brand].some(x=>String(x||"").toLowerCase().includes(search));
-return categoryMatch&&searchMatch&&Number(p.price)>=min&&Number(p.price)<=max&&(!brand||p.brand===brand);
+const searchMatch=[p.name,p.category,p.description].some(x=>String(x||"").toLowerCase().includes(search));
+return categoryMatch&&searchMatch&&Number(p.price)>=min&&Number(p.price)<=max;
 });
 if(sort==="low")filtered.sort((a,b)=>Number(a.price)-Number(b.price));
 if(sort==="high")filtered.sort((a,b)=>Number(b.price)-Number(a.price));
@@ -417,7 +451,7 @@ const id=Number(p.id),name=escapeHTML(p.name),image=escapeHTML(p.image_url||"htt
 const wished=wishlist.some(x=>Number(x)===id);
 return `<article class="product-card">
 <div class="product-image" onclick="openDetails(${id})"><img src="${image}" alt="${name}" loading="lazy" onerror="this.src='https://placehold.co/600x500?text=NEXORA'"></div>
-<button class="wish-btn ${wished?"active":""}" onclick="toggleWishlist(${id})" aria-label="Wishlist">${wished?"♥":"♡"}</button>
+<button class="wish-btn ${wished?"active":""}" onclick="toggleWishlist(${id})">${wished?"♥":"♡"}</button>
 <div class="product-info">
 <div class="product-category">${escapeHTML(p.category)}</div>
 <h3 class="product-name" onclick="openDetails(${id})">${name}</h3>
@@ -445,58 +479,128 @@ else{wishlist.push(id);showToast("Added to wishlist")}
 saveWishlist();renderProducts();
 }
 function showWishlist(){
+backToShop();
 const saved=products.filter(p=>wishlist.some(id=>Number(id)===Number(p.id)));
-selectedCategory="All";
 document.getElementById("productHeading").textContent="Your Wishlist";
 document.getElementById("products").scrollIntoView({behavior:"smooth"});
 const grid=document.getElementById("productGrid");
-if(!saved.length){grid.innerHTML='<div class="empty-products">Your wishlist is empty. Save products using the heart icon.</div>';return}
+if(!saved.length){grid.innerHTML='<div class="empty-products">Your wishlist is empty.</div>';return}
 grid.innerHTML=saved.map(p=>`<article class="product-card"><div class="product-image" onclick="openDetails(${Number(p.id)})"><img src="${escapeHTML(p.image_url||"https://placehold.co/600x500")}" alt="${escapeHTML(p.name)}"></div><div class="product-info"><div class="product-category">${escapeHTML(p.category)}</div><h3 class="product-name" onclick="openDetails(${Number(p.id)})">${escapeHTML(p.name)}</h3><div class="product-price">${money(p.price)}</div><div class="product-actions"><button class="add-btn" onclick="toggleWishlist(${Number(p.id)})">Remove</button><button class="buy-btn" onclick="buyNow(${Number(p.id)})">Buy Now</button></div></div></article>`).join("");
 }
 
-/* PRODUCT DETAILS + REVIEWS */
+/* NEW PRODUCT DETAILS PAGE */
 async function openDetails(id){
 detailProduct=products.find(p=>Number(p.id)===Number(id));
 if(!detailProduct)return;
+detailQty=1;
 const p=detailProduct;
-document.getElementById("detailContent").innerHTML=`
-<div class="detail-layout">
-<div><img class="detail-image" src="${escapeHTML(p.image_url||"https://placehold.co/600x500?text=NEXORA")}" alt="${escapeHTML(p.name)}"></div>
-<div class="detail-info"><div class="product-category">${escapeHTML(p.category)}</div><h2>${escapeHTML(p.name)}</h2>
-<div class="detail-price">${money(p.price)}</div><p>${escapeHTML(p.description||"Product details are not available yet.")}</p>
-<div class="detail-actions"><button class="primary" onclick="addToCart(${Number(p.id)})">Add to Cart</button><button class="primary" onclick="buyNow(${Number(p.id)})">Buy Now</button></div>
-<button class="ask-btn" onclick="openInquiry(${Number(p.id)})">Ask About This Product</button>
-<button class="ask-btn" onclick="openReview(${Number(p.id)})">Write a Review</button></div>
-</div><div style="margin-top:25px"><h3>Customer Reviews</h3><div id="reviewList" class="review-list"><p class="notice">Loading reviews...</p></div></div>`;
-openModal("detailModal");
+const image=escapeHTML(p.image_url||"https://placehold.co/700x700?text=NEXORA");
+const wished=wishlist.some(x=>Number(x)===Number(id));
+
+document.body.classList.add("detail-mode");
+history.pushState({productId:id},"","#product-"+id);
+window.scrollTo({top:0,behavior:"smooth"});
+
+document.getElementById("fullDetailContent").innerHTML=`
+<div class="breadcrumb"><span>Home</span> / <span>Shop</span> / ${escapeHTML(p.category||"Product")} / ${escapeHTML(p.name)}</div>
+<div class="detail-main">
+<div class="detail-gallery">
+<img src="${image}" alt="${escapeHTML(p.name)}" onerror="this.src='https://placehold.co/700x700?text=NEXORA'">
+</div>
+<div class="detail-info">
+<div class="detail-category">${escapeHTML(p.category||"General")}</div>
+<h1>${escapeHTML(p.name)}</h1>
+<div class="detail-price">${money(p.price)}</div>
+<div class="stock-label">✓ Available for Order</div>
+<p class="detail-description">${escapeHTML(p.description||"Product details are not available yet.")}</p>
+<div class="detail-quantity">
+<strong>Quantity:</strong>
+<button onclick="changeDetailQty(-1)">−</button>
+<strong id="detailQtyValue">1</strong>
+<button onclick="changeDetailQty(1)">+</button>
+</div>
+<div class="detail-buttons">
+<button class="detail-add" onclick="addDetailToCart()">Add to Cart</button>
+<button class="detail-buy" onclick="buyDetailNow()">Buy Now</button>
+</div>
+<div class="detail-secondary">
+<button onclick="toggleWishlist(${Number(p.id)});updateDetailWishlist(this)">${wished?"♥ Saved to Wishlist":"♡ Add to Wishlist"}</button>
+<button onclick="openInquiry(${Number(p.id)})">✉ Ask About Product</button>
+</div>
+</div>
+</div>
+<hr class="detail-divider">
+<div class="detail-extra">
+<h2>Product Description</h2>
+<div class="detail-description-box">${escapeHTML(p.description||"No additional product description has been provided.")}</div>
+</div>
+<hr class="detail-divider">
+<div class="detail-extra">
+<div class="review-top"><h2>Customer Reviews</h2><button class="write-review-btn" onclick="openReview(${Number(p.id)})">Write a Review</button></div>
+<div id="reviewList" class="review-list"><p class="notice">Loading customer reviews...</p></div>
+</div>`;
 loadReviews(id);
 }
+function changeDetailQty(amount){
+detailQty=Math.max(1,Math.min(99,detailQty+amount));
+document.getElementById("detailQtyValue").textContent=detailQty;
+}
+function addDetailToCart(){
+if(!detailProduct)return;
+addQuantityToCart(detailProduct.id,detailQty);
+}
+function buyDetailNow(){
+if(!detailProduct)return;
+addQuantityToCart(detailProduct.id,detailQty);
+openCart();
+}
+function updateDetailWishlist(button){
+const wished=wishlist.some(x=>Number(x)===Number(detailProduct.id));
+button.textContent=wished?"♥ Saved to Wishlist":"♡ Add to Wishlist";
+}
+function backToShop(){
+document.body.classList.remove("detail-mode");
+if(location.hash.startsWith("#product-"))history.replaceState({},"",location.pathname+location.search);
+window.scrollTo({top:0,behavior:"smooth"});
+}
+window.addEventListener("popstate",()=>{
+document.body.classList.remove("detail-mode");
+});
+
 async function loadReviews(id){
 const box=document.getElementById("reviewList");
-const {data,error}=await supabaseClient.from("reviews").select("customer_name,rating,comment,created_at").eq("product_id",id).order("created_at",{ascending:false});
-if(error){box.innerHTML='<p class="notice">Reviews are not available yet. Database setup may be required.</p>';return}
-if(!data?.length){box.innerHTML='<p class="notice">No reviews yet. Be the first to review this product.</p>';return}
-box.innerHTML=data.map(r=>`<div class="review-item"><strong>${escapeHTML(r.customer_name)}</strong><div class="stars">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${escapeHTML(r.comment)}</p></div>`).join("");
+if(!box)return;
+const {data,error}=await supabaseClient.from("reviews")
+.select("customer_name,rating,review_text,created_at")
+.eq("product_id",id).eq("approved",true)
+.order("created_at",{ascending:false});
+if(error){console.error(error);box.innerHTML='<p class="notice">Reviews are temporarily unavailable.</p>';return}
+if(!data?.length){box.innerHTML='<p class="notice">No approved reviews yet. Be the first to share your experience!</p>';return}
+box.innerHTML=data.map(r=>`<div class="review-item"><strong>${escapeHTML(r.customer_name)}</strong><div class="stars">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${escapeHTML(r.review_text)}</p></div>`).join("");
 }
 function openReview(id){
 reviewProduct=products.find(p=>Number(p.id)===Number(id));
 if(!reviewProduct)return;
 document.getElementById("reviewProductName").textContent="Product: "+reviewProduct.name;
-closeModal("detailModal");openModal("reviewModal");
+openModal("reviewModal");
 }
 document.getElementById("reviewForm").addEventListener("submit",async e=>{
 e.preventDefault();if(!reviewProduct)return;
-const btn=document.getElementById("reviewSubmit");btn.disabled=true;btn.textContent="Submitting...";
+const btn=document.getElementById("reviewSubmit");
+btn.disabled=true;btn.textContent="Submitting...";
 try{
 const {error}=await supabaseClient.from("reviews").insert([{
 product_id:reviewProduct.id,
 customer_name:document.getElementById("reviewName").value.trim(),
 rating:Number(document.getElementById("reviewRating").value),
-comment:document.getElementById("reviewComment").value.trim()
+review_text:document.getElementById("reviewComment").value.trim(),
+approved:false
 }]);
 if(error)throw error;
-closeModal("reviewModal");document.getElementById("reviewForm").reset();showToast("Thank you for your review!");
-}catch(err){console.error(err);showToast("Review could not be submitted. Check database setup and permissions.")}
+closeModal("reviewModal");
+document.getElementById("reviewForm").reset();
+showToast("Thank you! Your review is awaiting approval.");
+}catch(err){console.error(err);showToast("Review could not be submitted. Please try again.")}
 finally{btn.disabled=false;btn.textContent="Submit Review"}
 });
 
@@ -504,11 +608,12 @@ finally{btn.disabled=false;btn.textContent="Submit Review"}
 function saveCart(){localStorage.setItem("nexora_cart",JSON.stringify(cart));updateCartCount()}
 function getCartProducts(){return cart.map(item=>{const p=products.find(x=>Number(x.id)===Number(item.id));return p?{...p,qty:item.qty}:null}).filter(Boolean)}
 function updateCartCount(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+Number(x.qty||0),0)}
-function addToCart(id){
+function addQuantityToCart(id,quantity){
 const item=cart.find(x=>Number(x.id)===Number(id));
-if(item)item.qty++;else cart.push({id,qty:1});
+if(item)item.qty+=quantity;else cart.push({id,qty:quantity});
 saveCart();renderCart();showToast("Product added to cart!");
 }
+function addToCart(id){addQuantityToCart(id,1)}
 function buyNow(id){addToCart(id);openCart()}
 function changeQty(id,amount){
 const item=cart.find(x=>Number(x.id)===Number(id));if(!item)return;
@@ -519,7 +624,7 @@ function removeFromCart(id){cart=cart.filter(x=>Number(x.id)!==Number(id));saveC
 function cartSubtotal(){return getCartProducts().reduce((s,p)=>s+Number(p.price)*p.qty,0)}
 function renderCart(){
 const box=document.getElementById("cartItems"),items=getCartProducts();
-if(!items.length){box.innerHTML='<p class="muted" style="text-align:center;padding:40px 0">Your cart is empty.</p>'}
+if(!items.length)box.innerHTML='<p class="muted" style="text-align:center;padding:40px 0">Your cart is empty.</p>';
 else box.innerHTML=items.map(p=>`<div class="cart-item"><img src="${escapeHTML(p.image_url||"https://placehold.co/100")}" alt="${escapeHTML(p.name)}"><div class="cart-item-info"><h4>${escapeHTML(p.name)}</h4><p>${money(p.price)}</p><div class="qty-controls"><button onclick="changeQty(${Number(p.id)},-1)">−</button><span>${p.qty}</span><button onclick="changeQty(${Number(p.id)},1)">+</button><button class="remove-btn" onclick="removeFromCart(${Number(p.id)})">Remove</button></div></div></div>`).join("");
 updateCartTotals();
 }
@@ -546,7 +651,7 @@ if(data.expires_at&&new Date(data.expires_at)<new Date()){appliedCoupon=null;mes
 if(data.usage_limit!==null&&Number(data.used_count)>=Number(data.usage_limit)){appliedCoupon=null;message.textContent="Coupon usage limit reached.";updateCartTotals();return}
 if(Number(data.discount_percent)<=0||Number(data.discount_percent)>100)throw new Error("Invalid discount setting");
 appliedCoupon=data;message.textContent=Number(data.discount_percent)+"% discount applied!";updateCartTotals();showToast("Coupon applied!");
-}catch(err){console.error(err);appliedCoupon=null;message.textContent="Coupon system is not ready. Database setup may be required.";updateCartTotals()}
+}catch(err){console.error(err);appliedCoupon=null;message.textContent="Coupon system is not ready.";updateCartTotals()}
 }
 
 /* CHECKOUT */
@@ -573,7 +678,6 @@ const btn=document.getElementById("checkoutSubmit");btn.disabled=true;btn.textCo
 try{
 const {error}=await supabaseClient.from("orders").insert([order]);
 if(error)throw error;
-if(appliedCoupon){try{await supabaseClient.from("coupons").update({used_count:(Number(appliedCoupon.used_count)||0)+1}).eq("code",appliedCoupon.code)}catch(e){console.warn("Coupon counter update:",e)}}
 cart=[];appliedCoupon=null;discountAmount=0;saveCart();renderCart();
 closeModal("checkoutModal");document.getElementById("checkoutForm").reset();
 document.getElementById("couponMessage").textContent="";document.getElementById("couponInput").value="";
@@ -594,9 +698,9 @@ box.innerHTML='<p class="notice">Searching for your order...</p>';
 try{
 const {data,error}=await supabaseClient.from("orders").select("order_id,customer_name,phone,status,total_price,created_at").eq("order_id",orderId).eq("phone",phone).maybeSingle();
 if(error)throw error;
-if(!data){box.innerHTML='<div class="result-box">No matching order found. Please check your Order ID and phone number.</div>';return}
-box.innerHTML=`<div class="result-box"><strong>Order:</strong> ${escapeHTML(data.order_id)}<br><strong>Customer:</strong> ${escapeHTML(data.customer_name)}<br><strong>Status:</strong> <span style="color:var(--cyan)">${escapeHTML(data.status||"Pending")}</span><br><strong>Total:</strong> ${money(data.total_price)}<br><strong>Order Date:</strong> ${data.created_at?new Date(data.created_at).toLocaleString():"Not available"}</div>`;
-}catch(err){console.error(err);box.innerHTML='<div class="result-box">Order tracking is not available. Supabase read permissions for order tracking may need to be configured.</div>'}
+if(!data){box.innerHTML='<div class="result-box">No matching order found. Please check your details.</div>';return}
+box.innerHTML=`<div class="result-box"><strong>Order:</strong> ${escapeHTML(data.order_id)}<br><strong>Customer:</strong> ${escapeHTML(data.customer_name)}<br><strong>Status:</strong> ${escapeHTML(data.status||"Pending")}<br><strong>Total:</strong> ${money(data.total_price)}<br><strong>Order Date:</strong> ${data.created_at?new Date(data.created_at).toLocaleString():"Not available"}</div>`;
+}catch(err){console.error(err);box.innerHTML='<div class="result-box">Order tracking is not available. Database permissions may need configuration.</div>'}
 }
 async function loadOrderHistory(){
 const phone=document.getElementById("historyPhone").value.trim();
@@ -608,7 +712,7 @@ const {data,error}=await supabaseClient.from("orders").select("order_id,status,t
 if(error)throw error;
 if(!data?.length){box.innerHTML='<div class="result-box">No orders found for this phone number.</div>';return}
 box.innerHTML=data.map(o=>`<div class="result-box"><strong>${escapeHTML(o.order_id)}</strong><br>Status: ${escapeHTML(o.status||"Pending")}<br>Total: ${money(o.total_price)}<br><small>${o.created_at?new Date(o.created_at).toLocaleString():""}</small></div>`).join("");
-}catch(err){console.error(err);box.innerHTML='<div class="result-box">Order history is unavailable. Database read permissions may need configuration.</div>'}
+}catch(err){console.error(err);box.innerHTML='<div class="result-box">Order history is unavailable.</div>'}
 }
 
 /* INQUIRY */
