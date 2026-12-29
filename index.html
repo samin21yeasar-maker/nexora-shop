@@ -134,8 +134,61 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 .breadcrumb{font-size:12px;color:var(--muted);margin-bottom:22px}
 .breadcrumb span{color:var(--cyan)}
 .detail-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:35px;align-items:start}
-.detail-gallery{background:#fff;border-radius:16px;padding:20px;min-height:440px;display:flex;align-items:center;justify-content:center;position:relative}
-.detail-gallery img{width:100%;height:400px;object-fit:contain}
+
+/* PRODUCT IMAGE GALLERY */
+.detail-gallery{
+background:#fff;
+border-radius:16px;
+padding:20px;
+min-height:440px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+.detail-main-image{
+width:100%;
+height:390px;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+.detail-main-image img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+.detail-thumbnails{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+width:100%;
+margin-top:18px;
+}
+.detail-thumb{
+width:68px;
+height:68px;
+padding:4px;
+border:2px solid #dbe2ea;
+border-radius:9px;
+background:#fff;
+overflow:hidden;
+cursor:pointer;
+transition:.2s;
+}
+.detail-thumb img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+.detail-thumb:hover,.detail-thumb.active{
+border-color:#06b6d4;
+box-shadow:0 0 0 2px #67e8f940;
+}
 .detail-info{padding:10px 0}
 .detail-info h1{font-size:clamp(24px,3vw,35px);line-height:1.35;margin:12px 0}
 .detail-category{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
@@ -188,7 +241,7 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 .banner{height:350px}
 .detail-main{gap:22px}
 .detail-gallery{min-height:350px}
-.detail-gallery img{height:320px}
+.detail-main-image{height:310px}
 }
 @media(max-width:650px){
 .header-inner{flex-wrap:wrap;padding:12px 0;gap:12px}
@@ -216,7 +269,8 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 .panel-row{grid-template-columns:1fr}
 .detail-main{grid-template-columns:1fr;gap:18px}
 .detail-gallery{min-height:270px;padding:12px}
-.detail-gallery img{height:250px}
+.detail-main-image{height:250px}
+.detail-thumb{width:58px;height:58px}
 .detail-info h1{font-size:25px}
 .detail-price{font-size:28px}
 .detail-buttons{gap:8px}
@@ -452,6 +506,7 @@ let wishlist=JSON.parse(localStorage.getItem("nexora_wishlist")||"[]");
 let selectedCategory="All";
 let inquiryProduct=null,detailProduct=null,reviewProduct=null;
 let detailQty=1,appliedCoupon=null,discountAmount=0;
+let detailImages=[];
 
 function money(v){return "৳"+Number(v||0).toLocaleString("en-BD")}
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
@@ -555,7 +610,7 @@ bannerTimer=setInterval(()=>goToBanner(currentBanner+1),5000);
 async function loadProducts(){
 const grid=document.getElementById("productGrid");
 const {data,error}=await supabaseClient.from("products")
-.select("id,name,description,price,image_url,category,active,created_at")
+.select("id,name,description,price,image_url,image_urls,category,active,created_at")
 .eq("active",true).order("created_at",{ascending:false});
 
 if(error){
@@ -659,6 +714,55 @@ grid.innerHTML=saved.map(p=>`<article class="product-card">
 </div></article>`).join("");
 }
 
+/* PRODUCT IMAGE GALLERY */
+function isSafeImageURL(value){
+try{
+const url=new URL(String(value));
+return url.protocol==="https:"||url.protocol==="http:";
+}catch(error){
+return false;
+}
+}
+
+function getProductImages(product){
+const images=[];
+const source=Array.isArray(product.image_urls)?product.image_urls:[];
+
+source.forEach(url=>{
+const clean=String(url||"").trim();
+if(clean&&isSafeImageURL(clean)&&!images.includes(clean)&&images.length<10){
+images.push(clean);
+}
+});
+
+const mainImage=String(product.image_url||"").trim();
+if(mainImage&&isSafeImageURL(mainImage)&&!images.includes(mainImage)&&images.length<10){
+images.unshift(mainImage);
+}
+
+if(!images.length){
+images.push("https://placehold.co/700x700?text=NEXORA");
+}
+
+return images.slice(0,10);
+}
+
+function changeDetailImage(index){
+if(index<0||index>=detailImages.length)return;
+
+const mainImage=document.getElementById("detailMainImage");
+if(!mainImage)return;
+
+mainImage.src=detailImages[index];
+mainImage.onerror=function(){
+this.src="https://placehold.co/700x700?text=NEXORA";
+};
+
+document.querySelectorAll(".detail-thumb").forEach((thumb,i)=>{
+thumb.classList.toggle("active",i===index);
+});
+}
+
 /* PRODUCT DETAILS */
 async function openDetails(id){
 detailProduct=products.find(p=>Number(p.id)===Number(id));
@@ -666,17 +770,28 @@ if(!detailProduct)return;
 
 detailQty=1;
 const p=detailProduct;
-const image=escapeHTML(p.image_url||"https://placehold.co/700x700?text=NEXORA");
+detailImages=getProductImages(p);
 const wished=wishlist.some(x=>Number(x)===Number(id));
 
 document.body.classList.add("detail-mode");
 history.pushState({productId:id},"","#product-"+id);
 window.scrollTo({top:0,behavior:"smooth"});
 
+const thumbnails=detailImages.map((url,index)=>`
+<button type="button" class="detail-thumb ${index===0?"active":""}" onclick="changeDetailImage(${index})" aria-label="View product image ${index+1}">
+<img src="${escapeHTML(url)}" alt="Product image ${index+1}" loading="lazy" onerror="this.src='https://placehold.co/100x100?text=Image'">
+</button>
+`).join("");
+
 document.getElementById("fullDetailContent").innerHTML=`
 <div class="breadcrumb"><span>Home</span> / <span>Shop</span> / ${escapeHTML(p.category||"Product")} / ${escapeHTML(p.name)}</div>
 <div class="detail-main">
-<div class="detail-gallery"><img src="${image}" alt="${escapeHTML(p.name)}" onerror="this.src='https://placehold.co/700x700?text=NEXORA'"></div>
+<div class="detail-gallery">
+<div class="detail-main-image">
+<img id="detailMainImage" src="${escapeHTML(detailImages[0])}" alt="${escapeHTML(p.name)}" onerror="this.src='https://placehold.co/700x700?text=NEXORA'">
+</div>
+<div class="detail-thumbnails">${thumbnails}</div>
+</div>
 <div class="detail-info">
 <div class="detail-category">${escapeHTML(p.category||"General")}</div>
 <h1>${escapeHTML(p.name)}</h1>
