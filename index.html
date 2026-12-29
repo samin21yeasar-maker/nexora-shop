@@ -6,1336 +6,634 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1120">
 <meta name="description" content="NEXORA - Discover More. Shop Smarter.">
-<title>NEXORA | Discover More. Shop Smarter.</title>
+<title>NEXORA | Premium Shopping</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-  --bg:#0b1120;
-  --surface:#111c30;
-  --surface2:#17243a;
-  --cyan:#67e8f9;
-  --violet:#a78bfa;
-  --white:#f8fafc;
-  --muted:#9aaac0;
-  --border:rgba(148,163,184,.16);
+--bg:#0b1120;--surface:#111c30;--surface2:#17243a;
+--cyan:#67e8f9;--violet:#a78bfa;--white:#f8fafc;
+--muted:#9aaac0;--border:rgba(148,163,184,.16);
+--danger:#fb7185;--gold:#fbbf24;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--white)}
-button,input,textarea{font-family:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .container{width:min(1450px,94%);margin:auto}
-
-/* HEADER */
 header{position:sticky;top:0;z-index:100;background:rgba(11,17,32,.97);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
-.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .logo{font-size:29px;font-weight:800;letter-spacing:-1.5px}
 .logo span{color:var(--cyan)}
-.search-box{width:42%;max-width:530px;display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.search-box{width:40%;max-width:530px;display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:9px;overflow:hidden}
 .search-box input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:13px;color:white}
-.search-box button{background:var(--cyan);color:#07111e;border:0;padding:0 20px;font-weight:700}
-.header-actions{display:flex;align-items:center;gap:15px}
+.search-box button,.primary{background:linear-gradient(110deg,var(--cyan),var(--violet));color:#07111e;border:0;padding:12px 19px;font-weight:800;border-radius:8px}
+.header-actions{display:flex;align-items:center;gap:12px}
 .header-btn{background:none;border:0;color:white;font-weight:600}
-.cart-button{background:linear-gradient(110deg,var(--cyan),var(--violet));color:#08111f;border:0;border-radius:8px;padding:11px 16px;font-weight:800}
+.cart-button{background:linear-gradient(110deg,var(--cyan),var(--violet));color:#08111f;border:0;border-radius:8px;padding:11px 15px;font-weight:800}
 .cart-count{background:#101a2c;color:var(--cyan);border-radius:20px;padding:2px 7px;margin-left:4px}
 nav{border-top:1px solid var(--border)}
-.nav-inner{display:flex;align-items:center;gap:30px;min-height:43px;overflow-x:auto;white-space:nowrap}
+.nav-inner{display:flex;align-items:center;gap:27px;min-height:43px;overflow-x:auto;white-space:nowrap}
 .nav-inner a{font-size:12px;color:#c4d0e0;font-weight:600}
 .nav-inner a:hover{color:var(--cyan)}
-
-/* HERO BANNER SLIDER */
 .banner-section{padding:22px 0 10px}
-.banner{
-  height:clamp(270px,37vw,490px);
-  position:relative;
-  overflow:hidden;
-  border-radius:17px;
-  border:1px solid var(--border);
-  background:#111c30;
-}
-.banner-track{
-  display:flex;
-  width:100%;
-  height:100%;
-  transition:transform .8s cubic-bezier(.22,.61,.36,1);
-  will-change:transform;
-}
-.banner-slide{
-  flex:0 0 100%;
-  width:100%;
-  height:100%;
-  position:relative;
-  overflow:hidden;
-}
-.banner-slide img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.banner-slide:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,rgba(5,10,22,.91),rgba(5,10,22,.63) 43%,rgba(5,10,22,.08));
-}
-.banner-content{
-  position:absolute;
-  z-index:2;
-  left:6%;
-  top:50%;
-  transform:translateY(-50%);
-  max-width:540px;
-}
-.banner-tag{
-  display:inline-block;
-  color:var(--cyan);
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:2px;
-  margin-bottom:13px;
-}
-.banner-content h1{
-  font-size:clamp(28px,4vw,53px);
-  line-height:1.15;
-  font-weight:800;
-  margin-bottom:13px;
-}
-.banner-content p{
-  color:#d4deed;
-  font-size:14px;
-  margin-bottom:24px;
-}
-.banner-btn{
-  display:inline-block;
-  padding:12px 24px;
-  border-radius:8px;
-  background:linear-gradient(110deg,var(--cyan),var(--violet));
-  color:#07111e;
-  font-size:13px;
-  font-weight:800;
-}
-.banner-dots{
-  position:absolute;
-  z-index:5;
-  bottom:17px;
-  left:50%;
-  transform:translateX(-50%);
-  display:flex;
-  gap:9px;
-}
-.banner-dot{
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  border:0;
-  background:rgba(255,255,255,.5);
-  padding:0;
-  transition:.25s;
-}
-.banner-dot.active{
-  background:var(--cyan);
-  width:27px;
-  border-radius:10px;
-}
-
-/* SECTION */
-.section{padding:26px 0}
-.section-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:20px;
-}
-.section-heading h2{font-size:25px;font-weight:700}
-.view-all{border:0;background:none;color:var(--cyan);font-weight:700}
-
-/* BRAND SLIDER - MOVES LEFT TO RIGHT */
+.banner{height:clamp(270px,37vw,490px);position:relative;overflow:hidden;border-radius:17px;border:1px solid var(--border);background:var(--surface)}
+.banner-track{display:flex;width:100%;height:100%;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.banner-slide{flex:0 0 100%;height:100%;position:relative}
+.banner-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.banner-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,22,.91),rgba(5,10,22,.58) 48%,rgba(5,10,22,.08))}
+.banner-content{position:absolute;z-index:2;left:6%;top:50%;transform:translateY(-50%);max-width:540px}
+.banner-tag{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:2px;margin-bottom:13px;display:inline-block}
+.banner-content h1{font-size:clamp(28px,4vw,53px);line-height:1.15;margin-bottom:13px}
+.banner-content p{color:#d4deed;font-size:14px;margin-bottom:24px}
+.banner-btn{display:inline-block;padding:12px 24px;border-radius:8px;background:linear-gradient(110deg,var(--cyan),var(--violet));color:#07111e;font-size:13px;font-weight:800}
+.banner-dots{position:absolute;z-index:5;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
+.banner-dot{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.5);padding:0}
+.banner-dot.active{background:var(--cyan);width:27px;border-radius:10px}
+.section{padding:27px 0}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.section-heading h2{font-size:25px}
+.muted{color:var(--muted)}
 .brand-section{overflow:hidden}
-.brand-track-wrapper{
-  overflow:hidden;
-  width:100%;
-  padding:10px 0 16px;
-  position:relative;
-  mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);
-  -webkit-mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);
-}
-.brand-track{
-  display:flex;
-  width:max-content;
-  flex-wrap:nowrap;
-  gap:0;
-  animation:brandMoveRight 35s linear infinite;
-  will-change:transform;
-}
-.brand-group{
-  display:flex;
-  align-items:center;
-  flex:0 0 auto;
-  gap:14px;
-  padding-right:14px;
-}
-@keyframes brandMoveRight{
-  from{transform:translate3d(-50%,0,0)}
-  to{transform:translate3d(0,0,0)}
-}
-.brand-track-wrapper:hover .brand-track{
-  animation-play-state:paused;
-}
-.brand-card{
-  width:135px;
-  height:76px;
-  flex:0 0 135px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;
-  transition:border-color .25s,box-shadow .25s;
-}
-.brand-card:hover{
-  border-color:var(--cyan);
-  box-shadow:0 0 18px rgba(103,232,249,.18);
-}
-.brand-card span{
-  font-size:17px;
-  font-weight:800;
-  letter-spacing:-.5px;
-}
-.brand-card:nth-child(4n+1) span{color:#67e8f9}
-.brand-card:nth-child(4n+2) span{color:#a78bfa}
-.brand-card:nth-child(4n+3) span{color:#f8fafc}
-.brand-card:nth-child(4n) span{color:#fbbf24}
-
-/* PRODUCTS */
-.product-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
-.filter-btn{
-  border:1px solid var(--border);
-  background:var(--surface);
-  color:#cbd5e1;
-  padding:9px 16px;
-  border-radius:25px;
-  font-size:12px;
-  font-weight:600;
-}
-.filter-btn.active,.filter-btn:hover{
-  background:var(--cyan);
-  color:#07111e;
-  border-color:var(--cyan);
-}
-.product-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:19px;
-}
-.product-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:11px;
-  min-width:0;
-  transition:.25s;
-}
-.product-card:hover{
-  transform:translateY(-5px);
-  border-color:rgba(103,232,249,.5);
-  box-shadow:0 12px 30px rgba(0,0,0,.22);
-}
-.product-image{
-  width:100%;
-  height:220px;
-  border-radius:10px;
-  background:#f0f2f5;
-  overflow:hidden;
-}
-.product-image img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  mix-blend-mode:multiply;
-}
+.brand-track-wrapper{overflow:hidden;width:100%;padding:10px 0 16px;mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent)}
+.brand-track{display:flex;width:max-content;animation:brandMove 35s linear infinite}
+.brand-group{display:flex;align-items:center;flex:0 0 auto;gap:14px;padding-right:14px}
+@keyframes brandMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.brand-track-wrapper:hover .brand-track{animation-play-state:paused}
+.brand-card{width:135px;height:76px;flex:0 0 135px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.brand-card span{font-size:17px;font-weight:800}
+.brand-card:nth-child(4n+1) span{color:var(--cyan)}
+.brand-card:nth-child(4n+2) span{color:var(--violet)}
+.brand-card:nth-child(4n+3) span{color:white}
+.brand-card:nth-child(4n) span{color:var(--gold)}
+.product-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.filter-btn{border:1px solid var(--border);background:var(--surface);color:#cbd5e1;padding:9px 15px;border-radius:25px;font-size:12px;font-weight:600}
+.filter-btn.active,.filter-btn:hover{background:var(--cyan);color:#07111e;border-color:var(--cyan)}
+.advanced-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.advanced-tools input,.advanced-tools select{background:var(--surface2);border:1px solid var(--border);color:white;padding:10px 12px;border-radius:8px;outline:none;min-width:130px}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px;min-width:0;transition:.25s;position:relative}
+.product-card:hover{transform:translateY(-5px);border-color:rgba(103,232,249,.5);box-shadow:0 12px 30px #0004}
+.product-image{width:100%;height:220px;border-radius:10px;background:#f0f2f5;overflow:hidden;cursor:pointer;position:relative}
+.product-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.wish-btn{position:absolute;right:10px;top:10px;border:0;background:#0b1120dd;color:white;border-radius:50%;width:36px;height:36px;font-size:19px}
+.wish-btn.active{color:#fb7185}
 .product-info{padding:13px 3px 4px}
-.product-category{
-  color:var(--cyan);
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:.7px;
-}
-.product-name{font-size:14px;font-weight:600;margin:6px 0;min-height:42px}
+.product-category{color:var(--cyan);font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+.product-name{font-size:14px;font-weight:600;margin:6px 0;min-height:42px;cursor:pointer}
 .product-price{font-size:18px;font-weight:800;color:var(--cyan);margin:9px 0 12px}
 .product-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.product-actions button,.ask-btn{
-  padding:9px 5px;
-  border-radius:7px;
-  font-size:10px;
-  font-weight:700;
-}
+.product-actions button,.ask-btn{padding:9px 5px;border-radius:7px;font-size:10px;font-weight:700}
 .add-btn{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
 .buy-btn{background:var(--cyan);color:#07111e;border:1px solid var(--cyan)}
-.ask-btn{
-  width:100%;
-  margin-top:8px;
-  background:var(--surface2);
-  color:#d6e1f0;
-  border:1px solid var(--border);
-}
-.empty-products{
-  grid-column:1/-1;
-  text-align:center;
-  padding:55px 15px;
-  color:var(--muted);
-  background:var(--surface);
-  border-radius:12px;
-}
-
-/* FOOTER */
-footer{
-  background:#080e1b;
-  border-top:1px solid var(--border);
-  margin-top:45px;
-  padding:42px 0 20px;
-}
+.ask-btn{width:100%;margin-top:8px;background:var(--surface2);color:#d6e1f0;border:1px solid var(--border)}
+.empty-products{grid-column:1/-1;text-align:center;padding:55px 15px;color:var(--muted);background:var(--surface);border-radius:12px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature-card{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--border);padding:22px;border-radius:13px}
+.feature-card h3{font-size:15px;margin-bottom:7px}
+.feature-card p{font-size:12px;color:var(--muted);line-height:1.8}
+.panel{background:var(--surface);border:1px solid var(--border);padding:20px;border-radius:13px}
+.panel input,.panel textarea,.panel select,.form-group input,.form-group textarea{width:100%;border:1px solid var(--border);border-radius:7px;padding:12px;background:var(--surface2);color:white;outline:none;font-size:13px}
+.panel label,.form-group label{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
+.panel input:focus,.panel textarea:focus,.form-group input:focus,.form-group textarea:focus{border-color:var(--cyan)}
+.panel-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.result-box{margin-top:15px;padding:15px;background:var(--surface2);border-radius:9px;line-height:1.9;font-size:13px;overflow-wrap:anywhere}
+footer{background:#080e1b;border-top:1px solid var(--border);margin-top:45px;padding:42px 0 20px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
 footer h3{margin-bottom:12px}
 footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
-.footer-bottom{
-  border-top:1px solid var(--border);
-  margin-top:28px;
-  padding-top:17px;
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-}
-
-/* CART */
-.overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.65);
-  z-index:200;
-}
+.footer-bottom{border-top:1px solid var(--border);margin-top:28px;padding-top:17px;text-align:center;color:var(--muted);font-size:11px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200}
 .overlay.show{display:block}
-.cart-drawer{
-  position:fixed;
-  top:0;
-  right:-450px;
-  width:min(420px,92%);
-  height:100%;
-  background:var(--surface);
-  z-index:201;
-  padding:22px;
-  transition:.3s;
-  display:flex;
-  flex-direction:column;
-  border-left:1px solid var(--border);
-}
+.cart-drawer{position:fixed;top:0;right:-450px;width:min(420px,92%);height:100%;background:var(--surface);z-index:201;padding:22px;transition:.3s;display:flex;flex-direction:column;border-left:1px solid var(--border)}
 .cart-drawer.open{right:0}
-.drawer-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding-bottom:17px;
-  border-bottom:1px solid var(--border);
-}
+.drawer-header,.modal-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:17px;border-bottom:1px solid var(--border);margin-bottom:17px}
 .close-btn{border:0;background:none;color:white;font-size:26px}
 .cart-items{flex:1;overflow-y:auto;padding:15px 0}
-.cart-item{
-  display:flex;
-  gap:12px;
-  margin-bottom:15px;
-  padding-bottom:14px;
-  border-bottom:1px solid var(--border);
-}
-.cart-item img{
-  width:72px;
-  height:72px;
-  object-fit:contain;
-  background:white;
-  border-radius:8px;
-}
+.cart-item{display:flex;gap:12px;margin-bottom:15px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.cart-item img{width:72px;height:72px;object-fit:contain;background:white;border-radius:8px}
 .cart-item-info{flex:1}
 .cart-item-info h4{font-size:12px;margin-bottom:5px}
 .cart-item-info p{font-size:12px;color:var(--cyan);font-weight:700}
-.qty-controls{display:flex;align-items:center;gap:9px;margin-top:8px}
-.qty-controls button{
-  border:1px solid var(--border);
-  background:var(--surface2);
-  color:white;
-  width:25px;
-  height:25px;
-  border-radius:5px;
-}
-.qty-controls .remove-btn{width:auto;padding:0 5px;color:#fb7185}
+.qty-controls{display:flex;align-items:center;gap:9px;margin-top:8px;flex-wrap:wrap}
+.qty-controls button{border:1px solid var(--border);background:var(--surface2);color:white;width:25px;height:25px;border-radius:5px}
+.qty-controls .remove-btn{width:auto;padding:0 5px;color:var(--danger)}
 .cart-total{border-top:1px solid var(--border);padding-top:17px}
 .total-line{display:flex;justify-content:space-between;font-weight:700;margin-bottom:15px}
-.checkout-btn,.form-submit{
-  width:100%;
-  border:0;
-  border-radius:8px;
-  padding:13px;
-  background:linear-gradient(110deg,var(--cyan),var(--violet));
-  color:#07111e;
-  font-weight:800;
-}
-
-/* MODALS */
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.7);
-  z-index:300;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-}
+.checkout-btn,.form-submit{width:100%;border:0;border-radius:8px;padding:13px;background:linear-gradient(110deg,var(--cyan),var(--violet));color:#07111e;font-weight:800}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:300;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
-.modal-content{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:24px;
-  width:min(470px,100%);
-  max-height:90vh;
-  overflow-y:auto;
-}
-.modal-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:18px;
-}
+.modal-content{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;width:min(550px,100%);max-height:90vh;overflow-y:auto}
+.modal-content.wide{width:min(850px,100%)}
 .modal-header h2{font-size:20px}
 .form-group{margin-bottom:14px}
-.form-group label{
-  display:block;
-  font-size:12px;
-  font-weight:600;
-  margin-bottom:6px;
-}
-.form-group input,.form-group textarea{
-  width:100%;
-  border:1px solid var(--border);
-  border-radius:7px;
-  padding:12px;
-  background:var(--surface2);
-  color:white;
-  outline:none;
-  font-size:13px;
-}
-.form-group input:focus,.form-group textarea:focus{border-color:var(--cyan)}
 .form-group textarea{min-height:85px;resize:vertical}
 .notice{font-size:11px;color:var(--muted);margin-bottom:15px;line-height:1.7}
-.toast{
-  position:fixed;
-  bottom:25px;
-  left:50%;
-  transform:translateX(-50%) translateY(100px);
-  background:var(--surface2);
-  border:1px solid var(--border);
-  color:white;
-  padding:13px 20px;
-  border-radius:8px;
-  font-size:12px;
-  z-index:500;
-  transition:.3s;
-  max-width:90%;
-  text-align:center;
-}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.detail-image{width:100%;height:330px;object-fit:contain;background:white;border-radius:12px}
+.detail-info h2{font-size:24px;margin:10px 0}
+.detail-price{font-size:25px;color:var(--cyan);font-weight:800;margin:14px 0}
+.detail-info p{font-size:13px;color:var(--muted);line-height:1.8}
+.detail-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.detail-actions button{flex:1}
+.review-list{margin-top:15px}
+.review-item{padding:12px;background:var(--surface2);border-radius:9px;margin-top:9px}
+.review-item strong{font-size:12px}
+.review-item p{font-size:12px;color:var(--muted);margin-top:5px}
+.stars{color:var(--gold);letter-spacing:2px}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--surface2);border:1px solid var(--border);color:white;padding:13px 20px;border-radius:8px;font-size:12px;z-index:500;transition:.3s;max-width:90%;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
-
-@media(max-width:950px){
-  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .banner{height:350px}
-}
+.floating-support{position:fixed;right:20px;bottom:20px;z-index:90;background:#22c55e;color:white;padding:12px 16px;border-radius:30px;font-size:12px;font-weight:700;box-shadow:0 5px 20px #0005}
+@media(max-width:950px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.banner{height:350px}}
 @media(max-width:650px){
-  .header-inner{flex-wrap:wrap;padding:12px 0;gap:12px}
-  .logo{font-size:25px}
-  .search-box{order:3;width:100%;max-width:none}
-  .header-actions{gap:10px}
-  .header-btn{font-size:11px}
-  .cart-button{padding:9px 11px;font-size:11px}
-  .nav-inner{gap:20px}
-  .banner{height:275px;border-radius:12px}
-  .banner-content{left:5%;right:5%}
-  .banner-content h1{font-size:29px}
-  .banner-content p{font-size:11px;max-width:260px}
-  .section-heading h2{font-size:21px}
-  .brand-card{width:110px;height:63px;flex-basis:110px}
-  .brand-card span{font-size:15px}
-  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .product-card{padding:8px}
-  .product-image{height:155px}
-  .product-name{font-size:12px;min-height:38px}
-  .product-price{font-size:15px}
-  .footer-grid{grid-template-columns:1fr 1fr}
-  .footer-grid>div:first-child{grid-column:1/-1}
+.header-inner{flex-wrap:wrap;padding:12px 0;gap:12px}.logo{font-size:25px}
+.search-box{order:3;width:100%;max-width:none}.header-actions{gap:9px}
+.header-btn{font-size:11px}.cart-button{padding:9px 11px;font-size:11px}
+.nav-inner{gap:20px}.banner{height:275px;border-radius:12px}
+.banner-content{left:5%;right:5%}.banner-content h1{font-size:29px}
+.banner-content p{font-size:11px;max-width:260px}
+.section-heading h2{font-size:21px}.brand-card{width:110px;height:63px;flex-basis:110px}
+.brand-card span{font-size:15px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-card{padding:8px}.product-image{height:155px}.product-name{font-size:12px;min-height:38px}
+.product-price{font-size:15px}.footer-grid{grid-template-columns:1fr 1fr}
+.footer-grid>div:first-child{grid-column:1/-1}.feature-grid{grid-template-columns:1fr}
+.detail-layout{grid-template-columns:1fr}.detail-image{height:230px}
+.panel-row{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="container header-inner">
-    <a href="#" class="logo">NEX<span>ORA</span></a>
-
-    <div class="search-box">
-      <input id="searchInput" type="search" placeholder="Search products and brands...">
-      <button onclick="applyFilters()">Search</button>
-    </div>
-
-    <div class="header-actions">
-      <button class="header-btn" onclick="document.getElementById('products').scrollIntoView()">Shop</button>
-      <button class="cart-button" onclick="openCart()">Cart <span class="cart-count" id="cartCount">0</span></button>
-    </div>
-  </div>
-
-  <nav>
-    <div class="container nav-inner">
-      <a href="#">HOME</a>
-      <a href="#categories">CATEGORIES</a>
-      <a href="#brands">TOP BRANDS</a>
-      <a href="#products">NEW ARRIVALS</a>
-      <a href="#about">ABOUT US</a>
-      <a href="admin.html">ADMIN</a>
-    </div>
-  </nav>
+<div class="container header-inner">
+<a href="#" class="logo">NEX<span>ORA</span></a>
+<div class="search-box">
+<input id="searchInput" type="search" placeholder="Search products and brands...">
+<button onclick="applyFilters()">Search</button>
+</div>
+<div class="header-actions">
+<button class="header-btn" onclick="scrollToProducts()">Shop</button>
+<button class="header-btn" onclick="showWishlist()">♡ Wishlist</button>
+<button class="cart-button" onclick="openCart()">Cart <span class="cart-count" id="cartCount">0</span></button>
+</div>
+</div>
+<nav><div class="container nav-inner">
+<a href="#">HOME</a><a href="#categories">CATEGORIES</a><a href="#brands">TOP BRANDS</a>
+<a href="#products">SHOP</a><a href="#tracking">TRACK ORDER</a><a href="#about">ABOUT US</a><a href="admin.html">ADMIN</a>
+</div></nav>
 </header>
 
 <main>
-
-<!-- SEVEN AUTOMATIC BANNERS -->
 <section class="banner-section" id="categories">
-  <div class="container">
-    <div class="banner">
-
-      <div class="banner-track" id="bannerTrack">
-
-        <!-- 1 LAPTOP -->
-        <div class="banner-slide">
-          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1800&q=90" alt="Laptop collection">
-          <div class="banner-content">
-            <span class="banner-tag">NEXORA TECHNOLOGY</span>
-            <h1>Powerful Laptops.<br>Limitless Possibilities.</h1>
-            <p>Discover technology for work, study and gaming.</p>
-            <a href="#products" class="banner-btn" onclick="setCategory('Electronics')">Explore Laptops →</a>
-          </div>
-        </div>
-
-        <!-- 2 SMARTPHONES -->
-        <div class="banner-slide">
-          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1800&q=90" alt="Smartphone collection">
-          <div class="banner-content">
-            <span class="banner-tag">SMARTPHONE COLLECTION</span>
-            <h1>Upgrade Your<br>Everyday Experience.</h1>
-            <p>Explore smartphones and the latest accessories.</p>
-            <a href="#products" class="banner-btn" onclick="setCategory('Electronics')">Shop Smartphones →</a>
-          </div>
-        </div>
-
-        <!-- 3 GAMING -->
-        <div class="banner-slide">
-          <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1800&q=90" alt="Gaming setup">
-          <div class="banner-content">
-            <span class="banner-tag">GAMING COLLECTION</span>
-            <h1>Level Up Your<br>Gaming Setup.</h1>
-            <p>Explore gaming gear and accessories.</p>
-            <a href="#products" class="banner-btn" onclick="setCategory('Accessories')">Explore Gaming Gear →</a>
-          </div>
-        </div>
-
-        <!-- 4 SHOES -->
-        <div class="banner-slide">
-          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1800&q=90" alt="Sports shoes collection">
-          <div class="banner-content">
-            <span class="banner-tag">FASHION & FOOTWEAR</span>
-            <h1>Step Into<br>Your Style.</h1>
-            <p>Discover stylish sneakers and everyday footwear.</p>
-            <a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Shoes →</a>
-          </div>
-        </div>
-
-        <!-- 5 T-SHIRTS -->
-        <div class="banner-slide">
-          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1800&q=90" alt="T-shirt collection">
-          <div class="banner-content">
-            <span class="banner-tag">EVERYDAY FASHION</span>
-            <h1>Wear Your<br>Own Identity.</h1>
-            <p>Find your style with fresh everyday fashion.</p>
-            <a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Fashion →</a>
-          </div>
-        </div>
-
-        <!-- 6 FOOTBALL JERSEYS -->
-        <div class="banner-slide">
-          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1800&q=90" alt="Football collection">
-          <div class="banner-content">
-            <span class="banner-tag">FOOTBALL COLLECTION</span>
-            <h1>Show Your<br>Football Passion.</h1>
-            <p>Discover football jerseys and sportswear.</p>
-            <a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Jerseys →</a>
-          </div>
-        </div>
-
-        <!-- 7 TOYS -->
-        <div class="banner-slide">
-          <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1800&q=90" alt="Toys collection">
-          <div class="banner-content">
-            <span class="banner-tag">TOYS & LIFESTYLE</span>
-            <h1>Discover Fun.<br>Explore More.</h1>
-            <p>Explore exciting toys, gifts and lifestyle products.</p>
-            <a href="#products" class="banner-btn" onclick="setCategory('Lifestyle')">Explore Toys →</a>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="banner-dots" id="bannerDots">
-        <button class="banner-dot active" aria-label="Banner 1" onclick="goToBanner(0)"></button>
-        <button class="banner-dot" aria-label="Banner 2" onclick="goToBanner(1)"></button>
-        <button class="banner-dot" aria-label="Banner 3" onclick="goToBanner(2)"></button>
-        <button class="banner-dot" aria-label="Banner 4" onclick="goToBanner(3)"></button>
-        <button class="banner-dot" aria-label="Banner 5" onclick="goToBanner(4)"></button>
-        <button class="banner-dot" aria-label="Banner 6" onclick="goToBanner(5)"></button>
-        <button class="banner-dot" aria-label="Banner 7" onclick="goToBanner(6)"></button>
-      </div>
-
-    </div>
-  </div>
+<div class="container"><div class="banner">
+<div class="banner-track" id="bannerTrack">
+<div class="banner-slide"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1800&q=90" alt="Laptop"><div class="banner-content"><span class="banner-tag">NEXORA TECHNOLOGY</span><h1>Powerful Laptops.<br>Limitless Possibilities.</h1><p>Discover technology for work, study and gaming.</p><a href="#products" class="banner-btn" onclick="setCategory('Electronics')">Explore Laptops →</a></div></div>
+<div class="banner-slide"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1800&q=90" alt="Smartphones"><div class="banner-content"><span class="banner-tag">SMARTPHONE COLLECTION</span><h1>Upgrade Your<br>Everyday Experience.</h1><p>Explore smartphones and accessories.</p><a href="#products" class="banner-btn" onclick="setCategory('Electronics')">Shop Smartphones →</a></div></div>
+<div class="banner-slide"><img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1800&q=90" alt="Gaming"><div class="banner-content"><span class="banner-tag">GAMING COLLECTION</span><h1>Level Up Your<br>Gaming Setup.</h1><p>Explore gaming gear and accessories.</p><a href="#products" class="banner-btn" onclick="setCategory('Accessories')">Explore Gaming Gear →</a></div></div>
+<div class="banner-slide"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1800&q=90" alt="Shoes"><div class="banner-content"><span class="banner-tag">FASHION & FOOTWEAR</span><h1>Step Into<br>Your Style.</h1><p>Discover sneakers and everyday footwear.</p><a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Shoes →</a></div></div>
+<div class="banner-slide"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1800&q=90" alt="Shirts"><div class="banner-content"><span class="banner-tag">EVERYDAY FASHION</span><h1>Wear Your<br>Own Identity.</h1><p>Find your style with fresh everyday fashion.</p><a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Fashion →</a></div></div>
+<div class="banner-slide"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1800&q=90" alt="Football"><div class="banner-content"><span class="banner-tag">FOOTBALL COLLECTION</span><h1>Show Your<br>Football Passion.</h1><p>Discover football jerseys and sportswear.</p><a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Jerseys →</a></div></div>
+<div class="banner-slide"><img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1800&q=90" alt="Toys"><div class="banner-content"><span class="banner-tag">TOYS & LIFESTYLE</span><h1>Discover Fun.<br>Explore More.</h1><p>Explore exciting toys, gifts and lifestyle products.</p><a href="#products" class="banner-btn" onclick="setCategory('Lifestyle')">Explore Toys →</a></div></div>
+</div>
+<div class="banner-dots" id="bannerDots"></div>
+</div></div>
 </section>
 
-<!-- MOVING BRAND SLIDER -->
 <section class="section brand-section" id="brands">
-  <div class="container">
-    <div class="section-heading">
-      <h2>Top Brands</h2>
-    </div>
-  </div>
-
-  <div class="brand-track-wrapper">
-    <div class="brand-track">
-
-      <div class="brand-group">
-        <div class="brand-card"><span>DELL</span></div>
-        <div class="brand-card"><span>Lenovo</span></div>
-        <div class="brand-card"><span>ASUS</span></div>
-        <div class="brand-card"><span>Apple</span></div>
-        <div class="brand-card"><span>SAMSUNG</span></div>
-        <div class="brand-card"><span>SONY</span></div>
-        <div class="brand-card"><span>JBL</span></div>
-        <div class="brand-card"><span>HP</span></div>
-        <div class="brand-card"><span>Xiaomi</span></div>
-        <div class="brand-card"><span>NIKE</span></div>
-        <div class="brand-card"><span>adidas</span></div>
-        <div class="brand-card"><span>YONEX</span></div>
-        <div class="brand-card"><span>Li-Ning</span></div>
-        <div class="brand-card"><span>PUMA</span></div>
-        <div class="brand-card"><span>Reebok</span></div>
-      </div>
-
-      <!-- DUPLICATE GROUP FOR CONTINUOUS MOVEMENT -->
-      <div class="brand-group" aria-hidden="true">
-        <div class="brand-card"><span>DELL</span></div>
-        <div class="brand-card"><span>Lenovo</span></div>
-        <div class="brand-card"><span>ASUS</span></div>
-        <div class="brand-card"><span>Apple</span></div>
-        <div class="brand-card"><span>SAMSUNG</span></div>
-        <div class="brand-card"><span>SONY</span></div>
-        <div class="brand-card"><span>JBL</span></div>
-        <div class="brand-card"><span>HP</span></div>
-        <div class="brand-card"><span>Xiaomi</span></div>
-        <div class="brand-card"><span>NIKE</span></div>
-        <div class="brand-card"><span>adidas</span></div>
-        <div class="brand-card"><span>YONEX</span></div>
-        <div class="brand-card"><span>Li-Ning</span></div>
-        <div class="brand-card"><span>PUMA</span></div>
-        <div class="brand-card"><span>Reebok</span></div>
-      </div>
-
-    </div>
-  </div>
+<div class="container"><div class="section-heading"><h2>Top Brands</h2></div></div>
+<div class="brand-track-wrapper"><div class="brand-track">
+<div class="brand-group">
+<div class="brand-card"><span>DELL</span></div><div class="brand-card"><span>Lenovo</span></div><div class="brand-card"><span>ASUS</span></div><div class="brand-card"><span>Apple</span></div><div class="brand-card"><span>SAMSUNG</span></div><div class="brand-card"><span>SONY</span></div><div class="brand-card"><span>JBL</span></div><div class="brand-card"><span>HP</span></div><div class="brand-card"><span>Xiaomi</span></div><div class="brand-card"><span>NIKE</span></div><div class="brand-card"><span>adidas</span></div><div class="brand-card"><span>YONEX</span></div><div class="brand-card"><span>Li-Ning</span></div><div class="brand-card"><span>PUMA</span></div><div class="brand-card"><span>Reebok</span></div>
+</div>
+<div class="brand-group" aria-hidden="true">
+<div class="brand-card"><span>DELL</span></div><div class="brand-card"><span>Lenovo</span></div><div class="brand-card"><span>ASUS</span></div><div class="brand-card"><span>Apple</span></div><div class="brand-card"><span>SAMSUNG</span></div><div class="brand-card"><span>SONY</span></div><div class="brand-card"><span>JBL</span></div><div class="brand-card"><span>HP</span></div><div class="brand-card"><span>Xiaomi</span></div><div class="brand-card"><span>NIKE</span></div><div class="brand-card"><span>adidas</span></div><div class="brand-card"><span>YONEX</span></div><div class="brand-card"><span>Li-Ning</span></div><div class="brand-card"><span>PUMA</span></div><div class="brand-card"><span>Reebok</span></div>
+</div>
+</div></div>
 </section>
 
-<!-- PRODUCTS -->
-<section class="section" id="products">
-  <div class="container">
+<section class="section" id="products"><div class="container">
+<div class="section-heading"><h2 id="productHeading">Discover Products</h2><button class="header-btn" onclick="setCategory('All')">View All →</button></div>
+<div class="product-tools">
+<button class="filter-btn active" onclick="setCategory('All',this)">All Products</button>
+<button class="filter-btn" onclick="setCategory('Electronics',this)">Electronics</button>
+<button class="filter-btn" onclick="setCategory('Fashion',this)">Fashion</button>
+<button class="filter-btn" onclick="setCategory('Accessories',this)">Accessories</button>
+<button class="filter-btn" onclick="setCategory('Lifestyle',this)">Lifestyle</button>
+<button class="filter-btn" onclick="showWishlist()">♡ Wishlist</button>
+</div>
+<div class="advanced-tools">
+<select id="brandFilter" onchange="renderProducts()"><option value="">All Brands</option></select>
+<input id="minPrice" type="number" min="0" placeholder="Min Price" oninput="renderProducts()">
+<input id="maxPrice" type="number" min="0" placeholder="Max Price" oninput="renderProducts()">
+<select id="sortFilter" onchange="renderProducts()">
+<option value="newest">Newest First</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="az">Name: A to Z</option>
+</select>
+</div>
+<div class="product-grid" id="productGrid"><div class="empty-products">Loading products...</div></div>
+</div></section>
 
-    <div class="section-heading">
-      <h2>New Arrivals</h2>
-      <button class="view-all" onclick="setCategory('All')">View All →</button>
-    </div>
+<section class="section"><div class="container">
+<div class="section-heading"><h2>Shop with Confidence</h2></div>
+<div class="feature-grid">
+<div class="feature-card"><h3>🚚 Cash on Delivery</h3><p>Convenient payment when your order arrives.</p></div>
+<div class="feature-card"><h3>🔎 Order Tracking</h3><p>Check your order status using your Order ID.</p></div>
+<div class="feature-card"><h3>💬 Customer Support</h3><p>Contact us for product questions and support.</p></div>
+</div>
+</div></section>
 
-    <div class="product-tools">
-      <button class="filter-btn active" onclick="setCategory('All',this)">All Products</button>
-      <button class="filter-btn" onclick="setCategory('Electronics',this)">Electronics</button>
-      <button class="filter-btn" onclick="setCategory('Fashion',this)">Fashion</button>
-      <button class="filter-btn" onclick="setCategory('Accessories',this)">Accessories</button>
-      <button class="filter-btn" onclick="setCategory('Lifestyle',this)">Lifestyle</button>
-    </div>
+<section class="section" id="tracking"><div class="container">
+<div class="section-heading"><h2>Track Your Order</h2></div>
+<div class="panel">
+<p class="notice">Enter the Order ID and the phone number used when placing the order.</p>
+<div class="panel-row">
+<div><label>Order ID</label><input id="trackOrderId" placeholder="Example: NEX-123456789"></div>
+<div><label>Phone Number</label><input id="trackPhone" type="tel" placeholder="01XXXXXXXXX"></div>
+</div>
+<button class="primary" style="margin-top:14px" onclick="trackOrder()">Track Order</button>
+<div id="trackingResult"></div>
+</div>
+</div></section>
 
-    <div class="product-grid" id="productGrid">
-      <div class="empty-products">Loading products...</div>
-    </div>
-
-  </div>
-</section>
-
+<section class="section" id="history"><div class="container">
+<div class="section-heading"><h2>Find My Orders</h2></div>
+<div class="panel">
+<p class="notice">Enter your phone number to find your recent orders.</p>
+<div class="panel-row">
+<div><label>Phone Number</label><input id="historyPhone" type="tel" placeholder="01XXXXXXXXX"></div>
+<div style="display:flex;align-items:end"><button class="primary" style="width:100%" onclick="loadOrderHistory()">Find Orders</button></div>
+</div>
+<div id="historyResult"></div>
+</div>
+</div></section>
 </main>
 
-<!-- FOOTER -->
-<footer id="about">
-  <div class="container">
-    <div class="footer-grid">
+<footer id="about"><div class="container">
+<div class="footer-grid">
+<div><h3 class="logo">NEX<span>ORA</span></h3><p>Discover More. Shop Smarter.</p><p>Your destination for quality products and a smarter shopping experience.</p></div>
+<div><h3>Quick Links</h3><p><a href="#">Home</a></p><p><a href="#products">Shop</a></p><p><a href="#brands">Brands</a></p><p><a href="#tracking">Track Order</a></p><p><a href="admin.html">Admin</a></p></div>
+<div><h3>Customer Support</h3><p>Product Inquiry</p><p>Cash on Delivery</p><p>Order Tracking</p></div>
+</div>
+<div class="footer-bottom">© 2026 NEXORA. All Rights Reserved.</div>
+</div></footer>
 
-      <div>
-        <h3 class="logo">NEX<span>ORA</span></h3>
-        <p>Discover More. Shop Smarter.</p>
-        <p>Your destination for quality products and a smarter shopping experience.</p>
-      </div>
+<a class="floating-support" id="supportLink" href="#about">💬 Support</a>
 
-      <div>
-        <h3>Quick Links</h3>
-        <p><a href="#">Home</a></p>
-        <p><a href="#products">Shop</a></p>
-        <p><a href="#brands">Brands</a></p>
-        <p><a href="admin.html">Admin</a></p>
-      </div>
-
-      <div>
-        <h3>Customer Support</h3>
-        <p>Product Inquiry</p>
-        <p>Cash on Delivery</p>
-        <p>Customer Service</p>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">© 2026 NEXORA. All Rights Reserved.</div>
-  </div>
-</footer>
-
-<!-- CART -->
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
-
 <aside class="cart-drawer" id="cartDrawer">
-  <div class="drawer-header">
-    <h2>Your Cart</h2>
-    <button class="close-btn" onclick="closeCart()">×</button>
-  </div>
-
-  <div class="cart-items" id="cartItems"></div>
-
-  <div class="cart-total">
-    <div class="total-line">
-      <span>Total</span>
-      <span id="cartTotal">৳0</span>
-    </div>
-    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
-  </div>
+<div class="drawer-header"><h2>Your Cart</h2><button class="close-btn" onclick="closeCart()">×</button></div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-total">
+<div class="total-line"><span>Subtotal</span><span id="cartTotal">৳0</span></div>
+<div class="form-group"><label>Coupon Code</label><div style="display:flex;gap:7px"><input id="couponInput" placeholder="Enter coupon code" style="min-width:0;flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:10px;color:white"><button class="primary" onclick="applyCoupon()">Apply</button></div><p id="couponMessage" class="notice"></p></div>
+<div class="total-line"><span>Discount</span><span id="discountTotal">৳0</span></div>
+<div class="total-line"><span>Total</span><span id="finalTotal">৳0</span></div>
+<button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+</div>
 </aside>
 
-<!-- CHECKOUT MODAL -->
-<div class="modal" id="checkoutModal">
-  <div class="modal-content">
+<!-- CHECKOUT -->
+<div class="modal" id="checkoutModal"><div class="modal-content">
+<div class="modal-header"><h2>Checkout</h2><button class="close-btn" onclick="closeModal('checkoutModal')">×</button></div>
+<p class="notice">Payment method: Cash on Delivery.</p>
+<form id="checkoutForm">
+<div class="form-group"><label>Full Name</label><input id="customerName" required placeholder="Enter your name"></div>
+<div class="form-group"><label>Phone Number</label><input id="customerPhone" type="tel" required placeholder="01XXXXXXXXX"></div>
+<div class="form-group"><label>Delivery Address</label><textarea id="customerAddress" required placeholder="Enter your full address"></textarea></div>
+<div class="form-group"><label>Payment Method</label><input value="Cash on Delivery" readonly></div>
+<button type="submit" class="form-submit" id="checkoutSubmit">Place Order</button>
+</form></div></div>
 
-    <div class="modal-header">
-      <h2>Checkout</h2>
-      <button class="close-btn" onclick="closeModal('checkoutModal')">×</button>
-    </div>
+<!-- INQUIRY -->
+<div class="modal" id="inquiryModal"><div class="modal-content">
+<div class="modal-header"><h2>Ask About Product</h2><button class="close-btn" onclick="closeModal('inquiryModal')">×</button></div>
+<p class="notice" id="inquiryProduct"></p>
+<form id="inquiryForm">
+<div class="form-group"><label>Your Name</label><input id="inquiryName" required placeholder="Enter your name"></div>
+<div class="form-group"><label>Phone Number</label><input id="inquiryPhone" type="tel" required placeholder="01XXXXXXXXX"></div>
+<div class="form-group"><label>Your Message</label><textarea id="inquiryMessage" required placeholder="Write your question"></textarea></div>
+<button type="submit" class="form-submit" id="inquirySubmit">Send Inquiry</button>
+</form></div></div>
 
-    <p class="notice">Payment method: Cash on Delivery.</p>
+<!-- PRODUCT DETAILS -->
+<div class="modal" id="detailModal"><div class="modal-content wide">
+<div class="modal-header"><h2>Product Details</h2><button class="close-btn" onclick="closeModal('detailModal')">×</button></div>
+<div id="detailContent"></div>
+</div></div>
 
-    <form id="checkoutForm">
-
-      <div class="form-group">
-        <label>Full Name</label>
-        <input id="customerName" required placeholder="Enter your name">
-      </div>
-
-      <div class="form-group">
-        <label>Phone Number</label>
-        <input id="customerPhone" type="tel" required placeholder="01XXXXXXXXX">
-      </div>
-
-      <div class="form-group">
-        <label>Delivery Address</label>
-        <textarea id="customerAddress" required placeholder="Enter your full address"></textarea>
-      </div>
-
-      <div class="form-group">
-        <label>Payment Method</label>
-        <input value="Cash on Delivery" readonly>
-      </div>
-
-      <button type="submit" class="form-submit" id="checkoutSubmit">Place Order</button>
-
-    </form>
-  </div>
-</div>
-
-<!-- PRODUCT INQUIRY MODAL -->
-<div class="modal" id="inquiryModal">
-  <div class="modal-content">
-
-    <div class="modal-header">
-      <h2>Ask About Product</h2>
-      <button class="close-btn" onclick="closeModal('inquiryModal')">×</button>
-    </div>
-
-    <p class="notice" id="inquiryProduct"></p>
-
-    <form id="inquiryForm">
-
-      <div class="form-group">
-        <label>Your Name</label>
-        <input id="inquiryName" required placeholder="Enter your name">
-      </div>
-
-      <div class="form-group">
-        <label>Phone Number</label>
-        <input id="inquiryPhone" type="tel" required placeholder="01XXXXXXXXX">
-      </div>
-
-      <div class="form-group">
-        <label>Your Message</label>
-        <textarea id="inquiryMessage" required placeholder="Write your question"></textarea>
-      </div>
-
-      <button type="submit" class="form-submit" id="inquirySubmit">Send Inquiry</button>
-
-    </form>
-  </div>
-</div>
+<!-- REVIEW -->
+<div class="modal" id="reviewModal"><div class="modal-content">
+<div class="modal-header"><h2>Write a Review</h2><button class="close-btn" onclick="closeModal('reviewModal')">×</button></div>
+<p class="notice" id="reviewProductName"></p>
+<form id="reviewForm">
+<div class="form-group"><label>Your Name</label><input id="reviewName" required placeholder="Your name"></div>
+<div class="form-group"><label>Rating</label><select id="reviewRating" required><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Very Good</option><option value="3">★★★ - Good</option><option value="2">★★ - Fair</option><option value="1">★ - Poor</option></select></div>
+<div class="form-group"><label>Your Review</label><textarea id="reviewComment" required placeholder="Share your experience"></textarea></div>
+<button class="form-submit" id="reviewSubmit">Submit Review</button>
+</form></div></div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-
-/* SUPABASE CONFIGURATION */
+/* SUPABASE CONFIGURATION - ORIGINAL KEYS PRESERVED */
 const SUPABASE_URL = "https://fomjxyfyeybcmubbgwbr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Fvzv3Mc8wiS6R0v-0SGDJg_Z5mkDH-D";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
-
-/* GLOBAL VARIABLES */
-let products = [];
-let cart = JSON.parse(localStorage.getItem("nexora_cart") || "[]");
-let selectedCategory = "All";
-let inquiryProduct = null;
-
-/* BANNER SLIDER */
-let currentBanner = 0;
-const bannerCount = 7;
-let bannerTimer;
-
-function goToBanner(index) {
-
-  currentBanner = index;
-
-  const track = document.getElementById("bannerTrack");
-
-  track.style.transform =
-    "translate3d(-" + (currentBanner * 100) + "%,0,0)";
-
-  document.querySelectorAll(".banner-dot").forEach((dot, i) => {
-    dot.classList.toggle("active", i === currentBanner);
-  });
-
-  resetBannerTimer();
-}
-
-function nextBanner() {
-  goToBanner((currentBanner + 1) % bannerCount);
-}
-
-function resetBannerTimer() {
-  clearInterval(bannerTimer);
-  bannerTimer = setInterval(nextBanner, 5000);
-}
-
-/* START BANNER AUTOMATICALLY */
-resetBannerTimer();
+/* GLOBAL STATE */
+let products=[];
+let cart=JSON.parse(localStorage.getItem("nexora_cart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("nexora_wishlist")||"[]");
+let selectedCategory="All";
+let inquiryProduct=null;
+let detailProduct=null;
+let reviewProduct=null;
+let appliedCoupon=null;
+let discountAmount=0;
 
 /* HELPERS */
-function money(value) {
-  return "৳" + Number(value || 0).toLocaleString("en-BD");
+function money(v){return "৳"+Number(v||0).toLocaleString("en-BD")}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}
+function scrollToProducts(){document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+
+/* BANNER */
+let currentBanner=0;
+const bannerSlides=document.querySelectorAll(".banner-slide");
+const bannerCount=bannerSlides.length;
+let bannerTimer;
+const dots=document.getElementById("bannerDots");
+dots.innerHTML=Array.from({length:bannerCount},(_,i)=>`<button class="banner-dot ${i===0?"active":""}" aria-label="Banner ${i+1}" onclick="goToBanner(${i})"></button>`).join("");
+function goToBanner(index){
+currentBanner=(index+bannerCount)%bannerCount;
+document.getElementById("bannerTrack").style.transform=`translateX(-${currentBanner*100}%)`;
+document.querySelectorAll(".banner-dot").forEach((d,i)=>d.classList.toggle("active",i===currentBanner));
+clearInterval(bannerTimer);
+bannerTimer=setInterval(()=>goToBanner(currentBanner+1),5000);
+}
+bannerTimer=setInterval(()=>goToBanner(currentBanner+1),5000);
+
+/* PRODUCTS */
+async function loadProducts(){
+const grid=document.getElementById("productGrid");
+const {data,error}=await supabaseClient.from("products")
+.select("id,name,description,price,image_url,category,active,created_at")
+.eq("active",true).order("created_at",{ascending:false});
+if(error){console.error(error);grid.innerHTML='<div class="empty-products">Unable to load products. Please refresh the page.</div>';return}
+products=data||[];
+populateBrands();
+renderProducts();
+renderCart();
+}
+function populateBrands(){
+const brands=[...new Set(products.map(p=>p.brand).filter(Boolean))];
+const select=document.getElementById("brandFilter");
+select.innerHTML='<option value="">All Brands</option>'+brands.map(b=>`<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join("");
+}
+function renderProducts(){
+const grid=document.getElementById("productGrid");
+const search=document.getElementById("searchInput").value.toLowerCase().trim();
+const brand=document.getElementById("brandFilter").value;
+const min=Number(document.getElementById("minPrice").value)||0;
+const max=Number(document.getElementById("maxPrice").value)||Infinity;
+const sort=document.getElementById("sortFilter").value;
+let filtered=products.filter(p=>{
+const categoryMatch=selectedCategory==="All"||String(p.category||"").toLowerCase()===selectedCategory.toLowerCase();
+const searchMatch=[p.name,p.category,p.description,p.brand].some(x=>String(x||"").toLowerCase().includes(search));
+return categoryMatch&&searchMatch&&Number(p.price)>=min&&Number(p.price)<=max&&(!brand||p.brand===brand);
+});
+if(sort==="low")filtered.sort((a,b)=>Number(a.price)-Number(b.price));
+if(sort==="high")filtered.sort((a,b)=>Number(b.price)-Number(a.price));
+if(sort==="az")filtered.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+if(!filtered.length){grid.innerHTML='<div class="empty-products">No products found. Try another search or filter.</div>';return}
+grid.innerHTML=filtered.map(p=>{
+const id=Number(p.id),name=escapeHTML(p.name),image=escapeHTML(p.image_url||"https://placehold.co/600x500?text=NEXORA");
+const wished=wishlist.some(x=>Number(x)===id);
+return `<article class="product-card">
+<div class="product-image" onclick="openDetails(${id})"><img src="${image}" alt="${name}" loading="lazy" onerror="this.src='https://placehold.co/600x500?text=NEXORA'"></div>
+<button class="wish-btn ${wished?"active":""}" onclick="toggleWishlist(${id})" aria-label="Wishlist">${wished?"♥":"♡"}</button>
+<div class="product-info">
+<div class="product-category">${escapeHTML(p.category)}</div>
+<h3 class="product-name" onclick="openDetails(${id})">${name}</h3>
+<div class="product-price">${money(p.price)}</div>
+<div class="product-actions"><button class="add-btn" onclick="addToCart(${id})">Add to Cart</button><button class="buy-btn" onclick="buyNow(${id})">Buy Now</button></div>
+<button class="ask-btn" onclick="openInquiry(${id})">Ask About This Product</button>
+</div></article>`;
+}).join("");
+}
+function applyFilters(){renderProducts()}
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+function setCategory(category,button){
+selectedCategory=category;
+document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+else if(category==="All")document.querySelector(".product-tools .filter-btn")?.classList.add("active");
+renderProducts();
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char];
-  });
+/* WISHLIST */
+function saveWishlist(){localStorage.setItem("nexora_wishlist",JSON.stringify(wishlist))}
+function toggleWishlist(id){
+if(wishlist.some(x=>Number(x)===Number(id))){wishlist=wishlist.filter(x=>Number(x)!==Number(id));showToast("Removed from wishlist")}
+else{wishlist.push(id);showToast("Added to wishlist")}
+saveWishlist();renderProducts();
+}
+function showWishlist(){
+const saved=products.filter(p=>wishlist.some(id=>Number(id)===Number(p.id)));
+selectedCategory="All";
+document.getElementById("productHeading").textContent="Your Wishlist";
+document.getElementById("products").scrollIntoView({behavior:"smooth"});
+const grid=document.getElementById("productGrid");
+if(!saved.length){grid.innerHTML='<div class="empty-products">Your wishlist is empty. Save products using the heart icon.</div>';return}
+grid.innerHTML=saved.map(p=>`<article class="product-card"><div class="product-image" onclick="openDetails(${Number(p.id)})"><img src="${escapeHTML(p.image_url||"https://placehold.co/600x500")}" alt="${escapeHTML(p.name)}"></div><div class="product-info"><div class="product-category">${escapeHTML(p.category)}</div><h3 class="product-name" onclick="openDetails(${Number(p.id)})">${escapeHTML(p.name)}</h3><div class="product-price">${money(p.price)}</div><div class="product-actions"><button class="add-btn" onclick="toggleWishlist(${Number(p.id)})">Remove</button><button class="buy-btn" onclick="buyNow(${Number(p.id)})">Buy Now</button></div></div></article>`).join("");
 }
 
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2800);
+/* PRODUCT DETAILS + REVIEWS */
+async function openDetails(id){
+detailProduct=products.find(p=>Number(p.id)===Number(id));
+if(!detailProduct)return;
+const p=detailProduct;
+document.getElementById("detailContent").innerHTML=`
+<div class="detail-layout">
+<div><img class="detail-image" src="${escapeHTML(p.image_url||"https://placehold.co/600x500?text=NEXORA")}" alt="${escapeHTML(p.name)}"></div>
+<div class="detail-info"><div class="product-category">${escapeHTML(p.category)}</div><h2>${escapeHTML(p.name)}</h2>
+<div class="detail-price">${money(p.price)}</div><p>${escapeHTML(p.description||"Product details are not available yet.")}</p>
+<div class="detail-actions"><button class="primary" onclick="addToCart(${Number(p.id)})">Add to Cart</button><button class="primary" onclick="buyNow(${Number(p.id)})">Buy Now</button></div>
+<button class="ask-btn" onclick="openInquiry(${Number(p.id)})">Ask About This Product</button>
+<button class="ask-btn" onclick="openReview(${Number(p.id)})">Write a Review</button></div>
+</div><div style="margin-top:25px"><h3>Customer Reviews</h3><div id="reviewList" class="review-list"><p class="notice">Loading reviews...</p></div></div>`;
+openModal("detailModal");
+loadReviews(id);
 }
-
-/* LOAD PRODUCTS */
-async function loadProducts() {
-
-  const grid = document.getElementById("productGrid");
-
-  const { data, error } = await supabaseClient
-    .from("products")
-    .select("id,name,description,price,image_url,category,active,created_at")
-    .eq("active", true)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error(error);
-    grid.innerHTML = '<div class="empty-products">Unable to load products. Please refresh the page.</div>';
-    return;
-  }
-
-  products = data || [];
-
-  renderProducts();
-  renderCart();
+async function loadReviews(id){
+const box=document.getElementById("reviewList");
+const {data,error}=await supabaseClient.from("reviews").select("customer_name,rating,comment,created_at").eq("product_id",id).order("created_at",{ascending:false});
+if(error){box.innerHTML='<p class="notice">Reviews are not available yet. Database setup may be required.</p>';return}
+if(!data?.length){box.innerHTML='<p class="notice">No reviews yet. Be the first to review this product.</p>';return}
+box.innerHTML=data.map(r=>`<div class="review-item"><strong>${escapeHTML(r.customer_name)}</strong><div class="stars">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${escapeHTML(r.comment)}</p></div>`).join("");
 }
-
-/* RENDER PRODUCTS */
-function renderProducts() {
-
-  const grid = document.getElementById("productGrid");
-
-  const search = document.getElementById("searchInput")
-    .value.toLowerCase().trim();
-
-  const filtered = products.filter(product => {
-
-    const categoryMatch =
-      selectedCategory === "All" ||
-      String(product.category).toLowerCase() === selectedCategory.toLowerCase();
-
-    const searchMatch =
-      String(product.name).toLowerCase().includes(search) ||
-      String(product.category).toLowerCase().includes(search) ||
-      String(product.description || "").toLowerCase().includes(search);
-
-    return categoryMatch && searchMatch;
-  });
-
-  if (!filtered.length) {
-    grid.innerHTML = '<div class="empty-products">No products found. Please check back later.</div>';
-    return;
-  }
-
-  grid.innerHTML = filtered.map(product => {
-
-    const image = product.image_url || "https://placehold.co/600x500?text=NEXORA";
-    const name = escapeHTML(product.name);
-    const category = escapeHTML(product.category);
-
-    return `
-      <article class="product-card">
-
-        <div class="product-image">
-          <img src="${escapeHTML(image)}"
-            alt="${name}"
-            loading="lazy"
-            onerror="this.src='https://placehold.co/600x500?text=NEXORA'">
-        </div>
-
-        <div class="product-info">
-
-          <div class="product-category">${category}</div>
-
-          <h3 class="product-name">${name}</h3>
-
-          <div class="product-price">${money(product.price)}</div>
-
-          <div class="product-actions">
-            <button class="add-btn" onclick="addToCart(${Number(product.id)})">Add to Cart</button>
-            <button class="buy-btn" onclick="buyNow(${Number(product.id)})">Buy Now</button>
-          </div>
-
-          <button class="ask-btn" onclick="openInquiry(${Number(product.id)})">
-            Ask About This Product
-          </button>
-
-        </div>
-      </article>
-    `;
-
-  }).join("");
+function openReview(id){
+reviewProduct=products.find(p=>Number(p.id)===Number(id));
+if(!reviewProduct)return;
+document.getElementById("reviewProductName").textContent="Product: "+reviewProduct.name;
+closeModal("detailModal");openModal("reviewModal");
 }
-
-/* SEARCH AND FILTER */
-function applyFilters() {
-  renderProducts();
-}
-
-document.getElementById("searchInput")
-  .addEventListener("input", renderProducts);
-
-function setCategory(category, button) {
-
-  selectedCategory = category;
-
-  document.querySelectorAll(".filter-btn").forEach(btn => {
-    btn.classList.remove("active");
-  });
-
-  if (button) {
-    button.classList.add("active");
-  } else if (category === "All") {
-    document.querySelectorAll(".filter-btn")[0].classList.add("active");
-  }
-
-  renderProducts();
-}
+document.getElementById("reviewForm").addEventListener("submit",async e=>{
+e.preventDefault();if(!reviewProduct)return;
+const btn=document.getElementById("reviewSubmit");btn.disabled=true;btn.textContent="Submitting...";
+try{
+const {error}=await supabaseClient.from("reviews").insert([{
+product_id:reviewProduct.id,
+customer_name:document.getElementById("reviewName").value.trim(),
+rating:Number(document.getElementById("reviewRating").value),
+comment:document.getElementById("reviewComment").value.trim()
+}]);
+if(error)throw error;
+closeModal("reviewModal");document.getElementById("reviewForm").reset();showToast("Thank you for your review!");
+}catch(err){console.error(err);showToast("Review could not be submitted. Check database setup and permissions.")}
+finally{btn.disabled=false;btn.textContent="Submit Review"}
+});
 
 /* CART */
-function saveCart() {
-  localStorage.setItem("nexora_cart", JSON.stringify(cart));
-  updateCartCount();
+function saveCart(){localStorage.setItem("nexora_cart",JSON.stringify(cart));updateCartCount()}
+function getCartProducts(){return cart.map(item=>{const p=products.find(x=>Number(x.id)===Number(item.id));return p?{...p,qty:item.qty}:null}).filter(Boolean)}
+function updateCartCount(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+Number(x.qty||0),0)}
+function addToCart(id){
+const item=cart.find(x=>Number(x.id)===Number(id));
+if(item)item.qty++;else cart.push({id,qty:1});
+saveCart();renderCart();showToast("Product added to cart!");
 }
-
-function getCartProducts() {
-
-  return cart.map(item => {
-
-    const product = products.find(
-      p => Number(p.id) === Number(item.id)
-    );
-
-    return product ? { ...product, qty: item.qty } : null;
-
-  }).filter(Boolean);
+function buyNow(id){addToCart(id);openCart()}
+function changeQty(id,amount){
+const item=cart.find(x=>Number(x.id)===Number(id));if(!item)return;
+item.qty+=amount;if(item.qty<=0)cart=cart.filter(x=>Number(x.id)!==Number(id));
+saveCart();renderCart();
 }
-
-function updateCartCount() {
-
-  const count = cart.reduce(
-    (sum, item) => sum + item.qty,
-    0
-  );
-
-  document.getElementById("cartCount").textContent = count;
+function removeFromCart(id){cart=cart.filter(x=>Number(x.id)!==Number(id));saveCart();renderCart()}
+function cartSubtotal(){return getCartProducts().reduce((s,p)=>s+Number(p.price)*p.qty,0)}
+function renderCart(){
+const box=document.getElementById("cartItems"),items=getCartProducts();
+if(!items.length){box.innerHTML='<p class="muted" style="text-align:center;padding:40px 0">Your cart is empty.</p>'}
+else box.innerHTML=items.map(p=>`<div class="cart-item"><img src="${escapeHTML(p.image_url||"https://placehold.co/100")}" alt="${escapeHTML(p.name)}"><div class="cart-item-info"><h4>${escapeHTML(p.name)}</h4><p>${money(p.price)}</p><div class="qty-controls"><button onclick="changeQty(${Number(p.id)},-1)">−</button><span>${p.qty}</span><button onclick="changeQty(${Number(p.id)},1)">+</button><button class="remove-btn" onclick="removeFromCart(${Number(p.id)})">Remove</button></div></div></div>`).join("");
+updateCartTotals();
 }
-
-function addToCart(id) {
-
-  const existing = cart.find(
-    item => Number(item.id) === Number(id)
-  );
-
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({ id, qty: 1 });
-  }
-
-  saveCart();
-  renderCart();
-  showToast("Product added to cart!");
+function updateCartTotals(){
+const subtotal=cartSubtotal();
+discountAmount=appliedCoupon?Math.min(subtotal,subtotal*Number(appliedCoupon.discount_percent)/100):0;
+document.getElementById("cartTotal").textContent=money(subtotal);
+document.getElementById("discountTotal").textContent=money(discountAmount);
+document.getElementById("finalTotal").textContent=money(subtotal-discountAmount);
 }
+function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("overlay").classList.add("show");renderCart()}
+function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
 
-function buyNow(id) {
-  addToCart(id);
-  openCart();
-}
-
-function changeQty(id, amount) {
-
-  const item = cart.find(
-    p => Number(p.id) === Number(id)
-  );
-
-  if (!item) return;
-
-  item.qty += amount;
-
-  if (item.qty <= 0) {
-    cart = cart.filter(
-      p => Number(p.id) !== Number(id)
-    );
-  }
-
-  saveCart();
-  renderCart();
-}
-
-function removeFromCart(id) {
-
-  cart = cart.filter(
-    item => Number(item.id) !== Number(id)
-  );
-
-  saveCart();
-  renderCart();
-}
-
-function renderCart() {
-
-  const container = document.getElementById("cartItems");
-  const items = getCartProducts();
-
-  if (!items.length) {
-
-    container.innerHTML =
-      '<p style="text-align:center;color:#9aaac0;padding:40px 0">Your cart is empty.</p>';
-
-    document.getElementById("cartTotal").textContent = money(0);
-
-    return;
-  }
-
-  let total = 0;
-
-  container.innerHTML = items.map(item => {
-
-    total += Number(item.price) * item.qty;
-
-    return `
-      <div class="cart-item">
-
-        <img src="${escapeHTML(item.image_url || "https://placehold.co/100")}"
-          alt="${escapeHTML(item.name)}"
-          onerror="this.src='https://placehold.co/100'">
-
-        <div class="cart-item-info">
-
-          <h4>${escapeHTML(item.name)}</h4>
-
-          <p>${money(item.price)}</p>
-
-          <div class="qty-controls">
-
-            <button onclick="changeQty(${Number(item.id)},-1)">−</button>
-
-            <span>${item.qty}</span>
-
-            <button onclick="changeQty(${Number(item.id)},1)">+</button>
-
-            <button class="remove-btn" onclick="removeFromCart(${Number(item.id)})">Remove</button>
-
-          </div>
-
-        </div>
-      </div>
-    `;
-
-  }).join("");
-
-  document.getElementById("cartTotal").textContent = money(total);
-}
-
-function openCart() {
-
-  document.getElementById("cartDrawer").classList.add("open");
-  document.getElementById("overlay").classList.add("show");
-
-  renderCart();
-}
-
-function closeCart() {
-
-  document.getElementById("cartDrawer").classList.remove("open");
-  document.getElementById("overlay").classList.remove("show");
-}
-
-/* MODALS */
-function openModal(id) {
-  document.getElementById(id).classList.add("show");
-}
-
-function closeModal(id) {
-  document.getElementById(id).classList.remove("show");
-}
-
-function openCheckout() {
-
-  if (!getCartProducts().length) {
-    showToast("Your cart is empty!");
-    return;
-  }
-
-  closeCart();
-  openModal("checkoutModal");
+/* COUPON */
+async function applyCoupon(){
+const code=document.getElementById("couponInput").value.trim().toUpperCase();
+const message=document.getElementById("couponMessage");
+if(!code){message.textContent="Enter a coupon code.";return}
+try{
+const {data,error}=await supabaseClient.from("coupons").select("code,discount_percent,active,expires_at,usage_limit,used_count").eq("code",code).eq("active",true).maybeSingle();
+if(error)throw error;
+if(!data){appliedCoupon=null;message.textContent="Invalid or inactive coupon.";updateCartTotals();return}
+if(data.expires_at&&new Date(data.expires_at)<new Date()){appliedCoupon=null;message.textContent="This coupon has expired.";updateCartTotals();return}
+if(data.usage_limit!==null&&Number(data.used_count)>=Number(data.usage_limit)){appliedCoupon=null;message.textContent="Coupon usage limit reached.";updateCartTotals();return}
+if(Number(data.discount_percent)<=0||Number(data.discount_percent)>100)throw new Error("Invalid discount setting");
+appliedCoupon=data;message.textContent=Number(data.discount_percent)+"% discount applied!";updateCartTotals();showToast("Coupon applied!");
+}catch(err){console.error(err);appliedCoupon=null;message.textContent="Coupon system is not ready. Database setup may be required.";updateCartTotals()}
 }
 
 /* CHECKOUT */
-document.getElementById("checkoutForm")
-  .addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  const items = getCartProducts();
-
-  if (!items.length) {
-    showToast("Your cart is empty!");
-    return;
-  }
-
-  const total = items.reduce((sum, item) => {
-    return sum + Number(item.price) * item.qty;
-  }, 0);
-
-  const orderId = "NEX-" + Date.now().toString().slice(-9);
-
-  const orderItems = items.map(item => ({
-    product_id: item.id,
-    name: item.name,
-    category: item.category,
-    price: Number(item.price),
-    quantity: item.qty,
-    image: item.image_url || ""
-  }));
-
-  const order = {
-    order_id: orderId,
-    customer_name: document.getElementById("customerName").value.trim(),
-    phone: document.getElementById("customerPhone").value.trim(),
-    address: document.getElementById("customerAddress").value.trim(),
-    items: orderItems,
-    total_price: total,
-    payment_method: "Cash on Delivery",
-    status: "Pending"
-  };
-
-  const button = document.getElementById("checkoutSubmit");
-
-  button.disabled = true;
-  button.textContent = "Placing Order...";
-
-  try {
-
-    const { error } = await supabaseClient
-      .from("orders")
-      .insert([order]);
-
-    if (error) throw error;
-
-    cart = [];
-
-    saveCart();
-    renderCart();
-
-    closeModal("checkoutModal");
-
-    document.getElementById("checkoutForm").reset();
-
-    showToast("Order placed successfully! Order ID: " + orderId);
-
-  } catch (error) {
-
-    console.error(error);
-    showToast("Order failed: " + error.message);
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Place Order";
-
-  }
-
+function openCheckout(){
+if(!getCartProducts().length){showToast("Your cart is empty!");return}
+closeCart();openModal("checkoutModal");
+}
+document.getElementById("checkoutForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const items=getCartProducts();if(!items.length){showToast("Your cart is empty!");return}
+const subtotal=cartSubtotal(),total=Math.max(0,subtotal-discountAmount);
+const orderId="NEX-"+Date.now().toString().slice(-9);
+const orderItems=items.map(p=>({product_id:p.id,name:p.name,category:p.category,price:Number(p.price),quantity:p.qty,image:p.image_url||""}));
+const order={
+order_id:orderId,
+customer_name:document.getElementById("customerName").value.trim(),
+phone:document.getElementById("customerPhone").value.trim(),
+address:document.getElementById("customerAddress").value.trim(),
+items:orderItems,total_price:total,
+payment_method:"Cash on Delivery",status:"Pending"
+};
+if(appliedCoupon)order.coupon_code=appliedCoupon.code;
+const btn=document.getElementById("checkoutSubmit");btn.disabled=true;btn.textContent="Placing Order...";
+try{
+const {error}=await supabaseClient.from("orders").insert([order]);
+if(error)throw error;
+if(appliedCoupon){try{await supabaseClient.from("coupons").update({used_count:(Number(appliedCoupon.used_count)||0)+1}).eq("code",appliedCoupon.code)}catch(e){console.warn("Coupon counter update:",e)}}
+cart=[];appliedCoupon=null;discountAmount=0;saveCart();renderCart();
+closeModal("checkoutModal");document.getElementById("checkoutForm").reset();
+document.getElementById("couponMessage").textContent="";document.getElementById("couponInput").value="";
+showToast("Order placed! Your Order ID: "+orderId);
+document.getElementById("trackOrderId").value=orderId;
+document.getElementById("trackPhone").value=order.phone;
+}catch(err){console.error(err);showToast("Order failed: "+err.message)}
+finally{btn.disabled=false;btn.textContent="Place Order"}
 });
 
-/* PRODUCT INQUIRY */
-function openInquiry(id) {
-
-  inquiryProduct = products.find(
-    p => Number(p.id) === Number(id)
-  );
-
-  if (!inquiryProduct) return;
-
-  document.getElementById("inquiryProduct").textContent =
-    "Product: " + inquiryProduct.name;
-
-  openModal("inquiryModal");
+/* TRACK ORDER */
+async function trackOrder(){
+const orderId=document.getElementById("trackOrderId").value.trim();
+const phone=document.getElementById("trackPhone").value.trim();
+const box=document.getElementById("trackingResult");
+if(!orderId||!phone){box.innerHTML='<p class="notice">Please enter both Order ID and phone number.</p>';return}
+box.innerHTML='<p class="notice">Searching for your order...</p>';
+try{
+const {data,error}=await supabaseClient.from("orders").select("order_id,customer_name,phone,status,total_price,created_at").eq("order_id",orderId).eq("phone",phone).maybeSingle();
+if(error)throw error;
+if(!data){box.innerHTML='<div class="result-box">No matching order found. Please check your Order ID and phone number.</div>';return}
+box.innerHTML=`<div class="result-box"><strong>Order:</strong> ${escapeHTML(data.order_id)}<br><strong>Customer:</strong> ${escapeHTML(data.customer_name)}<br><strong>Status:</strong> <span style="color:var(--cyan)">${escapeHTML(data.status||"Pending")}</span><br><strong>Total:</strong> ${money(data.total_price)}<br><strong>Order Date:</strong> ${data.created_at?new Date(data.created_at).toLocaleString():"Not available"}</div>`;
+}catch(err){console.error(err);box.innerHTML='<div class="result-box">Order tracking is not available. Supabase read permissions for order tracking may need to be configured.</div>'}
+}
+async function loadOrderHistory(){
+const phone=document.getElementById("historyPhone").value.trim();
+const box=document.getElementById("historyResult");
+if(!phone){box.innerHTML='<p class="notice">Please enter your phone number.</p>';return}
+box.innerHTML='<p class="notice">Loading your orders...</p>';
+try{
+const {data,error}=await supabaseClient.from("orders").select("order_id,status,total_price,created_at").eq("phone",phone).order("created_at",{ascending:false}).limit(20);
+if(error)throw error;
+if(!data?.length){box.innerHTML='<div class="result-box">No orders found for this phone number.</div>';return}
+box.innerHTML=data.map(o=>`<div class="result-box"><strong>${escapeHTML(o.order_id)}</strong><br>Status: ${escapeHTML(o.status||"Pending")}<br>Total: ${money(o.total_price)}<br><small>${o.created_at?new Date(o.created_at).toLocaleString():""}</small></div>`).join("");
+}catch(err){console.error(err);box.innerHTML='<div class="result-box">Order history is unavailable. Database read permissions may need configuration.</div>'}
 }
 
-document.getElementById("inquiryForm")
-  .addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  if (!inquiryProduct) return;
-
-  const inquiry = {
-    customer_name: document.getElementById("inquiryName").value.trim(),
-    phone: document.getElementById("inquiryPhone").value.trim(),
-    product_id: inquiryProduct.id,
-    product_name: inquiryProduct.name,
-    message: document.getElementById("inquiryMessage").value.trim()
-  };
-
-  const button = document.getElementById("inquirySubmit");
-
-  button.disabled = true;
-  button.textContent = "Sending...";
-
-  try {
-
-    const { error } = await supabaseClient
-      .from("inquiries")
-      .insert([inquiry]);
-
-    if (error) throw error;
-
-    closeModal("inquiryModal");
-
-    document.getElementById("inquiryForm").reset();
-
-    showToast("Your inquiry has been sent successfully!");
-
-  } catch (error) {
-
-    console.error(error);
-    showToast("Inquiry failed: " + error.message);
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Send Inquiry";
-
-  }
-
+/* INQUIRY */
+function openInquiry(id){
+inquiryProduct=products.find(p=>Number(p.id)===Number(id));if(!inquiryProduct)return;
+document.getElementById("inquiryProduct").textContent="Product: "+inquiryProduct.name;
+openModal("inquiryModal");
+}
+document.getElementById("inquiryForm").addEventListener("submit",async e=>{
+e.preventDefault();if(!inquiryProduct)return;
+const inquiry={customer_name:document.getElementById("inquiryName").value.trim(),phone:document.getElementById("inquiryPhone").value.trim(),product_id:inquiryProduct.id,product_name:inquiryProduct.name,message:document.getElementById("inquiryMessage").value.trim()};
+const btn=document.getElementById("inquirySubmit");btn.disabled=true;btn.textContent="Sending...";
+try{
+const {error}=await supabaseClient.from("inquiries").insert([inquiry]);if(error)throw error;
+closeModal("inquiryModal");document.getElementById("inquiryForm").reset();showToast("Your inquiry has been sent!");
+}catch(err){console.error(err);showToast("Inquiry failed: "+err.message)}
+finally{btn.disabled=false;btn.textContent="Send Inquiry"}
 });
 
-/* CLOSE MODALS WHEN CLICKING OUTSIDE */
-document.querySelectorAll(".modal").forEach(modal => {
-
-  modal.addEventListener("click", event => {
-
-    if (event.target === modal) {
-      modal.classList.remove("show");
-    }
-
-  });
-
-});
+/* CLOSE MODALS */
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
 
 /* INITIALIZE */
 updateCartCount();
 loadProducts();
-
 </script>
-
 </body>
 </html>
