@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -127,7 +126,7 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 .form-group textarea{min-height:85px;resize:vertical}
 .notice{font-size:11px;color:var(--muted);margin-bottom:15px;line-height:1.7}
 
-/* NEW FULL PRODUCT DETAILS PAGE */
+/* PRODUCT DETAILS */
 #productDetailsPage{display:none;min-height:75vh;padding:25px 0 55px}
 body.detail-mode #productDetailsPage{display:block}
 body.detail-mode #shopContent,body.detail-mode footer{display:none}
@@ -162,9 +161,28 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 .stars{color:var(--gold);letter-spacing:2px;margin-top:5px}
 .review-top{display:flex;justify-content:space-between;gap:10px}
 .write-review-btn{background:transparent;color:var(--cyan);border:1px solid var(--cyan);padding:10px 16px;border-radius:8px;font-weight:700}
-.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--surface2);border:1px solid var(--border);color:white;padding:13px 20px;border-radius:8px;font-size:12px;z-index:500;transition:.3s;max-width:90%;text-align:center}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--surface2);border:1px solid var(--border);color:white;padding:13px 20px;border-radius:8px;font-size:12px;z-index:1100;transition:.3s;max-width:90%;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .floating-support{position:fixed;right:20px;bottom:20px;z-index:90;background:#22c55e;color:white;padding:12px 16px;border-radius:30px;font-size:12px;font-weight:700;box-shadow:0 5px 20px #0005}
+
+/* CUSTOMER WELCOME */
+.welcome-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(3,8,20,.94);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:16px}
+.welcome-modal.show{display:flex}
+.welcome-card{width:min(470px,100%);background:linear-gradient(145deg,#111c30,#17243a);border:1px solid rgba(103,232,249,.3);border-radius:18px;padding:30px;box-shadow:0 20px 70px #0009;max-height:94vh;overflow-y:auto}
+.welcome-logo{font-size:30px;font-weight:800;text-align:center;margin-bottom:8px}
+.welcome-logo span{color:var(--cyan)}
+.welcome-card h2{text-align:center;font-size:23px;margin-bottom:8px}
+.welcome-subtitle{text-align:center;font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:22px}
+.welcome-field{margin-bottom:14px}
+.welcome-field label{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
+.welcome-field input{width:100%;padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:white;outline:none}
+.welcome-field input:focus{border-color:var(--cyan)}
+.welcome-consent{display:flex;align-items:flex-start;gap:9px;font-size:11px;color:var(--muted);line-height:1.7;margin:17px 0}
+.welcome-consent input{margin-top:4px;accent-color:var(--cyan)}
+.welcome-submit{width:100%;padding:13px;border:0;border-radius:8px;background:linear-gradient(110deg,var(--cyan),var(--violet));color:#07111e;font-weight:800}
+.welcome-skip{width:100%;padding:12px;margin-top:9px;background:transparent;border:1px solid var(--border);border-radius:8px;color:#cbd5e1;font-weight:600}
+.welcome-notice{font-size:10px;color:var(--muted);text-align:center;line-height:1.7;margin-top:15px}
+
 @media(max-width:950px){
 .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .banner{height:350px}
@@ -205,11 +223,13 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 .detail-buttons button{font-size:12px}
 .detail-secondary{grid-template-columns:1fr 1fr}
 #productDetailsPage{padding-top:17px}
+.welcome-card{padding:22px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
 <div class="container header-inner">
 <a href="#" class="logo" onclick="backToShop()">NEX<span>ORA</span></a>
@@ -240,13 +260,21 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 <section class="banner-section" id="categories">
 <div class="container"><div class="banner">
 <div class="banner-track" id="bannerTrack">
+
 <div class="banner-slide"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1800&q=90" alt="Laptop"><div class="banner-content"><span class="banner-tag">NEXORA TECHNOLOGY</span><h1>Powerful Laptops.<br>Limitless Possibilities.</h1><p>Discover technology for work, study and gaming.</p><a href="#products" class="banner-btn" onclick="setCategory('Electronics')">Explore Laptops →</a></div></div>
+
 <div class="banner-slide"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1800&q=90" alt="Smartphones"><div class="banner-content"><span class="banner-tag">SMARTPHONE COLLECTION</span><h1>Upgrade Your<br>Everyday Experience.</h1><p>Explore smartphones and accessories.</p><a href="#products" class="banner-btn" onclick="setCategory('Electronics')">Shop Smartphones →</a></div></div>
+
 <div class="banner-slide"><img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1800&q=90" alt="Gaming"><div class="banner-content"><span class="banner-tag">GAMING COLLECTION</span><h1>Level Up Your<br>Gaming Setup.</h1><p>Explore gaming gear and accessories.</p><a href="#products" class="banner-btn" onclick="setCategory('Accessories')">Explore Gaming Gear →</a></div></div>
-<div class="banner-slide"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1800&q=90" alt="Shoes"><div class="banner-content"><span class="banner-tag">FASHION & FOOTWEAR</span><h1>Step Into<br>Your Style.</h1><p>Discover sneakers and everyday footwear.</p><a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Shoes →</a></div></div>
+
+<div class="banner-slide"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27aa?auto=format&fit=crop&w=1800&q=90" alt="Shoes"><div class="banner-content"><span class="banner-tag">FASHION & FOOTWEAR</span><h1>Step Into<br>Your Style.</h1><p>Discover sneakers and everyday footwear.</p><a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Shoes →</a></div></div>
+
 <div class="banner-slide"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1800&q=90" alt="Shirts"><div class="banner-content"><span class="banner-tag">EVERYDAY FASHION</span><h1>Wear Your<br>Own Identity.</h1><p>Find your style with fresh everyday fashion.</p><a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Fashion →</a></div></div>
+
 <div class="banner-slide"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1800&q=90" alt="Football"><div class="banner-content"><span class="banner-tag">FOOTBALL COLLECTION</span><h1>Show Your<br>Football Passion.</h1><p>Discover football jerseys and sportswear.</p><a href="#products" class="banner-btn" onclick="setCategory('Fashion')">Explore Jerseys →</a></div></div>
+
 <div class="banner-slide"><img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1800&q=90" alt="Lifestyle"><div class="banner-content"><span class="banner-tag">TOYS & LIFESTYLE</span><h1>Discover Fun.<br>Explore More.</h1><p>Explore exciting toys, gifts and lifestyle products.</p><a href="#products" class="banner-btn" onclick="setCategory('Lifestyle')">Explore More →</a></div></div>
+
 </div>
 <div class="banner-dots" id="bannerDots"></div>
 </div></div>
@@ -317,7 +345,6 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 
 </div>
 
-<!-- FULL PRODUCT PAGE -->
 <section id="productDetailsPage">
 <div class="container">
 <button class="back-shop" onclick="backToShop()">← Back to Shop</button>
@@ -380,6 +407,38 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 <button class="form-submit" id="reviewSubmit">Submit Review</button>
 </form></div></div>
 
+<!-- CUSTOMER WELCOME FORM -->
+<div class="welcome-modal" id="welcomeModal">
+<div class="welcome-card">
+<div class="welcome-logo">NEX<span>ORA</span></div>
+<h2>Welcome to NEXORA!</h2>
+<p class="welcome-subtitle">Discover More. Shop Smarter.<br>Introduce yourself to get started with us.</p>
+
+<form id="welcomeForm">
+<div class="welcome-field">
+<label for="welcomeName">Full Name</label>
+<input type="text" id="welcomeName" placeholder="Enter your full name" maxlength="100" autocomplete="name" required>
+</div>
+<div class="welcome-field">
+<label for="welcomeEmail">Email Address</label>
+<input type="email" id="welcomeEmail" placeholder="Enter your email address" maxlength="254" autocomplete="email" required>
+</div>
+<div class="welcome-field">
+<label for="welcomePhone">Phone Number</label>
+<input type="tel" id="welcomePhone" placeholder="01XXXXXXXXX" maxlength="20" autocomplete="tel" required>
+</div>
+<label class="welcome-consent">
+<input type="checkbox" id="welcomeConsent" required>
+<span>I agree that NEXORA may store my name, email and phone number for customer communication. I understand that I can skip this form.</span>
+</label>
+<button type="submit" class="welcome-submit" id="welcomeSubmit">Continue to NEXORA →</button>
+</form>
+
+<button class="welcome-skip" type="button" onclick="skipWelcome()">Skip for now</button>
+<p class="welcome-notice">Your information will only be submitted after you give consent. You can skip this step and continue shopping.</p>
+</div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -401,13 +460,88 @@ function scrollToProducts(){document.getElementById("products").scrollIntoView({
 function openModal(id){document.getElementById(id).classList.add("show")}
 function closeModal(id){document.getElementById(id).classList.remove("show")}
 
+/* WELCOME FORM */
+const WELCOME_STORAGE_KEY="nexora_welcome_completed";
+
+function showWelcome(){
+try{
+if(localStorage.getItem(WELCOME_STORAGE_KEY)==="yes")return;
+document.getElementById("welcomeModal").classList.add("show");
+}catch(error){
+console.error("Welcome storage unavailable:",error);
+}
+}
+
+function skipWelcome(){
+try{
+localStorage.setItem(WELCOME_STORAGE_KEY,"yes");
+}catch(error){
+console.error(error);
+}
+document.getElementById("welcomeModal").classList.remove("show");
+}
+
+document.getElementById("welcomeForm").addEventListener("submit",async function(e){
+e.preventDefault();
+
+const name=document.getElementById("welcomeName").value.trim();
+const email=document.getElementById("welcomeEmail").value.trim();
+const phone=document.getElementById("welcomePhone").value.trim();
+const consent=document.getElementById("welcomeConsent").checked;
+
+if(!name||!email||!phone){
+showToast("Please complete all fields.");
+return;
+}
+if(!consent){
+showToast("Please provide your consent first.");
+return;
+}
+
+const button=document.getElementById("welcomeSubmit");
+button.disabled=true;
+button.textContent="Submitting...";
+
+try{
+const {error}=await supabaseClient
+.from("customer_introductions")
+.insert([{
+full_name:name,
+email:email,
+phone:phone,
+consent:true
+}]);
+
+if(error)throw error;
+
+try{
+localStorage.setItem(WELCOME_STORAGE_KEY,"yes");
+}catch(storageError){
+console.error(storageError);
+}
+
+document.getElementById("welcomeModal").classList.remove("show");
+document.getElementById("welcomeForm").reset();
+showToast("Welcome to NEXORA! Thank you for introducing yourself.");
+
+}catch(error){
+console.error("Customer introduction error:",error);
+showToast("Could not submit your information. Please try again or skip.");
+}finally{
+button.disabled=false;
+button.textContent="Continue to NEXORA →";
+}
+});
+
 /* BANNER */
 let currentBanner=0;
 const bannerSlides=document.querySelectorAll(".banner-slide");
 const bannerCount=bannerSlides.length;
 let bannerTimer;
 const dots=document.getElementById("bannerDots");
+
 dots.innerHTML=Array.from({length:bannerCount},(_,i)=>`<button class="banner-dot ${i===0?"active":""}" aria-label="Banner ${i+1}" onclick="goToBanner(${i})"></button>`).join("");
+
 function goToBanner(index){
 currentBanner=(index+bannerCount)%bannerCount;
 document.getElementById("bannerTrack").style.transform=`translateX(-${currentBanner*100}%)`;
@@ -423,29 +557,45 @@ const grid=document.getElementById("productGrid");
 const {data,error}=await supabaseClient.from("products")
 .select("id,name,description,price,image_url,category,active,created_at")
 .eq("active",true).order("created_at",{ascending:false});
-if(error){console.error(error);grid.innerHTML='<div class="empty-products">Unable to load products. Please refresh the page.</div>';return}
-products=data||[];
-populateBrands();renderProducts();renderCart();
+
+if(error){
+console.error(error);
+grid.innerHTML='<div class="empty-products">Unable to load products. Please refresh the page.</div>';
+return;
 }
+products=data||[];
+populateBrands();
+renderProducts();
+renderCart();
+}
+
 function populateBrands(){
 const select=document.getElementById("brandFilter");
 select.innerHTML='<option value="">All Brands</option>';
 }
+
 function renderProducts(){
 const grid=document.getElementById("productGrid");
 const search=document.getElementById("searchInput").value.toLowerCase().trim();
 const min=Number(document.getElementById("minPrice").value)||0;
 const max=Number(document.getElementById("maxPrice").value)||Infinity;
 const sort=document.getElementById("sortFilter").value;
+
 let filtered=products.filter(p=>{
 const categoryMatch=selectedCategory==="All"||String(p.category||"").toLowerCase()===selectedCategory.toLowerCase();
 const searchMatch=[p.name,p.category,p.description].some(x=>String(x||"").toLowerCase().includes(search));
 return categoryMatch&&searchMatch&&Number(p.price)>=min&&Number(p.price)<=max;
 });
+
 if(sort==="low")filtered.sort((a,b)=>Number(a.price)-Number(b.price));
 if(sort==="high")filtered.sort((a,b)=>Number(b.price)-Number(a.price));
 if(sort==="az")filtered.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-if(!filtered.length){grid.innerHTML='<div class="empty-products">No products found. Try another search or filter.</div>';return}
+
+if(!filtered.length){
+grid.innerHTML='<div class="empty-products">No products found. Try another search or filter.</div>';
+return;
+}
+
 grid.innerHTML=filtered.map(p=>{
 const id=Number(p.id),name=escapeHTML(p.name),image=escapeHTML(p.image_url||"https://placehold.co/600x500?text=NEXORA");
 const wished=wishlist.some(x=>Number(x)===id);
@@ -461,8 +611,10 @@ return `<article class="product-card">
 </div></article>`;
 }).join("");
 }
+
 function applyFilters(){renderProducts()}
 document.getElementById("searchInput").addEventListener("input",renderProducts);
+
 function setCategory(category,button){
 selectedCategory=category;
 document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
@@ -474,24 +626,44 @@ renderProducts();
 /* WISHLIST */
 function saveWishlist(){localStorage.setItem("nexora_wishlist",JSON.stringify(wishlist))}
 function toggleWishlist(id){
-if(wishlist.some(x=>Number(x)===Number(id))){wishlist=wishlist.filter(x=>Number(x)!==Number(id));showToast("Removed from wishlist")}
-else{wishlist.push(id);showToast("Added to wishlist")}
-saveWishlist();renderProducts();
+if(wishlist.some(x=>Number(x)===Number(id))){
+wishlist=wishlist.filter(x=>Number(x)!==Number(id));
+showToast("Removed from wishlist");
+}else{
+wishlist.push(id);
+showToast("Added to wishlist");
 }
+saveWishlist();
+renderProducts();
+}
+
 function showWishlist(){
 backToShop();
 const saved=products.filter(p=>wishlist.some(id=>Number(id)===Number(p.id)));
 document.getElementById("productHeading").textContent="Your Wishlist";
 document.getElementById("products").scrollIntoView({behavior:"smooth"});
 const grid=document.getElementById("productGrid");
-if(!saved.length){grid.innerHTML='<div class="empty-products">Your wishlist is empty.</div>';return}
-grid.innerHTML=saved.map(p=>`<article class="product-card"><div class="product-image" onclick="openDetails(${Number(p.id)})"><img src="${escapeHTML(p.image_url||"https://placehold.co/600x500")}" alt="${escapeHTML(p.name)}"></div><div class="product-info"><div class="product-category">${escapeHTML(p.category)}</div><h3 class="product-name" onclick="openDetails(${Number(p.id)})">${escapeHTML(p.name)}</h3><div class="product-price">${money(p.price)}</div><div class="product-actions"><button class="add-btn" onclick="toggleWishlist(${Number(p.id)})">Remove</button><button class="buy-btn" onclick="buyNow(${Number(p.id)})">Buy Now</button></div></div></article>`).join("");
+
+if(!saved.length){
+grid.innerHTML='<div class="empty-products">Your wishlist is empty.</div>';
+return;
 }
 
-/* NEW PRODUCT DETAILS PAGE */
+grid.innerHTML=saved.map(p=>`<article class="product-card">
+<div class="product-image" onclick="openDetails(${Number(p.id)})"><img src="${escapeHTML(p.image_url||"https://placehold.co/600x500")}" alt="${escapeHTML(p.name)}"></div>
+<div class="product-info">
+<div class="product-category">${escapeHTML(p.category)}</div>
+<h3 class="product-name" onclick="openDetails(${Number(p.id)})">${escapeHTML(p.name)}</h3>
+<div class="product-price">${money(p.price)}</div>
+<div class="product-actions"><button class="add-btn" onclick="toggleWishlist(${Number(p.id)})">Remove</button><button class="buy-btn" onclick="buyNow(${Number(p.id)})">Buy Now</button></div>
+</div></article>`).join("");
+}
+
+/* PRODUCT DETAILS */
 async function openDetails(id){
 detailProduct=products.find(p=>Number(p.id)===Number(id));
 if(!detailProduct)return;
+
 detailQty=1;
 const p=detailProduct;
 const image=escapeHTML(p.image_url||"https://placehold.co/700x700?text=NEXORA");
@@ -504,25 +676,15 @@ window.scrollTo({top:0,behavior:"smooth"});
 document.getElementById("fullDetailContent").innerHTML=`
 <div class="breadcrumb"><span>Home</span> / <span>Shop</span> / ${escapeHTML(p.category||"Product")} / ${escapeHTML(p.name)}</div>
 <div class="detail-main">
-<div class="detail-gallery">
-<img src="${image}" alt="${escapeHTML(p.name)}" onerror="this.src='https://placehold.co/700x700?text=NEXORA'">
-</div>
+<div class="detail-gallery"><img src="${image}" alt="${escapeHTML(p.name)}" onerror="this.src='https://placehold.co/700x700?text=NEXORA'"></div>
 <div class="detail-info">
 <div class="detail-category">${escapeHTML(p.category||"General")}</div>
 <h1>${escapeHTML(p.name)}</h1>
 <div class="detail-price">${money(p.price)}</div>
 <div class="stock-label">✓ Available for Order</div>
 <p class="detail-description">${escapeHTML(p.description||"Product details are not available yet.")}</p>
-<div class="detail-quantity">
-<strong>Quantity:</strong>
-<button onclick="changeDetailQty(-1)">−</button>
-<strong id="detailQtyValue">1</strong>
-<button onclick="changeDetailQty(1)">+</button>
-</div>
-<div class="detail-buttons">
-<button class="detail-add" onclick="addDetailToCart()">Add to Cart</button>
-<button class="detail-buy" onclick="buyDetailNow()">Buy Now</button>
-</div>
+<div class="detail-quantity"><strong>Quantity:</strong><button onclick="changeDetailQty(-1)">−</button><strong id="detailQtyValue">1</strong><button onclick="changeDetailQty(1)">+</button></div>
+<div class="detail-buttons"><button class="detail-add" onclick="addDetailToCart()">Add to Cart</button><button class="detail-buy" onclick="buyDetailNow()">Buy Now</button></div>
 <div class="detail-secondary">
 <button onclick="toggleWishlist(${Number(p.id)});updateDetailWishlist(this)">${wished?"♥ Saved to Wishlist":"♡ Add to Wishlist"}</button>
 <button onclick="openInquiry(${Number(p.id)})">✉ Ask About Product</button>
@@ -530,30 +692,22 @@ document.getElementById("fullDetailContent").innerHTML=`
 </div>
 </div>
 <hr class="detail-divider">
-<div class="detail-extra">
-<h2>Product Description</h2>
-<div class="detail-description-box">${escapeHTML(p.description||"No additional product description has been provided.")}</div>
-</div>
+<div class="detail-extra"><h2>Product Description</h2><div class="detail-description-box">${escapeHTML(p.description||"No additional product description has been provided.")}</div></div>
 <hr class="detail-divider">
 <div class="detail-extra">
 <div class="review-top"><h2>Customer Reviews</h2><button class="write-review-btn" onclick="openReview(${Number(p.id)})">Write a Review</button></div>
 <div id="reviewList" class="review-list"><p class="notice">Loading customer reviews...</p></div>
 </div>`;
+
 loadReviews(id);
 }
+
 function changeDetailQty(amount){
 detailQty=Math.max(1,Math.min(99,detailQty+amount));
 document.getElementById("detailQtyValue").textContent=detailQty;
 }
-function addDetailToCart(){
-if(!detailProduct)return;
-addQuantityToCart(detailProduct.id,detailQty);
-}
-function buyDetailNow(){
-if(!detailProduct)return;
-addQuantityToCart(detailProduct.id,detailQty);
-openCart();
-}
+function addDetailToCart(){if(detailProduct)addQuantityToCart(detailProduct.id,detailQty)}
+function buyDetailNow(){if(detailProduct){addQuantityToCart(detailProduct.id,detailQty);openCart()}}
 function updateDetailWishlist(button){
 const wished=wishlist.some(x=>Number(x)===Number(detailProduct.id));
 button.textContent=wished?"♥ Saved to Wishlist":"♡ Add to Wishlist";
@@ -563,31 +717,45 @@ document.body.classList.remove("detail-mode");
 if(location.hash.startsWith("#product-"))history.replaceState({},"",location.pathname+location.search);
 window.scrollTo({top:0,behavior:"smooth"});
 }
-window.addEventListener("popstate",()=>{
-document.body.classList.remove("detail-mode");
-});
+window.addEventListener("popstate",()=>document.body.classList.remove("detail-mode"));
 
+/* REVIEWS */
 async function loadReviews(id){
 const box=document.getElementById("reviewList");
 if(!box)return;
+
 const {data,error}=await supabaseClient.from("reviews")
 .select("customer_name,rating,review_text,created_at")
 .eq("product_id",id).eq("approved",true)
 .order("created_at",{ascending:false});
-if(error){console.error(error);box.innerHTML='<p class="notice">Reviews are temporarily unavailable.</p>';return}
-if(!data?.length){box.innerHTML='<p class="notice">No approved reviews yet. Be the first to share your experience!</p>';return}
+
+if(error){
+console.error(error);
+box.innerHTML='<p class="notice">Reviews are temporarily unavailable.</p>';
+return;
+}
+if(!data?.length){
+box.innerHTML='<p class="notice">No approved reviews yet. Be the first to share your experience!</p>';
+return;
+}
 box.innerHTML=data.map(r=>`<div class="review-item"><strong>${escapeHTML(r.customer_name)}</strong><div class="stars">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${escapeHTML(r.review_text)}</p></div>`).join("");
 }
+
 function openReview(id){
 reviewProduct=products.find(p=>Number(p.id)===Number(id));
 if(!reviewProduct)return;
 document.getElementById("reviewProductName").textContent="Product: "+reviewProduct.name;
 openModal("reviewModal");
 }
+
 document.getElementById("reviewForm").addEventListener("submit",async e=>{
-e.preventDefault();if(!reviewProduct)return;
+e.preventDefault();
+if(!reviewProduct)return;
+
 const btn=document.getElementById("reviewSubmit");
-btn.disabled=true;btn.textContent="Submitting...";
+btn.disabled=true;
+btn.textContent="Submitting...";
+
 try{
 const {error}=await supabaseClient.from("reviews").insert([{
 product_id:reviewProduct.id,
@@ -596,36 +764,75 @@ rating:Number(document.getElementById("reviewRating").value),
 review_text:document.getElementById("reviewComment").value.trim(),
 approved:false
 }]);
+
 if(error)throw error;
+
 closeModal("reviewModal");
 document.getElementById("reviewForm").reset();
 showToast("Thank you! Your review is awaiting approval.");
-}catch(err){console.error(err);showToast("Review could not be submitted. Please try again.")}
-finally{btn.disabled=false;btn.textContent="Submit Review"}
+}catch(err){
+console.error(err);
+showToast("Review could not be submitted. Please try again.");
+}finally{
+btn.disabled=false;
+btn.textContent="Submit Review";
+}
 });
 
 /* CART */
 function saveCart(){localStorage.setItem("nexora_cart",JSON.stringify(cart));updateCartCount()}
-function getCartProducts(){return cart.map(item=>{const p=products.find(x=>Number(x.id)===Number(item.id));return p?{...p,qty:item.qty}:null}).filter(Boolean)}
-function updateCartCount(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+Number(x.qty||0),0)}
+function getCartProducts(){
+return cart.map(item=>{
+const p=products.find(x=>Number(x.id)===Number(item.id));
+return p?{...p,qty:item.qty}:null;
+}).filter(Boolean);
+}
+function updateCartCount(){
+document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+Number(x.qty||0),0);
+}
 function addQuantityToCart(id,quantity){
 const item=cart.find(x=>Number(x.id)===Number(id));
-if(item)item.qty+=quantity;else cart.push({id,qty:quantity});
-saveCart();renderCart();showToast("Product added to cart!");
+if(item)item.qty+=quantity;
+else cart.push({id,qty:quantity});
+saveCart();
+renderCart();
+showToast("Product added to cart!");
 }
 function addToCart(id){addQuantityToCart(id,1)}
 function buyNow(id){addToCart(id);openCart()}
 function changeQty(id,amount){
-const item=cart.find(x=>Number(x.id)===Number(id));if(!item)return;
-item.qty+=amount;if(item.qty<=0)cart=cart.filter(x=>Number(x.id)!==Number(id));
-saveCart();renderCart();
+const item=cart.find(x=>Number(x.id)===Number(id));
+if(!item)return;
+item.qty+=amount;
+if(item.qty<=0)cart=cart.filter(x=>Number(x.id)!==Number(id));
+saveCart();
+renderCart();
 }
-function removeFromCart(id){cart=cart.filter(x=>Number(x.id)!==Number(id));saveCart();renderCart()}
-function cartSubtotal(){return getCartProducts().reduce((s,p)=>s+Number(p.price)*p.qty,0)}
+function removeFromCart(id){
+cart=cart.filter(x=>Number(x.id)!==Number(id));
+saveCart();
+renderCart();
+}
+function cartSubtotal(){
+return getCartProducts().reduce((s,p)=>s+Number(p.price)*p.qty,0);
+}
 function renderCart(){
-const box=document.getElementById("cartItems"),items=getCartProducts();
-if(!items.length)box.innerHTML='<p class="muted" style="text-align:center;padding:40px 0">Your cart is empty.</p>';
-else box.innerHTML=items.map(p=>`<div class="cart-item"><img src="${escapeHTML(p.image_url||"https://placehold.co/100")}" alt="${escapeHTML(p.name)}"><div class="cart-item-info"><h4>${escapeHTML(p.name)}</h4><p>${money(p.price)}</p><div class="qty-controls"><button onclick="changeQty(${Number(p.id)},-1)">−</button><span>${p.qty}</span><button onclick="changeQty(${Number(p.id)},1)">+</button><button class="remove-btn" onclick="removeFromCart(${Number(p.id)})">Remove</button></div></div></div>`).join("");
+const box=document.getElementById("cartItems");
+const items=getCartProducts();
+
+if(!items.length){
+box.innerHTML='<p class="muted" style="text-align:center;padding:40px 0">Your cart is empty.</p>';
+}else{
+box.innerHTML=items.map(p=>`<div class="cart-item">
+<img src="${escapeHTML(p.image_url||"https://placehold.co/100")}" alt="${escapeHTML(p.name)}">
+<div class="cart-item-info">
+<h4>${escapeHTML(p.name)}</h4><p>${money(p.price)}</p>
+<div class="qty-controls">
+<button onclick="changeQty(${Number(p.id)},-1)">−</button><span>${p.qty}</span>
+<button onclick="changeQty(${Number(p.id)},1)">+</button>
+<button class="remove-btn" onclick="removeFromCart(${Number(p.id)})">Remove</button>
+</div></div></div>`).join("");
+}
 updateCartTotals();
 }
 function updateCartTotals(){
@@ -635,109 +842,265 @@ document.getElementById("cartTotal").textContent=money(subtotal);
 document.getElementById("discountTotal").textContent=money(discountAmount);
 document.getElementById("finalTotal").textContent=money(subtotal-discountAmount);
 }
-function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("overlay").classList.add("show");renderCart()}
-function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
+function openCart(){
+document.getElementById("cartDrawer").classList.add("open");
+document.getElementById("overlay").classList.add("show");
+renderCart();
+}
+function closeCart(){
+document.getElementById("cartDrawer").classList.remove("open");
+document.getElementById("overlay").classList.remove("show");
+}
 
-/* COUPON */
+/* COUPONS */
 async function applyCoupon(){
 const code=document.getElementById("couponInput").value.trim().toUpperCase();
 const message=document.getElementById("couponMessage");
+
 if(!code){message.textContent="Enter a coupon code.";return}
+
 try{
-const {data,error}=await supabaseClient.from("coupons").select("code,discount_percent,active,expires_at,usage_limit,used_count").eq("code",code).eq("active",true).maybeSingle();
+const {data,error}=await supabaseClient.from("coupons")
+.select("code,discount_percent,active,expires_at,usage_limit,used_count")
+.eq("code",code).eq("active",true).maybeSingle();
+
 if(error)throw error;
-if(!data){appliedCoupon=null;message.textContent="Invalid or inactive coupon.";updateCartTotals();return}
-if(data.expires_at&&new Date(data.expires_at)<new Date()){appliedCoupon=null;message.textContent="This coupon has expired.";updateCartTotals();return}
-if(data.usage_limit!==null&&Number(data.used_count)>=Number(data.usage_limit)){appliedCoupon=null;message.textContent="Coupon usage limit reached.";updateCartTotals();return}
+
+if(!data){
+appliedCoupon=null;
+message.textContent="Invalid or inactive coupon.";
+updateCartTotals();
+return;
+}
+if(data.expires_at&&new Date(data.expires_at)<new Date()){
+appliedCoupon=null;
+message.textContent="This coupon has expired.";
+updateCartTotals();
+return;
+}
+if(data.usage_limit!==null&&Number(data.used_count)>=Number(data.usage_limit)){
+appliedCoupon=null;
+message.textContent="Coupon usage limit reached.";
+updateCartTotals();
+return;
+}
 if(Number(data.discount_percent)<=0||Number(data.discount_percent)>100)throw new Error("Invalid discount setting");
-appliedCoupon=data;message.textContent=Number(data.discount_percent)+"% discount applied!";updateCartTotals();showToast("Coupon applied!");
-}catch(err){console.error(err);appliedCoupon=null;message.textContent="Coupon system is not ready.";updateCartTotals()}
+
+appliedCoupon=data;
+message.textContent=Number(data.discount_percent)+"% discount applied!";
+updateCartTotals();
+showToast("Coupon applied!");
+
+}catch(err){
+console.error(err);
+appliedCoupon=null;
+message.textContent="Coupon system is not ready.";
+updateCartTotals();
+}
 }
 
 /* CHECKOUT */
 function openCheckout(){
-if(!getCartProducts().length){showToast("Your cart is empty!");return}
-closeCart();openModal("checkoutModal");
+if(!getCartProducts().length){
+showToast("Your cart is empty!");
+return;
 }
+closeCart();
+openModal("checkoutModal");
+}
+
 document.getElementById("checkoutForm").addEventListener("submit",async e=>{
 e.preventDefault();
-const items=getCartProducts();if(!items.length){showToast("Your cart is empty!");return}
-const subtotal=cartSubtotal(),total=Math.max(0,subtotal-discountAmount);
+
+const items=getCartProducts();
+if(!items.length){showToast("Your cart is empty!");return}
+
+const subtotal=cartSubtotal();
+const total=Math.max(0,subtotal-discountAmount);
 const orderId="NEX-"+Date.now().toString().slice(-9);
-const orderItems=items.map(p=>({product_id:p.id,name:p.name,category:p.category,price:Number(p.price),quantity:p.qty,image:p.image_url||""}));
+
+const orderItems=items.map(p=>({
+product_id:p.id,
+name:p.name,
+category:p.category,
+price:Number(p.price),
+quantity:p.qty,
+image:p.image_url||""
+}));
+
 const order={
 order_id:orderId,
 customer_name:document.getElementById("customerName").value.trim(),
 phone:document.getElementById("customerPhone").value.trim(),
 address:document.getElementById("customerAddress").value.trim(),
-items:orderItems,total_price:total,
-payment_method:"Cash on Delivery",status:"Pending"
+items:orderItems,
+total_price:total,
+payment_method:"Cash on Delivery",
+status:"Pending"
 };
+
 if(appliedCoupon)order.coupon_code=appliedCoupon.code;
-const btn=document.getElementById("checkoutSubmit");btn.disabled=true;btn.textContent="Placing Order...";
+
+const btn=document.getElementById("checkoutSubmit");
+btn.disabled=true;
+btn.textContent="Placing Order...";
+
 try{
 const {error}=await supabaseClient.from("orders").insert([order]);
 if(error)throw error;
-cart=[];appliedCoupon=null;discountAmount=0;saveCart();renderCart();
-closeModal("checkoutModal");document.getElementById("checkoutForm").reset();
-document.getElementById("couponMessage").textContent="";document.getElementById("couponInput").value="";
+
+cart=[];
+appliedCoupon=null;
+discountAmount=0;
+saveCart();
+renderCart();
+
+closeModal("checkoutModal");
+document.getElementById("checkoutForm").reset();
+document.getElementById("couponMessage").textContent="";
+document.getElementById("couponInput").value="";
+
 showToast("Order placed! Your Order ID: "+orderId);
 document.getElementById("trackOrderId").value=orderId;
 document.getElementById("trackPhone").value=order.phone;
-}catch(err){console.error(err);showToast("Order failed: "+err.message)}
-finally{btn.disabled=false;btn.textContent="Place Order"}
+
+}catch(err){
+console.error(err);
+showToast("Order failed: "+err.message);
+}finally{
+btn.disabled=false;
+btn.textContent="Place Order";
+}
 });
 
-/* TRACK ORDER */
+/* ORDER TRACKING */
 async function trackOrder(){
 const orderId=document.getElementById("trackOrderId").value.trim();
 const phone=document.getElementById("trackPhone").value.trim();
 const box=document.getElementById("trackingResult");
-if(!orderId||!phone){box.innerHTML='<p class="notice">Please enter both Order ID and phone number.</p>';return}
-box.innerHTML='<p class="notice">Searching for your order...</p>';
-try{
-const {data,error}=await supabaseClient.from("orders").select("order_id,customer_name,phone,status,total_price,created_at").eq("order_id",orderId).eq("phone",phone).maybeSingle();
-if(error)throw error;
-if(!data){box.innerHTML='<div class="result-box">No matching order found. Please check your details.</div>';return}
-box.innerHTML=`<div class="result-box"><strong>Order:</strong> ${escapeHTML(data.order_id)}<br><strong>Customer:</strong> ${escapeHTML(data.customer_name)}<br><strong>Status:</strong> ${escapeHTML(data.status||"Pending")}<br><strong>Total:</strong> ${money(data.total_price)}<br><strong>Order Date:</strong> ${data.created_at?new Date(data.created_at).toLocaleString():"Not available"}</div>`;
-}catch(err){console.error(err);box.innerHTML='<div class="result-box">Order tracking is not available. Database permissions may need configuration.</div>'}
+
+if(!orderId||!phone){
+box.innerHTML='<p class="notice">Please enter both Order ID and phone number.</p>';
+return;
 }
+
+box.innerHTML='<p class="notice">Searching for your order...</p>';
+
+try{
+const {data,error}=await supabaseClient.from("orders")
+.select("order_id,customer_name,phone,status,total_price,created_at")
+.eq("order_id",orderId).eq("phone",phone).maybeSingle();
+
+if(error)throw error;
+
+if(!data){
+box.innerHTML='<div class="result-box">No matching order found. Please check your details.</div>';
+return;
+}
+
+box.innerHTML=`<div class="result-box">
+<strong>Order:</strong> ${escapeHTML(data.order_id)}<br>
+<strong>Customer:</strong> ${escapeHTML(data.customer_name)}<br>
+<strong>Status:</strong> ${escapeHTML(data.status||"Pending")}<br>
+<strong>Total:</strong> ${money(data.total_price)}<br>
+<strong>Order Date:</strong> ${data.created_at?new Date(data.created_at).toLocaleString():"Not available"}
+</div>`;
+
+}catch(err){
+console.error(err);
+box.innerHTML='<div class="result-box">Order tracking is not available. Database permissions may need configuration.</div>';
+}
+}
+
 async function loadOrderHistory(){
 const phone=document.getElementById("historyPhone").value.trim();
 const box=document.getElementById("historyResult");
-if(!phone){box.innerHTML='<p class="notice">Please enter your phone number.</p>';return}
-box.innerHTML='<p class="notice">Loading your orders...</p>';
-try{
-const {data,error}=await supabaseClient.from("orders").select("order_id,status,total_price,created_at").eq("phone",phone).order("created_at",{ascending:false}).limit(20);
-if(error)throw error;
-if(!data?.length){box.innerHTML='<div class="result-box">No orders found for this phone number.</div>';return}
-box.innerHTML=data.map(o=>`<div class="result-box"><strong>${escapeHTML(o.order_id)}</strong><br>Status: ${escapeHTML(o.status||"Pending")}<br>Total: ${money(o.total_price)}<br><small>${o.created_at?new Date(o.created_at).toLocaleString():""}</small></div>`).join("");
-}catch(err){console.error(err);box.innerHTML='<div class="result-box">Order history is unavailable.</div>'}
+
+if(!phone){
+box.innerHTML='<p class="notice">Please enter your phone number.</p>';
+return;
 }
 
-/* INQUIRY */
+box.innerHTML='<p class="notice">Loading your orders...</p>';
+
+try{
+const {data,error}=await supabaseClient.from("orders")
+.select("order_id,status,total_price,created_at")
+.eq("phone",phone).order("created_at",{ascending:false}).limit(20);
+
+if(error)throw error;
+
+if(!data?.length){
+box.innerHTML='<div class="result-box">No orders found for this phone number.</div>';
+return;
+}
+
+box.innerHTML=data.map(o=>`<div class="result-box">
+<strong>${escapeHTML(o.order_id)}</strong><br>
+Status: ${escapeHTML(o.status||"Pending")}<br>
+Total: ${money(o.total_price)}<br>
+<small>${o.created_at?new Date(o.created_at).toLocaleString():""}</small>
+</div>`).join("");
+
+}catch(err){
+console.error(err);
+box.innerHTML='<div class="result-box">Order history is unavailable.</div>';
+}
+}
+
+/* PRODUCT INQUIRY */
 function openInquiry(id){
-inquiryProduct=products.find(p=>Number(p.id)===Number(id));if(!inquiryProduct)return;
+inquiryProduct=products.find(p=>Number(p.id)===Number(id));
+if(!inquiryProduct)return;
 document.getElementById("inquiryProduct").textContent="Product: "+inquiryProduct.name;
 openModal("inquiryModal");
 }
+
 document.getElementById("inquiryForm").addEventListener("submit",async e=>{
-e.preventDefault();if(!inquiryProduct)return;
-const inquiry={customer_name:document.getElementById("inquiryName").value.trim(),phone:document.getElementById("inquiryPhone").value.trim(),product_id:inquiryProduct.id,product_name:inquiryProduct.name,message:document.getElementById("inquiryMessage").value.trim()};
-const btn=document.getElementById("inquirySubmit");btn.disabled=true;btn.textContent="Sending...";
+e.preventDefault();
+if(!inquiryProduct)return;
+
+const inquiry={
+customer_name:document.getElementById("inquiryName").value.trim(),
+phone:document.getElementById("inquiryPhone").value.trim(),
+product_id:inquiryProduct.id,
+product_name:inquiryProduct.name,
+message:document.getElementById("inquiryMessage").value.trim()
+};
+
+const btn=document.getElementById("inquirySubmit");
+btn.disabled=true;
+btn.textContent="Sending...";
+
 try{
-const {error}=await supabaseClient.from("inquiries").insert([inquiry]);if(error)throw error;
-closeModal("inquiryModal");document.getElementById("inquiryForm").reset();showToast("Your inquiry has been sent!");
-}catch(err){console.error(err);showToast("Inquiry failed: "+err.message)}
-finally{btn.disabled=false;btn.textContent="Send Inquiry"}
+const {error}=await supabaseClient.from("inquiries").insert([inquiry]);
+if(error)throw error;
+
+closeModal("inquiryModal");
+document.getElementById("inquiryForm").reset();
+showToast("Your inquiry has been sent!");
+
+}catch(err){
+console.error(err);
+showToast("Inquiry failed: "+err.message);
+}finally{
+btn.disabled=false;
+btn.textContent="Send Inquiry";
+}
 });
 
 /* CLOSE MODALS */
-document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
+document.querySelectorAll(".modal").forEach(m=>{
+m.addEventListener("click",e=>{
+if(e.target===m)m.classList.remove("show");
+});
+});
 
 /* INITIALIZE */
 updateCartCount();
 loadProducts();
+showWelcome();
+
 </script>
 </body>
 </html>
