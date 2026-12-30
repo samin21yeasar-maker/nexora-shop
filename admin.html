@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#080e1c">
 <title>NEXORA | Admin Control Center</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--bg:#080e1c;--panel:#101a2c;--border:#263750;--cyan:#67e8f9;--violet:#a78bfa;--text:#f8fafc;--muted:#94a3b8;--green:#4ade80;--red:#fb7185}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -17,7 +18,7 @@ button:hover{filter:brightness(1.12);transform:translateY(-1px)}
 button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;background:#0c1729;border:1px solid var(--border);border-radius:9px;color:white;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
-input[type=checkbox]{width:auto;margin-right:7px}
+input[type=checkbox]{width:auto;margin-right:7px;accent-color:#67e8f9}
 textarea{min-height:100px;resize:vertical}
 label{font-size:13px;color:#cbd5e1}
 .container{max-width:1450px;margin:auto;padding:25px}
@@ -71,20 +72,30 @@ td select{min-width:125px;margin:0}
 .remove-image{background:#fb7185;color:#fff;padding:10px 13px;margin-bottom:2px;flex-shrink:0}
 .image-help{font-size:12px;color:var(--muted);margin-top:-5px;margin-bottom:12px}
 .image-count{color:var(--cyan);font-size:12px;margin-top:5px}
+.highlight-box{background:#0c1729;border:1px solid var(--border);border-radius:12px;padding:16px}
+.highlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.highlight-option{padding:13px;border:1px solid var(--border);border-radius:9px;background:#101a2c}
+.highlight-option label{display:flex;align-items:center;gap:7px;font-weight:bold}
+.highlight-option input{margin:0}
 @media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.overview-grid{grid-template-columns:1fr}}
 @media(max-width:600px){
 .container{padding:13px}header{align-items:flex-start}.logo{font-size:24px}
 .stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:15px}.stat h2{font-size:21px}
 .panel{padding:15px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}
 .nav{gap:5px;padding:7px}.nav button{padding:10px;font-size:12px}
-.chart{gap:5px}.image-url-row{gap:5px}
+.chart{gap:5px}.image-url-row{gap:5px}.highlight-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <header>
-  <div><div class="logo">NEXORA<span>.</span></div><p class="muted">PREMIUM ADMIN CONTROL CENTER</p></div>
+  <div>
+    <div class="logo">NEXORA<span>.</span></div>
+    <p class="muted">PREMIUM ADMIN CONTROL CENTER</p>
+  </div>
   <button id="logout" style="display:none">Logout</button>
 </header>
 
@@ -92,14 +103,17 @@ td select{min-width:125px;margin:0}
   <h2>Admin Login 🔐</h2>
   <p class="muted">Sign in to manage your NEXORA store.</p>
   <form id="loginForm">
-    <label>Email Address</label><input id="email" type="email" required placeholder="Admin email">
-    <label>Password</label><input id="password" type="password" required placeholder="Admin password">
+    <label>Email Address</label>
+    <input id="email" type="email" required placeholder="Admin email">
+    <label>Password</label>
+    <input id="password" type="password" required placeholder="Admin password">
     <button type="submit" id="loginButton" style="width:100%">Login to Dashboard</button>
   </form>
   <p id="message"></p>
 </section>
 
 <section id="dashboard">
+
 <h2>Welcome Back, Admin 👋</h2>
 <p class="muted">Manage your NEXORA online store from one place.</p>
 
@@ -128,7 +142,8 @@ td select{min-width:125px;margin:0}
 <section id="overview" class="tab active">
   <div class="overview-grid">
     <div class="panel">
-      <h2>Sales Analytics</h2><p class="muted">Monthly sales overview — last 6 months</p>
+      <h2>Sales Analytics</h2>
+      <p class="muted">Monthly sales overview — last 6 months</p>
       <div id="salesChart" class="chart"><p class="empty">Loading chart...</p></div>
     </div>
     <div class="panel">
@@ -139,39 +154,57 @@ td select{min-width:125px;margin:0}
         <div class="quick-item"><span>Total Reviews</span><span id="summaryReviews">0</span></div>
         <div class="quick-item"><span>Active Coupons</span><span id="summaryCoupons">0</span></div>
         <div class="quick-item"><span>Registered Visitors</span><span id="summaryIntroductions">0</span></div>
-      </div><br>
+      </div>
+      <br>
       <button id="refreshAll" style="width:100%">↻ Refresh Dashboard</button>
     </div>
   </div>
   <div class="panel">
-    <h2>Recent Orders</h2><p class="muted">Latest customer orders.</p>
+    <h2>Recent Orders</h2>
+    <p class="muted">Latest customer orders.</p>
     <div id="recentOrders" class="table-wrap"><p class="empty">Loading recent orders...</p></div>
   </div>
 </section>
 
 <section id="ordersTab" class="tab">
   <div class="panel">
-    <h2>Customer Orders</h2><p class="muted">View orders and update their delivery status.</p><br>
+    <h2>Customer Orders</h2>
+    <p class="muted">View orders and update their delivery status.</p><br>
     <button id="refreshOrders">↻ Refresh Orders</button>
     <div id="orders" class="table-wrap"><p class="empty">Loading orders...</p></div>
   </div>
 </section>
 
 <section id="productsTab" class="tab">
+
   <div class="panel">
     <h2 id="productFormTitle">Add New Product</h2>
+
     <form id="productForm">
       <input type="hidden" id="productId">
+
       <div class="form-grid">
-        <div><label>Product Name</label><input id="productName" required placeholder="Product name"></div>
-        <div><label>Price (BDT)</label><input id="productPrice" type="number" min="0" step="0.01" required placeholder="Example: 1500"></div>
+
+        <div>
+          <label>Product Name</label>
+          <input id="productName" required placeholder="Product name">
+        </div>
+
+        <div>
+          <label>Price (BDT)</label>
+          <input id="productPrice" type="number" min="0" step="0.01" required placeholder="Example: 1500">
+        </div>
+
         <div>
           <label>Category</label>
           <select id="productCategory">
-            <option>Electronics</option><option>Fashion</option>
-            <option>Accessories</option><option>Lifestyle</option>
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Accessories</option>
+            <option>Lifestyle</option>
           </select>
         </div>
+
         <div>
           <label>Main Image URL</label>
           <input id="productImage" type="url" placeholder="https://example.com/main-image.jpg">
@@ -182,28 +215,75 @@ td select{min-width:125px;margin:0}
           <label>Extra Product Images (Optional)</label>
           <div id="extraImageFields"></div>
           <button type="button" class="secondary" id="addImageButton">＋ Add Another Image</button>
-          <p class="image-count" id="imageCount">0 / 10 extra images added</p>
+          <p class="image-count" id="imageCount">0 / 9 extra images added</p>
           <p class="image-help">You can add up to 9 extra images. Use direct image URLs beginning with https://</p>
         </div>
 
-        <div class="full"><label>Description</label><textarea id="productDescription" placeholder="Write product details..."></textarea></div>
-        <div class="full"><label><input id="productActive" type="checkbox" checked> Show this product in the store</label></div>
+        <div class="full">
+          <label>Description</label>
+          <textarea id="productDescription" placeholder="Write product details..."></textarea>
+        </div>
+
+        <div class="full">
+          <label><input id="productActive" type="checkbox" checked> Show this product in the store</label>
+        </div>
+
+        <!-- NEW PRODUCT HIGHLIGHTS -->
+        <div class="full highlight-box">
+          <h3 style="color:var(--cyan)">Product Highlights ✨</h3>
+          <p class="image-help">Choose which labels should be associated with this product.</p>
+
+          <div class="highlight-grid">
+            <div class="highlight-option">
+              <label>
+                <input id="productBestPrice" type="checkbox">
+                💰 Best Price
+              </label>
+            </div>
+
+            <div class="highlight-option">
+              <label>
+                <input id="productTopSale" type="checkbox">
+                🔥 Top Sale
+              </label>
+            </div>
+
+            <div class="highlight-option">
+              <label>
+                <input id="productFreeDelivery" type="checkbox">
+                🚚 Free Delivery
+              </label>
+            </div>
+
+            <div class="highlight-option">
+              <label>
+                <input id="productSpecialOffer" type="checkbox">
+                🎁 Special Offer
+              </label>
+            </div>
+          </div>
+        </div>
+
       </div>
+
       <button type="submit" id="saveProduct">Add Product</button>
       <button type="button" class="secondary" id="cancelEdit" style="display:none">Cancel Edit</button>
       <p id="productMessage" class="muted"></p>
     </form>
   </div>
+
   <div class="panel">
     <h2>All Products</h2>
     <button id="refreshProducts">↻ Refresh Products</button>
     <div id="products" class="table-wrap"><p class="empty">Loading products...</p></div>
   </div>
+
 </section>
 
 <section id="inquiriesTab" class="tab">
   <div class="panel">
-    <h2>Customer Inquiries</h2><p class="muted">Messages customers send about their products.</p><br>
+    <h2>Customer Inquiries</h2>
+    <p class="muted">Messages customers send about their products.</p><br>
     <button id="refreshInquiries">↻ Refresh Inquiries</button>
     <div id="inquiries" class="table-wrap"><p class="empty">Loading inquiries...</p></div>
   </div>
@@ -211,7 +291,8 @@ td select{min-width:125px;margin:0}
 
 <section id="reviewsTab" class="tab">
   <div class="panel">
-    <h2>Customer Reviews ⭐</h2><p class="muted">Approve reviews before they appear publicly on your store.</p><br>
+    <h2>Customer Reviews ⭐</h2>
+    <p class="muted">Approve reviews before they appear publicly on your store.</p><br>
     <button id="refreshReviews">↻ Refresh Reviews</button>
     <div id="reviews" class="table-wrap"><p class="empty">Loading reviews...</p></div>
   </div>
@@ -231,120 +312,272 @@ td select{min-width:125px;margin:0}
     <h2 id="couponFormTitle">Create New Coupon 🎟️</h2>
     <form id="couponForm">
       <input type="hidden" id="couponId">
+
       <div class="form-grid">
         <div><label>Coupon Code</label><input id="couponCode" required placeholder="Example: NEXORA10"></div>
-        <div><label>Discount Type</label><select id="couponType"><option value="percentage">Percentage (%)</option><option value="fixed">Fixed Amount (৳)</option></select></div>
+        <div>
+          <label>Discount Type</label>
+          <select id="couponType">
+            <option value="percentage">Percentage (%)</option>
+            <option value="fixed">Fixed Amount (৳)</option>
+          </select>
+        </div>
         <div><label>Discount Value</label><input id="couponValue" type="number" min="0.01" step="0.01" required placeholder="Example: 10"></div>
         <div><label>Minimum Order Amount (৳)</label><input id="couponMinimum" type="number" min="0" step="0.01" value="0"></div>
         <div><label>Usage Limit (optional)</label><input id="couponLimit" type="number" min="1" step="1" placeholder="Unlimited if empty"></div>
         <div><label>Expiry Date (optional)</label><input id="couponExpiry" type="datetime-local"></div>
         <div class="full"><label><input id="couponActive" type="checkbox" checked> Activate this coupon</label></div>
       </div>
+
       <button type="submit" id="saveCoupon">Create Coupon</button>
       <button type="button" class="secondary" id="cancelCouponEdit" style="display:none">Cancel Edit</button>
       <p id="couponMessage" class="muted"></p>
     </form>
   </div>
+
   <div class="panel">
-    <h2>All Coupons</h2><button id="refreshCoupons">↻ Refresh Coupons</button>
+    <h2>All Coupons</h2>
+    <button id="refreshCoupons">↻ Refresh Coupons</button>
     <div id="coupons" class="table-wrap"><p class="empty">Loading coupons...</p></div>
   </div>
 </section>
+
 <p id="dashboardMessage" class="muted"></p>
 </section>
 </div>
 
 <script>
-/* SUPABASE CONFIGURATION - YOUR EXISTING KEY */
 const SUPABASE_URL = "https://fomjxyfyeybcmubbgwbr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Fvzv3Mc8wiS6R0v-0SGDJg_Z5mkDH-D";
 const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
 let currentOrders=[],currentProducts=[],currentInquiries=[],currentReviews=[],currentCoupons=[],currentIntroductions=[];
+
 const $ = id => document.getElementById(id);
 
-function formatMoney(v){return "৳"+Number(v||0).toLocaleString("en-BD",{maximumFractionDigits:2})}
-function formatDate(v){if(!v)return "—";const d=new Date(v);return Number.isNaN(d.getTime())?"—":d.toLocaleString("en-BD")}
-function showEmpty(box,text){box.replaceChildren();const p=document.createElement("p");p.className="empty";p.textContent=text;box.appendChild(p)}
-function addCell(row,value){const td=document.createElement("td");td.textContent=String(value??"");row.appendChild(td);return td}
-function makeTable(headers){
- const table=document.createElement("table"),thead=document.createElement("thead"),headRow=document.createElement("tr");
- headers.forEach(n=>{const th=document.createElement("th");th.textContent=n;headRow.appendChild(th)});
- thead.appendChild(headRow);table.appendChild(thead);const tbody=document.createElement("tbody");table.appendChild(tbody);return {table,tbody};
+function formatMoney(v){
+ return "৳"+Number(v||0).toLocaleString("en-BD",{maximumFractionDigits:2});
 }
-function showDashboardMessage(t){$("dashboardMessage").textContent=t}
+function formatDate(v){
+ if(!v)return "—";
+ const d=new Date(v);
+ return Number.isNaN(d.getTime())?"—":d.toLocaleString("en-BD");
+}
+function showEmpty(box,text){
+ box.replaceChildren();
+ const p=document.createElement("p");
+ p.className="empty";
+ p.textContent=text;
+ box.appendChild(p);
+}
+function addCell(row,value){
+ const td=document.createElement("td");
+ td.textContent=String(value??"");
+ row.appendChild(td);
+ return td;
+}
+function makeTable(headers){
+ const table=document.createElement("table");
+ const thead=document.createElement("thead");
+ const headRow=document.createElement("tr");
+ headers.forEach(n=>{
+  const th=document.createElement("th");
+  th.textContent=n;
+  headRow.appendChild(th);
+ });
+ thead.appendChild(headRow);
+ table.appendChild(thead);
+ const tbody=document.createElement("tbody");
+ table.appendChild(tbody);
+ return {table,tbody};
+}
+function showDashboardMessage(t){
+ $("dashboardMessage").textContent=t;
+}
 function makeStatusSelect(values,current,onChange){
  const s=document.createElement("select");
- values.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o)});
- s.value=current||values[0];s.addEventListener("change",()=>onChange(s.value,s));return s;
+ values.forEach(v=>{
+  const o=document.createElement("option");
+  o.value=v;
+  o.textContent=v;
+  s.appendChild(o);
+ });
+ s.value=current||values[0];
+ s.addEventListener("change",()=>onChange(s.value,s));
+ return s;
 }
-function makeButton(text,cls,fn){const b=document.createElement("button");b.textContent=text;b.className=cls;b.addEventListener("click",fn);return b}
+function makeButton(text,cls,fn){
+ const b=document.createElement("button");
+ b.textContent=text;
+ b.className=cls;
+ b.addEventListener("click",fn);
+ return b;
+}
 
 /* LOGIN */
 function showLogin(text=""){
- $("login").style.display="block";$("dashboard").style.display="none";$("logout").style.display="none";$("message").textContent=text;
+ $("login").style.display="block";
+ $("dashboard").style.display="none";
+ $("logout").style.display="none";
+ $("message").textContent=text;
 }
 async function checkAdmin(){
  const {data:{user},error}=await client.auth.getUser();
- if(error||!user){showLogin();return}
- const {data,error:adminError}=await client.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
- if(adminError||!data){await client.auth.signOut();showLogin("You are not authorized as an admin.");return}
- $("login").style.display="none";$("dashboard").style.display="block";$("logout").style.display="block";
+ if(error||!user){
+  showLogin();
+  return;
+ }
+
+ const {data,error:adminError}=await client.from("admin_users")
+  .select("user_id").eq("user_id",user.id).maybeSingle();
+
+ if(adminError||!data){
+  await client.auth.signOut();
+  showLogin("You are not authorized as an admin.");
+  return;
+ }
+
+ $("login").style.display="none";
+ $("dashboard").style.display="block";
+ $("logout").style.display="block";
  await refreshDashboard();
 }
+
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();const b=$("loginButton");b.disabled=true;b.textContent="Checking...";$("message").textContent="";
- const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
- b.disabled=false;b.textContent="Login to Dashboard";
- if(error){showLogin(error.message);return}await checkAdmin();
+ e.preventDefault();
+ const b=$("loginButton");
+ b.disabled=true;
+ b.textContent="Checking...";
+ $("message").textContent="";
+
+ const {error}=await client.auth.signInWithPassword({
+  email:$("email").value.trim(),
+  password:$("password").value
+ });
+
+ b.disabled=false;
+ b.textContent="Login to Dashboard";
+
+ if(error){
+  showLogin(error.message);
+  return;
+ }
+ await checkAdmin();
 });
-$("logout").addEventListener("click",async()=>{await client.auth.signOut();showLogin("You have logged out.")});
-client.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")showLogin()});
+
+$("logout").addEventListener("click",async()=>{
+ await client.auth.signOut();
+ showLogin("You have logged out.");
+});
+
+client.auth.onAuthStateChange(event=>{
+ if(event==="SIGNED_OUT")showLogin();
+});
 
 /* NAVIGATION */
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
- document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");$(b.dataset.tab).classList.add("active");
-}));
+document.querySelectorAll(".nav button").forEach(b=>{
+ b.addEventListener("click",()=>{
+  document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  $(b.dataset.tab).classList.add("active");
+ });
+});
 
 /* DASHBOARD */
 async function refreshDashboard(){
  showDashboardMessage("Refreshing dashboard...");
- await Promise.all([loadOrders(),loadProducts(),loadInquiries(),loadReviews(),loadCoupons(),loadCustomers()]);
- renderSalesChart();renderRecentOrders();updateSummary();showDashboardMessage("Dashboard updated.");
+ await Promise.all([
+  loadOrders(),loadProducts(),loadInquiries(),
+  loadReviews(),loadCoupons(),loadCustomers()
+ ]);
+ renderSalesChart();
+ renderRecentOrders();
+ updateSummary();
+ showDashboardMessage("Dashboard updated.");
 }
 $("refreshAll").addEventListener("click",refreshDashboard);
 
 /* ORDERS */
 async function loadOrders(){
- const box=$("orders");box.textContent="Loading orders...";
- const {data,error}=await client.from("orders").select("*").order("created_at",{ascending:false});
- if(error){box.textContent="Could not load orders: "+error.message;return}
+ const box=$("orders");
+ box.textContent="Loading orders...";
+
+ const {data,error}=await client.from("orders")
+  .select("*").order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent="Could not load orders: "+error.message;
+  return;
+ }
+
  currentOrders=data||[];
  $("totalOrders").textContent=currentOrders.length;
  $("pendingOrders").textContent=currentOrders.filter(o=>o.status==="Pending").length;
  $("deliveredOrders").textContent=currentOrders.filter(o=>o.status==="Delivered").length;
- $("totalSales").textContent=formatMoney(currentOrders.filter(o=>o.status!=="Cancelled").reduce((s,o)=>s+Number(o.total_price||0),0));
+ $("totalSales").textContent=formatMoney(
+  currentOrders.filter(o=>o.status!=="Cancelled")
+  .reduce((s,o)=>s+Number(o.total_price||0),0)
+ );
  $("totalCustomers").textContent=new Set(currentOrders.map(o=>o.phone).filter(Boolean)).size;
- box.replaceChildren();if(!currentOrders.length){showEmpty(box,"No orders yet.");return}
- const {table,tbody}=makeTable(["Order ID","Customer","Phone","Address","Items","Total","Payment","Date","Status"]);
+
+ box.replaceChildren();
+ if(!currentOrders.length){
+  showEmpty(box,"No orders yet.");
+  return;
+ }
+
+ const {table,tbody}=makeTable([
+  "Order ID","Customer","Phone","Address","Items","Total","Payment","Date","Status"
+ ]);
+
  currentOrders.forEach(o=>{
-  const r=document.createElement("tr");addCell(r,o.order_id);addCell(r,o.customer_name);addCell(r,o.phone);addCell(r,o.address);
-  const c=addCell(r,"");c.textContent=Array.isArray(o.items)?o.items.map(i=>`${i.name||i.title||"Product"} x${i.quantity||1}`).join(", "):JSON.stringify(o.items||"");
-  addCell(r,formatMoney(o.total_price));addCell(r,o.payment_method||"Cash on Delivery");addCell(r,formatDate(o.created_at));
-  const sc=document.createElement("td");sc.appendChild(makeStatusSelect(["Pending","Confirmed","Shipped","Delivered","Cancelled"],o.status,(v,s)=>updateOrderStatus(o.id,v,s)));r.appendChild(sc);tbody.appendChild(r);
- });box.appendChild(table);
+  const r=document.createElement("tr");
+  addCell(r,o.order_id);
+  addCell(r,o.customer_name);
+  addCell(r,o.phone);
+  addCell(r,o.address);
+
+  const c=addCell(r,"");
+  c.textContent=Array.isArray(o.items)
+   ?o.items.map(i=>`${i.name||i.title||"Product"} x${i.quantity||1}`).join(", ")
+   :JSON.stringify(o.items||"");
+
+  addCell(r,formatMoney(o.total_price));
+  addCell(r,o.payment_method||"Cash on Delivery");
+  addCell(r,formatDate(o.created_at));
+
+  const sc=document.createElement("td");
+  sc.appendChild(makeStatusSelect(
+   ["Pending","Confirmed","Shipped","Delivered","Cancelled"],
+   o.status,
+   (v,s)=>updateOrderStatus(o.id,v,s)
+  ));
+  r.appendChild(sc);
+  tbody.appendChild(r);
+ });
+
+ box.appendChild(table);
 }
+
 async function updateOrderStatus(id,status,select){
- select.disabled=true;const {error}=await client.from("orders").update({status}).eq("id",id);
- if(error)showDashboardMessage("Order update failed: "+error.message);else showDashboardMessage("Order status updated successfully.");
- await loadOrders();renderRecentOrders();renderSalesChart();updateSummary();
+ select.disabled=true;
+ const {error}=await client.from("orders").update({status}).eq("id",id);
+
+ if(error)showDashboardMessage("Order update failed: "+error.message);
+ else showDashboardMessage("Order status updated successfully.");
+
+ await loadOrders();
+ renderRecentOrders();
+ renderSalesChart();
+ updateSummary();
 }
 $("refreshOrders").addEventListener("click",loadOrders);
 
 /* PRODUCT IMAGE URL FIELDS */
-function getExtraImageInputs(){return [...$("extraImageFields").querySelectorAll("input")]}
+function getExtraImageInputs(){
+ return [...$("extraImageFields").querySelectorAll("input")];
+}
 function updateImageCount(){
  const count=getExtraImageInputs().length;
  $("imageCount").textContent=count+" / 9 extra images added";
@@ -353,42 +586,121 @@ function updateImageCount(){
 function addExtraImageField(value=""){
  const container=$("extraImageFields");
  if(getExtraImageInputs().length>=9)return;
- const row=document.createElement("div");row.className="image-url-row";
- const input=document.createElement("input");input.type="url";input.placeholder="https://example.com/extra-image.jpg";input.value=value;input.className="extra-image-input";
+
+ const row=document.createElement("div");
+ row.className="image-url-row";
+
+ const input=document.createElement("input");
+ input.type="url";
+ input.placeholder="https://example.com/extra-image.jpg";
+ input.value=value;
+ input.className="extra-image-input";
  input.setAttribute("aria-label","Extra product image URL");
- const remove=makeButton("Remove","remove-image",()=>{row.remove();updateImageCount()});
- row.append(input,remove);container.appendChild(row);updateImageCount();
+
+ const remove=makeButton("Remove","remove-image",()=>{
+  row.remove();
+  updateImageCount();
+ });
+
+ row.append(input,remove);
+ container.appendChild(row);
+ updateImageCount();
 }
 $("addImageButton").addEventListener("click",()=>addExtraImageField());
 
 /* PRODUCTS */
 async function loadProducts(){
- const box=$("products");box.textContent="Loading products...";
- const {data,error}=await client.from("products").select("*").order("created_at",{ascending:false});
- if(error){box.textContent="Could not load products: "+error.message;return}
- currentProducts=data||[];$("totalProducts").textContent=currentProducts.length;$("activeProducts").textContent=currentProducts.filter(p=>p.active).length;
- box.replaceChildren();if(!currentProducts.length){showEmpty(box,"No products yet. Add your first product above.");return}
- const {table,tbody}=makeTable(["Image","Name","Category","Price","Images","Visibility","Actions"]);
+ const box=$("products");
+ box.textContent="Loading products...";
+
+ const {data,error}=await client.from("products")
+  .select("*").order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent="Could not load products: "+error.message;
+  return;
+ }
+
+ currentProducts=data||[];
+ $("totalProducts").textContent=currentProducts.length;
+ $("activeProducts").textContent=currentProducts.filter(p=>p.active).length;
+
+ box.replaceChildren();
+ if(!currentProducts.length){
+  showEmpty(box,"No products yet. Add your first product above.");
+  return;
+ }
+
+ const {table,tbody}=makeTable([
+  "Image","Name","Category","Price","Images","Visibility","Highlights","Actions"
+ ]);
+
  currentProducts.forEach(p=>{
-  const r=document.createElement("tr"),ic=document.createElement("td");
-  if(p.image_url){const img=document.createElement("img");img.src=p.image_url;img.alt=p.name||"Product";img.className="product-img";img.onerror=()=>img.style.display="none";ic.appendChild(img)}else ic.textContent="No image";
-  r.appendChild(ic);addCell(r,p.name);addCell(r,p.category);addCell(r,formatMoney(p.price));
+  const r=document.createElement("tr");
+  const ic=document.createElement("td");
+
+  if(p.image_url){
+   const img=document.createElement("img");
+   img.src=p.image_url;
+   img.alt=p.name||"Product";
+   img.className="product-img";
+   img.onerror=()=>img.style.display="none";
+   ic.appendChild(img);
+  }else{
+   ic.textContent="No image";
+  }
+
+  r.appendChild(ic);
+  addCell(r,p.name);
+  addCell(r,p.category);
+  addCell(r,formatMoney(p.price));
   addCell(r,1+(Array.isArray(p.image_urls)?p.image_urls.length:0));
   addCell(r,p.active?"Active":"Hidden");
-  const ac=document.createElement("td"),actions=document.createElement("div");actions.className="action";
-  actions.append(makeButton("Edit","edit",()=>editProduct(p)),makeButton("Delete","delete",()=>deleteProduct(p.id)));
-  ac.appendChild(actions);r.appendChild(ac);tbody.appendChild(r);
- });box.appendChild(table);
+
+  const highlights=[];
+  if(p.best_price)highlights.push("Best Price");
+  if(p.top_sale)highlights.push("Top Sale");
+  if(p.free_delivery)highlights.push("Free Delivery");
+  if(p.special_offer)highlights.push("Special Offer");
+  addCell(r,highlights.length?highlights.join(", "):"None");
+
+  const ac=document.createElement("td");
+  const actions=document.createElement("div");
+  actions.className="action";
+  actions.append(
+   makeButton("Edit","edit",()=>editProduct(p)),
+   makeButton("Delete","delete",()=>deleteProduct(p.id))
+  );
+  ac.appendChild(actions);
+  r.appendChild(ac);
+  tbody.appendChild(r);
+ });
+
+ box.appendChild(table);
 }
 
+/* SAVE PRODUCT */
 $("productForm").addEventListener("submit",async e=>{
- e.preventDefault();const id=$("productId").value;
+ e.preventDefault();
+
+ const id=$("productId").value;
  const mainImage=$("productImage").value.trim();
  const extraImages=getExtraImageInputs().map(i=>i.value.trim()).filter(Boolean);
+
  const allUrls=[mainImage,...extraImages].filter(Boolean);
- if(allUrls.some(url=>{try{const u=new URL(url);return !["http:","https:"].includes(u.protocol)}catch{return true}})){
-  $("productMessage").textContent="Please enter valid image URLs beginning with http:// or https://.";return;
+
+ if(allUrls.some(url=>{
+  try{
+   const u=new URL(url);
+   return !["http:","https:"].includes(u.protocol);
+  }catch{
+   return true;
+  }
+ })){
+  $("productMessage").textContent="Please enter valid image URLs beginning with http:// or https://.";
+  return;
  }
+
  const product={
   name:$("productName").value.trim(),
   price:Number($("productPrice").value),
@@ -396,195 +708,544 @@ $("productForm").addEventListener("submit",async e=>{
   image_url:mainImage,
   image_urls:extraImages,
   description:$("productDescription").value.trim(),
-  active:$("productActive").checked
+  active:$("productActive").checked,
+
+  /* NEW FOUR PRODUCT OPTIONS */
+  best_price:$("productBestPrice").checked,
+  top_sale:$("productTopSale").checked,
+  free_delivery:$("productFreeDelivery").checked,
+  special_offer:$("productSpecialOffer").checked
  };
+
  if(!product.name||!Number.isFinite(product.price)||product.price<0){
-  $("productMessage").textContent="Enter a valid product name and price.";return;
+  $("productMessage").textContent="Enter a valid product name and price.";
+  return;
  }
- const button=$("saveProduct");button.disabled=true;button.textContent="Saving...";
- const result=id?await client.from("products").update(product).eq("id",id):await client.from("products").insert([product]);
- button.disabled=false;button.textContent=id?"Update Product":"Add Product";
- if(result.error){$("productMessage").textContent="Error: "+result.error.message;return}
- $("productMessage").textContent=id?"Product updated successfully!":"Product added successfully!";
- resetProductForm();await loadProducts();
+
+ const button=$("saveProduct");
+ button.disabled=true;
+ button.textContent="Saving...";
+
+ const result=id
+  ?await client.from("products").update(product).eq("id",id)
+  :await client.from("products").insert([product]);
+
+ button.disabled=false;
+ button.textContent=id?"Update Product":"Add Product";
+
+ if(result.error){
+  $("productMessage").textContent="Error: "+result.error.message;
+  return;
+ }
+
+ $("productMessage").textContent=id
+  ?"Product updated successfully!"
+  :"Product added successfully!";
+
+ resetProductForm();
+ await loadProducts();
 });
 
+/* EDIT PRODUCT */
 function editProduct(p){
- $("productId").value=p.id;$("productName").value=p.name||"";$("productPrice").value=p.price??"";
- $("productCategory").value=p.category||"Electronics";$("productImage").value=p.image_url||"";
- $("productDescription").value=p.description||"";$("productActive").checked=!!p.active;
+ $("productId").value=p.id;
+ $("productName").value=p.name||"";
+ $("productPrice").value=p.price??"";
+ $("productCategory").value=p.category||"Electronics";
+ $("productImage").value=p.image_url||"";
+ $("productDescription").value=p.description||"";
+ $("productActive").checked=!!p.active;
+
+ /* LOAD FOUR SAVED OPTIONS */
+ $("productBestPrice").checked=!!p.best_price;
+ $("productTopSale").checked=!!p.top_sale;
+ $("productFreeDelivery").checked=!!p.free_delivery;
+ $("productSpecialOffer").checked=!!p.special_offer;
+
  $("extraImageFields").replaceChildren();
- (Array.isArray(p.image_urls)?p.image_urls:[]).slice(0,9).forEach(url=>addExtraImageField(url));
- $("productFormTitle").textContent="Edit Product";$("saveProduct").textContent="Update Product";
- $("cancelEdit").style.display="inline-block";$("productFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
+
+ (Array.isArray(p.image_urls)?p.image_urls:[])
+  .slice(0,9).forEach(url=>addExtraImageField(url));
+
+ $("productFormTitle").textContent="Edit Product";
+ $("saveProduct").textContent="Update Product";
+ $("cancelEdit").style.display="inline-block";
+ $("productFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
 }
+
+/* RESET PRODUCT FORM */
 function resetProductForm(){
- $("productForm").reset();$("productId").value="";$("productActive").checked=true;
- $("extraImageFields").replaceChildren();updateImageCount();
- $("productFormTitle").textContent="Add New Product";$("saveProduct").textContent="Add Product";
+ $("productForm").reset();
+ $("productId").value="";
+ $("productActive").checked=true;
+
+ $("productBestPrice").checked=false;
+ $("productTopSale").checked=false;
+ $("productFreeDelivery").checked=false;
+ $("productSpecialOffer").checked=false;
+
+ $("extraImageFields").replaceChildren();
+ updateImageCount();
+
+ $("productFormTitle").textContent="Add New Product";
+ $("saveProduct").textContent="Add Product";
  $("cancelEdit").style.display="none";
 }
+
 $("cancelEdit").addEventListener("click",resetProductForm);
+
 async function deleteProduct(id){
  if(!confirm("Are you sure you want to delete this product?"))return;
+
  const {error}=await client.from("products").delete().eq("id",id);
- if(error){showDashboardMessage("Product delete failed: "+error.message);return}
- showDashboardMessage("Product deleted successfully.");await loadProducts();
+
+ if(error){
+  showDashboardMessage("Product delete failed: "+error.message);
+  return;
+ }
+
+ showDashboardMessage("Product deleted successfully.");
+ await loadProducts();
 }
 $("refreshProducts").addEventListener("click",loadProducts);
 
 /* INQUIRIES */
 async function loadInquiries(){
- const box=$("inquiries");box.textContent="Loading inquiries...";
- const {data,error}=await client.from("inquiries").select("*").order("created_at",{ascending:false});
- if(error){box.textContent="Could not load inquiries: "+error.message;return}
- currentInquiries=data||[];$("totalInquiries").textContent=currentInquiries.filter(i=>i.status==="New").length;
- box.replaceChildren();if(!currentInquiries.length){showEmpty(box,"No customer inquiries yet.");return}
- const {table,tbody}=makeTable(["Customer","Phone","Product","Message","Date","Status"]);
+ const box=$("inquiries");
+ box.textContent="Loading inquiries...";
+
+ const {data,error}=await client.from("inquiries")
+  .select("*").order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent="Could not load inquiries: "+error.message;
+  return;
+ }
+
+ currentInquiries=data||[];
+ $("totalInquiries").textContent=currentInquiries.filter(i=>i.status==="New").length;
+
+ box.replaceChildren();
+ if(!currentInquiries.length){
+  showEmpty(box,"No customer inquiries yet.");
+  return;
+ }
+
+ const {table,tbody}=makeTable([
+  "Customer","Phone","Product","Message","Date","Status"
+ ]);
+
  currentInquiries.forEach(i=>{
-  const r=document.createElement("tr");addCell(r,i.customer_name);addCell(r,i.phone);addCell(r,i.product_name);addCell(r,i.message);addCell(r,formatDate(i.created_at));
-  const c=document.createElement("td");c.appendChild(makeStatusSelect(["New","Replied","Completed"],i.status,(v,s)=>updateInquiryStatus(i.id,v,s)));r.appendChild(c);tbody.appendChild(r);
- });box.appendChild(table);
+  const r=document.createElement("tr");
+  addCell(r,i.customer_name);
+  addCell(r,i.phone);
+  addCell(r,i.product_name);
+  addCell(r,i.message);
+  addCell(r,formatDate(i.created_at));
+
+  const c=document.createElement("td");
+  c.appendChild(makeStatusSelect(
+   ["New","Replied","Completed"],
+   i.status,
+   (v,s)=>updateInquiryStatus(i.id,v,s)
+  ));
+  r.appendChild(c);
+  tbody.appendChild(r);
+ });
+
+ box.appendChild(table);
 }
+
 async function updateInquiryStatus(id,status,select){
- select.disabled=true;const {error}=await client.from("inquiries").update({status}).eq("id",id);
- if(error)showDashboardMessage("Inquiry update failed: "+error.message);else showDashboardMessage("Inquiry status updated successfully.");
+ select.disabled=true;
+ const {error}=await client.from("inquiries").update({status}).eq("id",id);
+
+ if(error)showDashboardMessage("Inquiry update failed: "+error.message);
+ else showDashboardMessage("Inquiry status updated successfully.");
+
  await loadInquiries();
 }
 $("refreshInquiries").addEventListener("click",loadInquiries);
 
 /* REVIEWS */
 async function loadReviews(){
- const box=$("reviews");box.textContent="Loading reviews...";
- const {data,error}=await client.from("reviews").select("*").order("created_at",{ascending:false});
- if(error){box.textContent="Could not load reviews: "+error.message;return}
- currentReviews=data||[];$("summaryReviews").textContent=currentReviews.length;
- box.replaceChildren();if(!currentReviews.length){showEmpty(box,"No customer reviews yet.");return}
+ const box=$("reviews");
+ box.textContent="Loading reviews...";
+
+ const {data,error}=await client.from("reviews")
+  .select("*").order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent="Could not load reviews: "+error.message;
+  return;
+ }
+
+ currentReviews=data||[];
+ $("summaryReviews").textContent=currentReviews.length;
+
+ box.replaceChildren();
+ if(!currentReviews.length){
+  showEmpty(box,"No customer reviews yet.");
+  return;
+ }
+
  const productMap=new Map(currentProducts.map(p=>[String(p.id),p.name]));
- const {table,tbody}=makeTable(["Customer","Product","Rating","Review","Date","Approval","Actions"]);
+
+ const {table,tbody}=makeTable([
+  "Customer","Product","Rating","Review","Date","Approval","Actions"
+ ]);
+
  currentReviews.forEach(v=>{
-  const r=document.createElement("tr");addCell(r,v.customer_name);addCell(r,productMap.get(String(v.product_id))||("Product #"+(v.product_id??"Unknown")));
-  const rating=addCell(r,"");rating.className="review-stars";rating.textContent="★".repeat(Number(v.rating)||0)+"☆".repeat(5-(Number(v.rating)||0));
-  addCell(r,v.review_text);addCell(r,formatDate(v.created_at));addCell(r,v.approved?"Approved":"Pending");
-  const c=document.createElement("td"),a=document.createElement("div");a.className="action";
-  if(!v.approved)a.appendChild(makeButton("Approve","green",()=>approveReview(v.id)));
-  a.appendChild(makeButton("Delete","delete",()=>deleteReview(v.id)));c.appendChild(a);r.appendChild(c);tbody.appendChild(r);
- });box.appendChild(table);
+  const r=document.createElement("tr");
+  addCell(r,v.customer_name);
+  addCell(r,productMap.get(String(v.product_id))||("Product #"+(v.product_id??"Unknown")));
+
+  const rating=addCell(r,"");
+  rating.className="review-stars";
+  rating.textContent="★".repeat(Number(v.rating)||0)+"☆".repeat(5-(Number(v.rating)||0));
+
+  addCell(r,v.review_text);
+  addCell(r,formatDate(v.created_at));
+  addCell(r,v.approved?"Approved":"Pending");
+
+  const c=document.createElement("td");
+  const a=document.createElement("div");
+  a.className="action";
+
+  if(!v.approved){
+   a.appendChild(makeButton("Approve","green",()=>approveReview(v.id)));
+  }
+
+  a.appendChild(makeButton("Delete","delete",()=>deleteReview(v.id)));
+  c.appendChild(a);
+  r.appendChild(c);
+  tbody.appendChild(r);
+ });
+
+ box.appendChild(table);
 }
+
 async function approveReview(id){
  const {error}=await client.from("reviews").update({approved:true}).eq("id",id);
- if(error){showDashboardMessage("Review approval failed: "+error.message);return}
- showDashboardMessage("Review approved successfully.");await loadReviews();
+
+ if(error){
+  showDashboardMessage("Review approval failed: "+error.message);
+  return;
+ }
+
+ showDashboardMessage("Review approved successfully.");
+ await loadReviews();
 }
+
 async function deleteReview(id){
  if(!confirm("Delete this customer review?"))return;
+
  const {error}=await client.from("reviews").delete().eq("id",id);
- if(error){showDashboardMessage("Review delete failed: "+error.message);return}
- showDashboardMessage("Review deleted successfully.");await loadReviews();
+
+ if(error){
+  showDashboardMessage("Review delete failed: "+error.message);
+  return;
+ }
+
+ showDashboardMessage("Review deleted successfully.");
+ await loadReviews();
 }
 $("refreshReviews").addEventListener("click",loadReviews);
 
 /* CUSTOMERS */
 async function loadCustomers(){
- const box=$("customers");box.textContent="Loading customers...";
- const {data,error}=await client.from("customer_introductions").select("id,full_name,email,phone,created_at").order("created_at",{ascending:false});
- if(error){box.textContent="Could not load customers: "+error.message;$("totalIntroductions").textContent="—";$("summaryIntroductions").textContent="—";return}
- currentIntroductions=data||[];$("totalIntroductions").textContent=currentIntroductions.length;$("summaryIntroductions").textContent=currentIntroductions.length;
- box.replaceChildren();if(!currentIntroductions.length){showEmpty(box,"No customers have submitted the introduction form yet.");return}
- const {table,tbody}=makeTable(["Customer Name","Email Address","Phone Number","Join Date"]);
- currentIntroductions.forEach(c=>{const r=document.createElement("tr");addCell(r,c.full_name);addCell(r,c.email);addCell(r,c.phone);addCell(r,formatDate(c.created_at));tbody.appendChild(r)});
+ const box=$("customers");
+ box.textContent="Loading customers...";
+
+ const {data,error}=await client.from("customer_introductions")
+  .select("id,full_name,email,phone,created_at")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent="Could not load customers: "+error.message;
+  $("totalIntroductions").textContent="—";
+  $("summaryIntroductions").textContent="—";
+  return;
+ }
+
+ currentIntroductions=data||[];
+ $("totalIntroductions").textContent=currentIntroductions.length;
+ $("summaryIntroductions").textContent=currentIntroductions.length;
+
+ box.replaceChildren();
+ if(!currentIntroductions.length){
+  showEmpty(box,"No customers have submitted the introduction form yet.");
+  return;
+ }
+
+ const {table,tbody}=makeTable([
+  "Customer Name","Email Address","Phone Number","Join Date"
+ ]);
+
+ currentIntroductions.forEach(c=>{
+  const r=document.createElement("tr");
+  addCell(r,c.full_name);
+  addCell(r,c.email);
+  addCell(r,c.phone);
+  addCell(r,formatDate(c.created_at));
+  tbody.appendChild(r);
+ });
+
  box.appendChild(table);
 }
 $("refreshCustomers").addEventListener("click",loadCustomers);
 
 /* COUPONS */
 async function loadCoupons(){
- const box=$("coupons");box.textContent="Loading coupons...";
- const {data,error}=await client.from("coupons").select("*").order("created_at",{ascending:false});
- if(error){box.textContent="Could not load coupons: "+error.message;return}
+ const box=$("coupons");
+ box.textContent="Loading coupons...";
+
+ const {data,error}=await client.from("coupons")
+  .select("*").order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent="Could not load coupons: "+error.message;
+  return;
+ }
+
  currentCoupons=data||[];
- const active=currentCoupons.filter(c=>(!c.expires_at||new Date(c.expires_at)>new Date())&&(c.usage_limit==null||Number(c.used_count)<Number(c.usage_limit))&&c.active);
+
+ const active=currentCoupons.filter(c=>
+  (!c.expires_at||new Date(c.expires_at)>new Date())&&
+  (c.usage_limit==null||Number(c.used_count)<Number(c.usage_limit))&&
+  c.active
+ );
+
  $("summaryCoupons").textContent=active.length;
- box.replaceChildren();if(!currentCoupons.length){showEmpty(box,"No coupons created yet.");return}
- const {table,tbody}=makeTable(["Code","Discount","Minimum Order","Used","Usage Limit","Expiry","Status","Actions"]);
+
+ box.replaceChildren();
+ if(!currentCoupons.length){
+  showEmpty(box,"No coupons created yet.");
+  return;
+ }
+
+ const {table,tbody}=makeTable([
+  "Code","Discount","Minimum Order","Used","Usage Limit","Expiry","Status","Actions"
+ ]);
+
  currentCoupons.forEach(c=>{
-  const r=document.createElement("tr");addCell(r,c.code);addCell(r,c.discount_type==="percentage"?Number(c.discount_value)+"%":formatMoney(c.discount_value));
-  addCell(r,formatMoney(c.min_order));addCell(r,c.used_count??0);addCell(r,c.usage_limit==null?"Unlimited":c.usage_limit);
-  addCell(r,c.expires_at?formatDate(c.expires_at):"No expiry");addCell(r,c.active?"Active":"Inactive");
-  const cell=document.createElement("td"),actions=document.createElement("div");actions.className="action";
-  actions.append(makeButton("Edit","edit",()=>editCoupon(c)),makeButton("Delete","delete",()=>deleteCoupon(c.id)));
-  cell.appendChild(actions);r.appendChild(cell);tbody.appendChild(r);
- });box.appendChild(table);
+  const r=document.createElement("tr");
+  addCell(r,c.code);
+  addCell(r,c.discount_type==="percentage"?Number(c.discount_value)+"%":formatMoney(c.discount_value));
+  addCell(r,formatMoney(c.min_order));
+  addCell(r,c.used_count??0);
+  addCell(r,c.usage_limit==null?"Unlimited":c.usage_limit);
+  addCell(r,c.expires_at?formatDate(c.expires_at):"No expiry");
+  addCell(r,c.active?"Active":"Inactive");
+
+  const cell=document.createElement("td");
+  const actions=document.createElement("div");
+  actions.className="action";
+
+  actions.append(
+   makeButton("Edit","edit",()=>editCoupon(c)),
+   makeButton("Delete","delete",()=>deleteCoupon(c.id))
+  );
+
+  cell.appendChild(actions);
+  r.appendChild(cell);
+  tbody.appendChild(r);
+ });
+
+ box.appendChild(table);
 }
+
 $("couponForm").addEventListener("submit",async e=>{
- e.preventDefault();const id=$("couponId").value,code=$("couponCode").value.trim().toUpperCase();
- const value=Number($("couponValue").value),minimum=Number($("couponMinimum").value||0),limitText=$("couponLimit").value.trim();
- if(!code||!Number.isFinite(value)||value<=0||!Number.isFinite(minimum)||minimum<0){$("couponMessage").textContent="Please enter valid coupon information.";return}
- const coupon={code,discount_type:$("couponType").value,discount_value:value,min_order:minimum,
+ e.preventDefault();
+
+ const id=$("couponId").value;
+ const code=$("couponCode").value.trim().toUpperCase();
+ const value=Number($("couponValue").value);
+ const minimum=Number($("couponMinimum").value||0);
+ const limitText=$("couponLimit").value.trim();
+
+ if(!code||!Number.isFinite(value)||value<=0||!Number.isFinite(minimum)||minimum<0){
+  $("couponMessage").textContent="Please enter valid coupon information.";
+  return;
+ }
+
+ const coupon={
+  code,
+  discount_type:$("couponType").value,
+  discount_value:value,
+  min_order:minimum,
   usage_limit:limitText?Number(limitText):null,
   expires_at:$("couponExpiry").value?new Date($("couponExpiry").value).toISOString():null,
-  active:$("couponActive").checked};
- if(coupon.usage_limit!==null&&(!Number.isInteger(coupon.usage_limit)||coupon.usage_limit<1)){$("couponMessage").textContent="Usage limit must be a positive whole number.";return}
- const b=$("saveCoupon");b.disabled=true;b.textContent="Saving...";
- const result=id?await client.from("coupons").update(coupon).eq("id",id):await client.from("coupons").insert([coupon]);
- b.disabled=false;b.textContent=id?"Update Coupon":"Create Coupon";
- if(result.error){$("couponMessage").textContent="Error: "+result.error.message;return}
+  active:$("couponActive").checked
+ };
+
+ if(coupon.usage_limit!==null&&(!Number.isInteger(coupon.usage_limit)||coupon.usage_limit<1)){
+  $("couponMessage").textContent="Usage limit must be a positive whole number.";
+  return;
+ }
+
+ const b=$("saveCoupon");
+ b.disabled=true;
+ b.textContent="Saving...";
+
+ const result=id
+  ?await client.from("coupons").update(coupon).eq("id",id)
+  :await client.from("coupons").insert([coupon]);
+
+ b.disabled=false;
+ b.textContent=id?"Update Coupon":"Create Coupon";
+
+ if(result.error){
+  $("couponMessage").textContent="Error: "+result.error.message;
+  return;
+ }
+
  $("couponMessage").textContent=id?"Coupon updated successfully!":"Coupon created successfully!";
- resetCouponForm();await loadCoupons();
+ resetCouponForm();
+ await loadCoupons();
 });
+
 function editCoupon(c){
- $("couponId").value=c.id;$("couponCode").value=c.code||"";$("couponType").value=c.discount_type||"percentage";
- $("couponValue").value=c.discount_value??"";$("couponMinimum").value=c.min_order??0;$("couponLimit").value=c.usage_limit??"";
+ $("couponId").value=c.id;
+ $("couponCode").value=c.code||"";
+ $("couponType").value=c.discount_type||"percentage";
+ $("couponValue").value=c.discount_value??"";
+ $("couponMinimum").value=c.min_order??0;
+ $("couponLimit").value=c.usage_limit??"";
  $("couponActive").checked=!!c.active;
- if(c.expires_at){const d=new Date(c.expires_at),local=new Date(d.getTime()-d.getTimezoneOffset()*60000);$("couponExpiry").value=local.toISOString().slice(0,16)}
- else $("couponExpiry").value="";
- $("couponFormTitle").textContent="Edit Coupon";$("saveCoupon").textContent="Update Coupon";
- $("cancelCouponEdit").style.display="inline-block";$("couponFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
+
+ if(c.expires_at){
+  const d=new Date(c.expires_at);
+  const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);
+  $("couponExpiry").value=local.toISOString().slice(0,16);
+ }else{
+  $("couponExpiry").value="";
+ }
+
+ $("couponFormTitle").textContent="Edit Coupon";
+ $("saveCoupon").textContent="Update Coupon";
+ $("cancelCouponEdit").style.display="inline-block";
+ $("couponFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
 }
+
 function resetCouponForm(){
- $("couponForm").reset();$("couponId").value="";$("couponMinimum").value="0";$("couponActive").checked=true;
- $("couponFormTitle").textContent="Create New Coupon 🎟️";$("saveCoupon").textContent="Create Coupon";$("cancelCouponEdit").style.display="none";
+ $("couponForm").reset();
+ $("couponId").value="";
+ $("couponMinimum").value="0";
+ $("couponActive").checked=true;
+ $("couponFormTitle").textContent="Create New Coupon 🎟️";
+ $("saveCoupon").textContent="Create Coupon";
+ $("cancelCouponEdit").style.display="none";
 }
+
 $("cancelCouponEdit").addEventListener("click",resetCouponForm);
+
 async function deleteCoupon(id){
  if(!confirm("Are you sure you want to delete this coupon?"))return;
+
  const {error}=await client.from("coupons").delete().eq("id",id);
- if(error){showDashboardMessage("Coupon delete failed: "+error.message);return}
- showDashboardMessage("Coupon deleted successfully.");await loadCoupons();
+
+ if(error){
+  showDashboardMessage("Coupon delete failed: "+error.message);
+  return;
+ }
+
+ showDashboardMessage("Coupon deleted successfully.");
+ await loadCoupons();
 }
 $("refreshCoupons").addEventListener("click",loadCoupons);
 
 /* SALES ANALYTICS */
 function renderSalesChart(){
- const box=$("salesChart");box.replaceChildren();const now=new Date(),months=[];
- for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({year:d.getFullYear(),month:d.getMonth(),label:d.toLocaleString("en-US",{month:"short"}),total:0})}
+ const box=$("salesChart");
+ box.replaceChildren();
+
+ const now=new Date();
+ const months=[];
+
+ for(let i=5;i>=0;i--){
+  const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+  months.push({
+   year:d.getFullYear(),
+   month:d.getMonth(),
+   label:d.toLocaleString("en-US",{month:"short"}),
+   total:0
+  });
+ }
+
  currentOrders.forEach(o=>{
-  if(o.status==="Cancelled"||!o.created_at)return;const d=new Date(o.created_at);
-  const m=months.find(x=>x.year===d.getFullYear()&&x.month===d.getMonth());if(m)m.total+=Number(o.total_price||0);
+  if(o.status==="Cancelled"||!o.created_at)return;
+  const d=new Date(o.created_at);
+  const m=months.find(x=>x.year===d.getFullYear()&&x.month===d.getMonth());
+  if(m)m.total+=Number(o.total_price||0);
  });
+
  const max=Math.max(...months.map(m=>m.total),1);
+
  months.forEach(m=>{
-  const item=document.createElement("div");item.className="chart-item";
-  const value=document.createElement("div");value.className="chart-value";value.textContent=formatMoney(m.total);
-  const bar=document.createElement("div");bar.className="chart-bar";bar.style.height=Math.max(3,(m.total/max)*145)+"px";bar.title=formatMoney(m.total);
-  const label=document.createElement("div");label.className="chart-label";label.textContent=m.label;
-  item.append(value,bar,label);box.appendChild(item);
+  const item=document.createElement("div");
+  item.className="chart-item";
+
+  const value=document.createElement("div");
+  value.className="chart-value";
+  value.textContent=formatMoney(m.total);
+
+  const bar=document.createElement("div");
+  bar.className="chart-bar";
+  bar.style.height=Math.max(3,(m.total/max)*145)+"px";
+  bar.title=formatMoney(m.total);
+
+  const label=document.createElement("div");
+  label.className="chart-label";
+  label.textContent=m.label;
+
+  item.append(value,bar,label);
+  box.appendChild(item);
  });
 }
 
 /* RECENT ORDERS */
 function renderRecentOrders(){
- const box=$("recentOrders");box.replaceChildren();const recent=currentOrders.slice(0,5);
- if(!recent.length){showEmpty(box,"No recent orders.");return}
- const {table,tbody}=makeTable(["Order ID","Customer","Total","Date","Status"]);
- recent.forEach(o=>{const r=document.createElement("tr");addCell(r,o.order_id);addCell(r,o.customer_name);addCell(r,formatMoney(o.total_price));addCell(r,formatDate(o.created_at));addCell(r,o.status);tbody.appendChild(r)});
+ const box=$("recentOrders");
+ box.replaceChildren();
+
+ const recent=currentOrders.slice(0,5);
+
+ if(!recent.length){
+  showEmpty(box,"No recent orders.");
+  return;
+ }
+
+ const {table,tbody}=makeTable([
+  "Order ID","Customer","Total","Date","Status"
+ ]);
+
+ recent.forEach(o=>{
+  const r=document.createElement("tr");
+  addCell(r,o.order_id);
+  addCell(r,o.customer_name);
+  addCell(r,formatMoney(o.total_price));
+  addCell(r,formatDate(o.created_at));
+  addCell(r,o.status);
+  tbody.appendChild(r);
+ });
+
  box.appendChild(table);
 }
+
 function updateSummary(){
  $("summaryDelivered").textContent=currentOrders.filter(o=>o.status==="Delivered").length;
  $("summaryPending").textContent=currentOrders.filter(o=>o.status==="Pending").length;
- const active=currentCoupons.filter(c=>(!c.expires_at||new Date(c.expires_at)>new Date())&&(c.usage_limit==null||Number(c.used_count)<Number(c.usage_limit))&&c.active);
- $("summaryCoupons").textContent=active.length;$("summaryReviews").textContent=currentReviews.length;$("summaryIntroductions").textContent=currentIntroductions.length;
+
+ const active=currentCoupons.filter(c=>
+  (!c.expires_at||new Date(c.expires_at)>new Date())&&
+  (c.usage_limit==null||Number(c.used_count)<Number(c.usage_limit))&&
+  c.active
+ );
+
+ $("summaryCoupons").textContent=active.length;
+ $("summaryReviews").textContent=currentReviews.length;
+ $("summaryIntroductions").textContent=currentIntroductions.length;
 }
 
 /* START */
