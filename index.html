@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -68,16 +67,7 @@ nav{border-top:1px solid var(--border)}
 .brand-card{width:135px;height:76px;flex:0 0 135px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
 .brand-card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 8px 24px #0005}
 .brand-card img{display:block;max-width:100%;max-height:42px;width:auto;height:auto;object-fit:contain;filter:brightness(0) invert(1);pointer-events:none}
-
-/* YONEX OFFICIAL LOGO COLORS */
-.brand-card[data-brand="Yonex"] img{
-filter:none;
-width:100%;
-max-width:100px;
-max-height:46px;
-object-fit:contain;
-}
-
+.brand-card[data-brand="Yonex"] img{filter:none;width:100%;max-width:100px;max-height:46px;object-fit:contain}
 .brand-card:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .product-tools,.advanced-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
 .filter-btn{border:1px solid var(--border);background:var(--surface);color:#cbd5e1;padding:9px 15px;border-radius:25px;font-size:12px;font-weight:600}
@@ -139,6 +129,14 @@ footer p,footer a{font-size:12px;color:var(--muted);line-height:2.2}
 .form-group textarea{min-height:85px;resize:vertical}
 .notice{font-size:11px;color:var(--muted);margin-bottom:15px;line-height:1.7}
 
+/* DELIVERY OPTIONS */
+.delivery-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px}
+.delivery-option{display:block;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:15px;cursor:pointer;transition:.25s}
+.delivery-option:has(input:checked){border-color:var(--cyan);background:#67e8f910;box-shadow:0 0 0 1px var(--cyan)}
+.delivery-option input{accent-color:var(--cyan);margin-right:6px}
+.delivery-option strong{display:block;font-size:13px;margin:8px 0 5px}
+.delivery-option small{color:var(--muted);font-size:10px;line-height:1.7}
+
 /* PRODUCT DETAILS */
 #productDetailsPage{display:none;min-height:75vh;padding:25px 0 55px}
 body.detail-mode #productDetailsPage{display:block}
@@ -150,9 +148,7 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 .detail-gallery{background:#fff;border-radius:16px;padding:20px;min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
 .detail-main-image{width:100%;height:390px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in}
 .detail-main-image img{width:100%;height:100%;object-fit:contain;transform:scale(1);transform-origin:center center;transition:transform .8s cubic-bezier(.2,.8,.2,1);will-change:transform}
-@media (hover:hover) and (pointer:fine){
-.detail-main-image:hover img{transform:scale(1.22)}
-}
+@media (hover:hover) and (pointer:fine){.detail-main-image:hover img{transform:scale(1.22)}}
 .detail-thumbnails{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%;margin-top:18px}
 .detail-thumb{width:68px;height:68px;padding:4px;border:2px solid #dbe2ea;border-radius:9px;background:#fff;overflow:hidden;cursor:pointer;transition:.2s}
 .detail-thumb img{width:100%;height:100%;object-fit:contain}
@@ -247,6 +243,7 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 .detail-secondary{grid-template-columns:1fr 1fr}
 #productDetailsPage{padding-top:17px}
 .welcome-card{padding:22px}
+.delivery-options{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -309,10 +306,40 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 <div class="container"><div class="section-heading"><h2>Top Brands</h2></div></div>
 <div class="brand-track-wrapper"><div class="brand-track">
 <div class="brand-group">
-<button type="button" class="brand-card" data-brand="Dell" onclick="filterByBrand('Dell')" aria-label="Show Dell products" title="Dell"><img src="https://cdn.simpleicons.org/dell/FFFFFF" alt="Dell logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Lenovo" onclick="filterByBrand('Lenovo')" aria-label="Show Lenovo products" title="Lenovo"><img src="https://cdn.simpleicons.org/lenovo/FFFFFF" alt="Lenovo logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="ASUS" onclick="filterByBrand('ASUS')" aria-label="Show ASUS products" title="ASUS"><img src="https://cdn.simpleicons.org/asus/FFFFFF" alt="ASUS logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Apple" onclick="filterByBrand('Apple')" aria-label="Show Apple products" title="Apple"><img src="https://cdn.simpleicons.org/apple/FFFFFF" alt="Apple logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Samsung" onclick="filterByBrand('Samsung')" aria-label="Show Samsung products" title="Samsung"><img src="https://cdn.simpleicons.org/samsung/FFFFFF" alt="Samsung logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Sony" onclick="filterByBrand('Sony')" aria-label="Show Sony products" title="Sony"><img src="https://cdn.simpleicons.org/sony/FFFFFF" alt="Sony logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="JBL" onclick="filterByBrand('JBL')" aria-label="Show JBL products" title="JBL"><img src="https://cdn.simpleicons.org/jbl/FFFFFF" alt="JBL logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Logitech" onclick="filterByBrand('Logitech')" aria-label="Show Logitech products" title="Logitech"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logitech.svg" alt="Logitech logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="HP" onclick="filterByBrand('HP')" aria-label="Show HP products" title="HP"><img src="https://cdn.simpleicons.org/hp/FFFFFF" alt="HP logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Xiaomi" onclick="filterByBrand('Xiaomi')" aria-label="Show Xiaomi products" title="Xiaomi"><img src="https://cdn.simpleicons.org/xiaomi/FFFFFF" alt="Xiaomi logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Nike" onclick="filterByBrand('Nike')" aria-label="Show Nike products" title="Nike"><img src="https://cdn.simpleicons.org/nike/FFFFFF" alt="Nike logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="adidas" onclick="filterByBrand('adidas')" aria-label="Show adidas products" title="adidas"><img src="https://cdn.simpleicons.org/adidas/FFFFFF" alt="adidas logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Yonex" onclick="filterByBrand('Yonex')" aria-label="Show Yonex products" title="Yonex"><img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Logo-Yonex.svg" alt="Yonex logo" loading="eager" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/yonex/FFFFFF'"></button><button type="button" class="brand-card" data-brand="Li-Ning" onclick="filterByBrand('Li-Ning')" aria-label="Show Li-Ning products" title="Li-Ning"><img src="https://cdn.simpleicons.org/lining/FFFFFF" alt="Li-Ning logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Puma" onclick="filterByBrand('Puma')" aria-label="Show Puma products" title="Puma"><img src="https://cdn.simpleicons.org/puma/FFFFFF" alt="Puma logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Reebok" onclick="filterByBrand('Reebok')" aria-label="Show Reebok products" title="Reebok"><img src="https://cdn.simpleicons.org/reebok/FFFFFF" alt="Reebok logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Dell" onclick="filterByBrand('Dell')" aria-label="Show Dell products" title="Dell"><img src="https://cdn.simpleicons.org/dell/FFFFFF" alt="Dell logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Lenovo" onclick="filterByBrand('Lenovo')" aria-label="Show Lenovo products" title="Lenovo"><img src="https://cdn.simpleicons.org/lenovo/FFFFFF" alt="Lenovo logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="ASUS" onclick="filterByBrand('ASUS')" aria-label="Show ASUS products" title="ASUS"><img src="https://cdn.simpleicons.org/asus/FFFFFF" alt="ASUS logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Apple" onclick="filterByBrand('Apple')" aria-label="Show Apple products" title="Apple"><img src="https://cdn.simpleicons.org/apple/FFFFFF" alt="Apple logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Samsung" onclick="filterByBrand('Samsung')" aria-label="Show Samsung products" title="Samsung"><img src="https://cdn.simpleicons.org/samsung/FFFFFF" alt="Samsung logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Sony" onclick="filterByBrand('Sony')" aria-label="Show Sony products" title="Sony"><img src="https://cdn.simpleicons.org/sony/FFFFFF" alt="Sony logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="JBL" onclick="filterByBrand('JBL')" aria-label="Show JBL products" title="JBL"><img src="https://cdn.simpleicons.org/jbl/FFFFFF" alt="JBL logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Logitech" onclick="filterByBrand('Logitech')" aria-label="Show Logitech products" title="Logitech"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logitech.svg" alt="Logitech logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="HP" onclick="filterByBrand('HP')" aria-label="Show HP products" title="HP"><img src="https://cdn.simpleicons.org/hp/FFFFFF" alt="HP logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Xiaomi" onclick="filterByBrand('Xiaomi')" aria-label="Show Xiaomi products" title="Xiaomi"><img src="https://cdn.simpleicons.org/xiaomi/FFFFFF" alt="Xiaomi logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Nike" onclick="filterByBrand('Nike')" aria-label="Show Nike products" title="Nike"><img src="https://cdn.simpleicons.org/nike/FFFFFF" alt="Nike logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="adidas" onclick="filterByBrand('adidas')" aria-label="Show adidas products" title="adidas"><img src="https://cdn.simpleicons.org/adidas/FFFFFF" alt="adidas logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Yonex" onclick="filterByBrand('Yonex')" aria-label="Show Yonex products" title="Yonex"><img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Logo-Yonex.svg" alt="Yonex logo" loading="eager" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/yonex/FFFFFF'"></button>
+<button type="button" class="brand-card" data-brand="Li-Ning" onclick="filterByBrand('Li-Ning')" aria-label="Show Li-Ning products" title="Li-Ning"><img src="https://cdn.simpleicons.org/lining/FFFFFF" alt="Li-Ning logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Puma" onclick="filterByBrand('Puma')" aria-label="Show Puma products" title="Puma"><img src="https://cdn.simpleicons.org/puma/FFFFFF" alt="Puma logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Reebok" onclick="filterByBrand('Reebok')" aria-label="Show Reebok products" title="Reebok"><img src="https://cdn.simpleicons.org/reebok/FFFFFF" alt="Reebok logo" loading="lazy" onerror="this.style.display='none'"></button>
 </div>
 <div class="brand-group" aria-hidden="true">
-<button type="button" class="brand-card" data-brand="Dell" onclick="filterByBrand('Dell')" aria-label="Show Dell products" title="Dell"><img src="https://cdn.simpleicons.org/dell/FFFFFF" alt="Dell logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Lenovo" onclick="filterByBrand('Lenovo')" aria-label="Show Lenovo products" title="Lenovo"><img src="https://cdn.simpleicons.org/lenovo/FFFFFF" alt="Lenovo logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="ASUS" onclick="filterByBrand('ASUS')" aria-label="Show ASUS products" title="ASUS"><img src="https://cdn.simpleicons.org/asus/FFFFFF" alt="ASUS logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Apple" onclick="filterByBrand('Apple')" aria-label="Show Apple products" title="Apple"><img src="https://cdn.simpleicons.org/apple/FFFFFF" alt="Apple logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Samsung" onclick="filterByBrand('Samsung')" aria-label="Show Samsung products" title="Samsung"><img src="https://cdn.simpleicons.org/samsung/FFFFFF" alt="Samsung logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Sony" onclick="filterByBrand('Sony')" aria-label="Show Sony products" title="Sony"><img src="https://cdn.simpleicons.org/sony/FFFFFF" alt="Sony logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="JBL" onclick="filterByBrand('JBL')" aria-label="Show JBL products" title="JBL"><img src="https://cdn.simpleicons.org/jbl/FFFFFF" alt="JBL logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Logitech" onclick="filterByBrand('Logitech')" aria-label="Show Logitech products" title="Logitech"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logitech.svg" alt="Logitech logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="HP" onclick="filterByBrand('HP')" aria-label="Show HP products" title="HP"><img src="https://cdn.simpleicons.org/hp/FFFFFF" alt="HP logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Xiaomi" onclick="filterByBrand('Xiaomi')" aria-label="Show Xiaomi products" title="Xiaomi"><img src="https://cdn.simpleicons.org/xiaomi/FFFFFF" alt="Xiaomi logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Nike" onclick="filterByBrand('Nike')" aria-label="Show Nike products" title="Nike"><img src="https://cdn.simpleicons.org/nike/FFFFFF" alt="Nike logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="adidas" onclick="filterByBrand('adidas')" aria-label="Show adidas products" title="adidas"><img src="https://cdn.simpleicons.org/adidas/FFFFFF" alt="adidas logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Yonex" onclick="filterByBrand('Yonex')" aria-label="Show Yonex products" title="Yonex"><img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Logo-Yonex.svg" alt="Yonex logo" loading="eager" onerror="this.onerror=null;this.src='https://cdn.simpleicons.org/yonex/FFFFFF'"></button><button type="button" class="brand-card" data-brand="Li-Ning" onclick="filterByBrand('Li-Ning')" aria-label="Show Li-Ning products" title="Li-Ning"><img src="https://cdn.simpleicons.org/lining/FFFFFF" alt="Li-Ning logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Puma" onclick="filterByBrand('Puma')" aria-label="Show Puma products" title="Puma"><img src="https://cdn.simpleicons.org/puma/FFFFFF" alt="Puma logo" loading="lazy" onerror="this.style.display='none'"></button><button type="button" class="brand-card" data-brand="Reebok" onclick="filterByBrand('Reebok')" aria-label="Show Reebok products" title="Reebok"><img src="https://cdn.simpleicons.org/reebok/FFFFFF" alt="Reebok logo" loading="lazy" onerror="this.style.display='none'"></button>
+<button type="button" class="brand-card" data-brand="Dell" onclick="filterByBrand('Dell')" title="Dell"><img src="https://cdn.simpleicons.org/dell/FFFFFF" alt="Dell logo"></button>
+<button type="button" class="brand-card" data-brand="Lenovo" onclick="filterByBrand('Lenovo')" title="Lenovo"><img src="https://cdn.simpleicons.org/lenovo/FFFFFF" alt="Lenovo logo"></button>
+<button type="button" class="brand-card" data-brand="ASUS" onclick="filterByBrand('ASUS')" title="ASUS"><img src="https://cdn.simpleicons.org/asus/FFFFFF" alt="ASUS logo"></button>
+<button type="button" class="brand-card" data-brand="Apple" onclick="filterByBrand('Apple')" title="Apple"><img src="https://cdn.simpleicons.org/apple/FFFFFF" alt="Apple logo"></button>
+<button type="button" class="brand-card" data-brand="Samsung" onclick="filterByBrand('Samsung')" title="Samsung"><img src="https://cdn.simpleicons.org/samsung/FFFFFF" alt="Samsung logo"></button>
+<button type="button" class="brand-card" data-brand="Sony" onclick="filterByBrand('Sony')" title="Sony"><img src="https://cdn.simpleicons.org/sony/FFFFFF" alt="Sony logo"></button>
+<button type="button" class="brand-card" data-brand="JBL" onclick="filterByBrand('JBL')" title="JBL"><img src="https://cdn.simpleicons.org/jbl/FFFFFF" alt="JBL logo"></button>
+<button type="button" class="brand-card" data-brand="Logitech" onclick="filterByBrand('Logitech')" title="Logitech"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Logitech.svg" alt="Logitech logo"></button>
+<button type="button" class="brand-card" data-brand="HP" onclick="filterByBrand('HP')" title="HP"><img src="https://cdn.simpleicons.org/hp/FFFFFF" alt="HP logo"></button>
+<button type="button" class="brand-card" data-brand="Xiaomi" onclick="filterByBrand('Xiaomi')" title="Xiaomi"><img src="https://cdn.simpleicons.org/xiaomi/FFFFFF" alt="Xiaomi logo"></button>
+<button type="button" class="brand-card" data-brand="Nike" onclick="filterByBrand('Nike')" title="Nike"><img src="https://cdn.simpleicons.org/nike/FFFFFF" alt="Nike logo"></button>
+<button type="button" class="brand-card" data-brand="adidas" onclick="filterByBrand('adidas')" title="adidas"><img src="https://cdn.simpleicons.org/adidas/FFFFFF" alt="adidas logo"></button>
+<button type="button" class="brand-card" data-brand="Yonex" onclick="filterByBrand('Yonex')" title="Yonex"><img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Logo-Yonex.svg" alt="Yonex logo"></button>
+<button type="button" class="brand-card" data-brand="Li-Ning" onclick="filterByBrand('Li-Ning')" title="Li-Ning"><img src="https://cdn.simpleicons.org/lining/FFFFFF" alt="Li-Ning logo"></button>
+<button type="button" class="brand-card" data-brand="Puma" onclick="filterByBrand('Puma')" title="Puma"><img src="https://cdn.simpleicons.org/puma/FFFFFF" alt="Puma logo"></button>
+<button type="button" class="brand-card" data-brand="Reebok" onclick="filterByBrand('Reebok')" title="Reebok"><img src="https://cdn.simpleicons.org/reebok/FFFFFF" alt="Reebok logo"></button>
 </div>
 </div></div>
 </section>
@@ -408,6 +435,23 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 <div class="form-group"><label>Full Name</label><input id="customerName" required placeholder="Enter your name"></div>
 <div class="form-group"><label>Phone Number</label><input id="customerPhone" type="tel" required placeholder="01XXXXXXXXX"></div>
 <div class="form-group"><label>Delivery Address</label><textarea id="customerAddress" required placeholder="Enter your full address"></textarea></div>
+
+<div class="form-group">
+<label>Delivery Option</label>
+<div class="delivery-options">
+<label class="delivery-option">
+<input type="radio" name="delivery_option" value="Open Box Delivery" required>
+<strong>📦 Open Box Delivery</strong>
+<small>ডেলিভারিম্যানের সামনে প্যাকেট খুলে পণ্য পরীক্ষা করে নিতে পারবেন।</small>
+</label>
+<label class="delivery-option">
+<input type="radio" name="delivery_option" value="Normal Delivery" checked required>
+<strong>🚚 Normal Delivery</strong>
+<small>স্বাভাবিকভাবে প্যাকেট গ্রহণ করবেন।</small>
+</label>
+</div>
+</div>
+
 <div class="form-group"><label>Payment Method</label><input value="Cash on Delivery" readonly></div>
 <button type="submit" class="form-submit" id="checkoutSubmit">Place Order</button>
 </form></div></div>
@@ -438,22 +482,10 @@ body.detail-mode #shopContent,body.detail-mode footer{display:none}
 <h2>Welcome to NEXORA!</h2>
 <p class="welcome-subtitle">Discover More. Shop Smarter.<br>Introduce yourself to get started with us.</p>
 <form id="welcomeForm">
-<div class="welcome-field">
-<label for="welcomeName">Full Name</label>
-<input type="text" id="welcomeName" placeholder="Enter your full name" maxlength="100" autocomplete="name" required>
-</div>
-<div class="welcome-field">
-<label for="welcomeEmail">Email Address</label>
-<input type="email" id="welcomeEmail" placeholder="Enter your email address" maxlength="254" autocomplete="email" required>
-</div>
-<div class="welcome-field">
-<label for="welcomePhone">Phone Number</label>
-<input type="tel" id="welcomePhone" placeholder="01XXXXXXXXX" maxlength="20" autocomplete="tel" required>
-</div>
-<label class="welcome-consent">
-<input type="checkbox" id="welcomeConsent" required>
-<span>I agree that NEXORA may store my name, email and phone number for customer communication. I understand that I can skip this form.</span>
-</label>
+<div class="welcome-field"><label for="welcomeName">Full Name</label><input type="text" id="welcomeName" placeholder="Enter your full name" maxlength="100" autocomplete="name" required></div>
+<div class="welcome-field"><label for="welcomeEmail">Email Address</label><input type="email" id="welcomeEmail" placeholder="Enter your email address" maxlength="254" autocomplete="email" required></div>
+<div class="welcome-field"><label for="welcomePhone">Phone Number</label><input type="tel" id="welcomePhone" placeholder="01XXXXXXXXX" maxlength="20" autocomplete="tel" required></div>
+<label class="welcome-consent"><input type="checkbox" id="welcomeConsent" required><span>I agree that NEXORA may store my name, email and phone number for customer communication. I understand that I can skip this form.</span></label>
 <button type="submit" class="welcome-submit" id="welcomeSubmit">Continue to NEXORA →</button>
 </form>
 <button class="welcome-skip" type="button" onclick="skipWelcome()">Skip for now</button>
@@ -496,7 +528,6 @@ function skipWelcome(){
 try{localStorage.setItem(WELCOME_STORAGE_KEY,"yes")}catch(error){console.error(error)}
 document.getElementById("welcomeModal").classList.remove("show");
 }
-
 document.getElementById("welcomeForm").addEventListener("submit",async function(e){
 e.preventDefault();
 const name=document.getElementById("welcomeName").value.trim();
@@ -783,24 +814,65 @@ appliedCoupon=data;message.textContent=Number(data.discount_percent)+"% discount
 /* CHECKOUT */
 function openCheckout(){
 if(!getCartProducts().length){showToast("Your cart is empty!");return}
-closeCart();openModal("checkoutModal");
+closeCart();
+document.querySelector('input[name="delivery_option"][value="Normal Delivery"]').checked=true;
+openModal("checkoutModal");
 }
+
 document.getElementById("checkoutForm").addEventListener("submit",async e=>{
 e.preventDefault();
-const items=getCartProducts();if(!items.length){showToast("Your cart is empty!");return}
-const subtotal=cartSubtotal();const total=Math.max(0,subtotal-discountAmount);const orderId="NEX-"+Date.now().toString().slice(-9);
+const items=getCartProducts();
+if(!items.length){showToast("Your cart is empty!");return}
+
+const subtotal=cartSubtotal();
+const total=Math.max(0,subtotal-discountAmount);
+const orderId="NEX-"+Date.now().toString().slice(-9);
 const orderItems=items.map(p=>({product_id:p.id,name:p.name,category:p.category,price:Number(p.price),quantity:p.qty,image:p.image_url||""}));
-const order={order_id:orderId,customer_name:document.getElementById("customerName").value.trim(),phone:document.getElementById("customerPhone").value.trim(),address:document.getElementById("customerAddress").value.trim(),items:orderItems,total_price:total,payment_method:"Cash on Delivery",status:"Pending"};
+
+const order={
+order_id:orderId,
+customer_name:document.getElementById("customerName").value.trim(),
+phone:document.getElementById("customerPhone").value.trim(),
+address:document.getElementById("customerAddress").value.trim(),
+items:orderItems,
+total_price:total,
+payment_method:"Cash on Delivery",
+delivery_option:document.querySelector('input[name="delivery_option"]:checked')?.value||"Normal Delivery",
+status:"Pending"
+};
+
 if(appliedCoupon)order.coupon_code=appliedCoupon.code;
-const btn=document.getElementById("checkoutSubmit");btn.disabled=true;btn.textContent="Placing Order...";
+
+const btn=document.getElementById("checkoutSubmit");
+btn.disabled=true;
+btn.textContent="Placing Order...";
+
 try{
-const {error}=await supabaseClient.from("orders").insert([order]);if(error)throw error;
-cart=[];appliedCoupon=null;discountAmount=0;saveCart();renderCart();
-closeModal("checkoutModal");document.getElementById("checkoutForm").reset();document.getElementById("couponMessage").textContent="";document.getElementById("couponInput").value="";
+const {error}=await supabaseClient.from("orders").insert([order]);
+if(error)throw error;
+
+cart=[];
+appliedCoupon=null;
+discountAmount=0;
+saveCart();
+renderCart();
+
+closeModal("checkoutModal");
+document.getElementById("checkoutForm").reset();
+document.getElementById("couponMessage").textContent="";
+document.getElementById("couponInput").value="";
+
 showToast("Order placed! Your Order ID: "+orderId);
-document.getElementById("trackOrderId").value=orderId;document.getElementById("trackPhone").value=order.phone;
-}catch(err){console.error(err);showToast("Order failed: "+err.message)}
-finally{btn.disabled=false;btn.textContent="Place Order"}
+document.getElementById("trackOrderId").value=orderId;
+document.getElementById("trackPhone").value=order.phone;
+
+}catch(err){
+console.error(err);
+showToast("Order failed: "+err.message);
+}finally{
+btn.disabled=false;
+btn.textContent="Place Order";
+}
 });
 
 /* ORDER TRACKING */
@@ -808,45 +880,129 @@ async function trackOrder(){
 const orderId=document.getElementById("trackOrderId").value.trim();
 const phone=document.getElementById("trackPhone").value.trim();
 const box=document.getElementById("trackingResult");
-if(!orderId||!phone){box.innerHTML='<p class="notice">Please enter both Order ID and phone number.</p>';return}
-box.innerHTML='<p class="notice">Searching for your order...</p>';
-try{
-const {data,error}=await supabaseClient.from("orders").select("order_id,customer_name,phone,status,total_price,created_at").eq("order_id",orderId).eq("phone",phone).maybeSingle();
-if(error)throw error;
-if(!data){box.innerHTML='<div class="result-box">No matching order found. Please check your details.</div>';return}
-box.innerHTML=`<div class="result-box"><strong>Order:</strong> ${escapeHTML(data.order_id)}<br><strong>Customer:</strong> ${escapeHTML(data.customer_name)}<br><strong>Status:</strong> ${escapeHTML(data.status||"Pending")}<br><strong>Total:</strong> ${money(data.total_price)}<br><strong>Order Date:</strong> ${data.created_at?new Date(data.created_at).toLocaleString():"Not available"}</div>`;
-}catch(err){console.error(err);box.innerHTML='<div class="result-box">Order tracking is not available. Database permissions may need configuration.</div>'}
+
+if(!orderId||!phone){
+box.innerHTML='<p class="notice">Please enter both Order ID and phone number.</p>';
+return;
 }
-async function loadOrderHistory(){
-const phone=document.getElementById("historyPhone").value.trim();const box=document.getElementById("historyResult");
-if(!phone){box.innerHTML='<p class="notice">Please enter your phone number.</p>';return}
-box.innerHTML='<p class="notice">Loading your orders...</p>';
+
+box.innerHTML='<p class="notice">Searching for your order...</p>';
+
 try{
-const {data,error}=await supabaseClient.from("orders").select("order_id,status,total_price,created_at").eq("phone",phone).order("created_at",{ascending:false}).limit(20);
+const {data,error}=await supabaseClient.from("orders")
+.select("order_id,customer_name,phone,status,total_price,delivery_option,created_at")
+.eq("order_id",orderId)
+.eq("phone",phone)
+.maybeSingle();
+
 if(error)throw error;
-if(!data?.length){box.innerHTML='<div class="result-box">No orders found for this phone number.</div>';return}
-box.innerHTML=data.map(o=>`<div class="result-box"><strong>${escapeHTML(o.order_id)}</strong><br>Status: ${escapeHTML(o.status||"Pending")}<br>Total: ${money(o.total_price)}<br><small>${o.created_at?new Date(o.created_at).toLocaleString():""}</small></div>`).join("");
-}catch(err){console.error(err);box.innerHTML='<div class="result-box">Order history is unavailable.</div>'}
+
+if(!data){
+box.innerHTML='<div class="result-box">No matching order found. Please check your details.</div>';
+return;
+}
+
+box.innerHTML=`<div class="result-box">
+<strong>Order:</strong> ${escapeHTML(data.order_id)}<br>
+<strong>Customer:</strong> ${escapeHTML(data.customer_name)}<br>
+<strong>Status:</strong> ${escapeHTML(data.status||"Pending")}<br>
+<strong>Total:</strong> ${money(data.total_price)}<br>
+<strong>Delivery Option:</strong> ${escapeHTML(data.delivery_option||"Normal Delivery")}<br>
+<strong>Order Date:</strong> ${data.created_at?new Date(data.created_at).toLocaleString():"Not available"}
+</div>`;
+
+}catch(err){
+console.error(err);
+box.innerHTML='<div class="result-box">Order tracking is not available. Database permissions may need configuration.</div>';
+}
+}
+
+/* ORDER HISTORY */
+async function loadOrderHistory(){
+const phone=document.getElementById("historyPhone").value.trim();
+const box=document.getElementById("historyResult");
+
+if(!phone){
+box.innerHTML='<p class="notice">Please enter your phone number.</p>';
+return;
+}
+
+box.innerHTML='<p class="notice">Loading your orders...</p>';
+
+try{
+const {data,error}=await supabaseClient.from("orders")
+.select("order_id,status,total_price,delivery_option,created_at")
+.eq("phone",phone)
+.order("created_at",{ascending:false})
+.limit(20);
+
+if(error)throw error;
+
+if(!data?.length){
+box.innerHTML='<div class="result-box">No orders found for this phone number.</div>';
+return;
+}
+
+box.innerHTML=data.map(o=>`
+<div class="result-box">
+<strong>${escapeHTML(o.order_id)}</strong><br>
+Status: ${escapeHTML(o.status||"Pending")}<br>
+Total: ${money(o.total_price)}<br>
+Delivery: ${escapeHTML(o.delivery_option||"Normal Delivery")}<br>
+<small>${o.created_at?new Date(o.created_at).toLocaleString():""}</small>
+</div>`).join("");
+
+}catch(err){
+console.error(err);
+box.innerHTML='<div class="result-box">Order history is unavailable.</div>';
+}
 }
 
 /* PRODUCT INQUIRY */
 function openInquiry(id){
-inquiryProduct=products.find(p=>Number(p.id)===Number(id));if(!inquiryProduct)return;
-document.getElementById("inquiryProduct").textContent="Product: "+inquiryProduct.name;openModal("inquiryModal");
+inquiryProduct=products.find(p=>Number(p.id)===Number(id));
+if(!inquiryProduct)return;
+document.getElementById("inquiryProduct").textContent="Product: "+inquiryProduct.name;
+openModal("inquiryModal");
 }
+
 document.getElementById("inquiryForm").addEventListener("submit",async e=>{
-e.preventDefault();if(!inquiryProduct)return;
-const inquiry={customer_name:document.getElementById("inquiryName").value.trim(),phone:document.getElementById("inquiryPhone").value.trim(),product_id:inquiryProduct.id,product_name:inquiryProduct.name,message:document.getElementById("inquiryMessage").value.trim()};
-const btn=document.getElementById("inquirySubmit");btn.disabled=true;btn.textContent="Sending...";
+e.preventDefault();
+if(!inquiryProduct)return;
+
+const inquiry={
+customer_name:document.getElementById("inquiryName").value.trim(),
+phone:document.getElementById("inquiryPhone").value.trim(),
+product_id:inquiryProduct.id,
+product_name:inquiryProduct.name,
+message:document.getElementById("inquiryMessage").value.trim()
+};
+
+const btn=document.getElementById("inquirySubmit");
+btn.disabled=true;
+btn.textContent="Sending...";
+
 try{
-const {error}=await supabaseClient.from("inquiries").insert([inquiry]);if(error)throw error;
-closeModal("inquiryModal");document.getElementById("inquiryForm").reset();showToast("Your inquiry has been sent!");
-}catch(err){console.error(err);showToast("Inquiry failed: "+err.message)}
-finally{btn.disabled=false;btn.textContent="Send Inquiry"}
+const {error}=await supabaseClient.from("inquiries").insert([inquiry]);
+if(error)throw error;
+closeModal("inquiryModal");
+document.getElementById("inquiryForm").reset();
+showToast("Your inquiry has been sent!");
+}catch(err){
+console.error(err);
+showToast("Inquiry failed: "+err.message);
+}finally{
+btn.disabled=false;
+btn.textContent="Send Inquiry";
+}
 });
 
 /* CLOSE MODALS */
-document.querySelectorAll(".modal").forEach(m=>{m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")})});
+document.querySelectorAll(".modal").forEach(m=>{
+m.addEventListener("click",e=>{
+if(e.target===m)m.classList.remove("show");
+});
+});
 
 /* INITIALIZE */
 updateCartCount();
